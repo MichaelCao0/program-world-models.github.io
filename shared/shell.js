@@ -62,12 +62,12 @@
     {
       id: 'survey',
       num: '01',
-      badge: '201',
+      badge: '234',
       href: `${basePrefix}/survey/`,
       en: 'Survey & Atlas',
       zh: '综述与图谱',
       desc_en: 'Interactive chronological dot atlas, L0–L4 system matrix, observation & evaluation tables.',
-      desc_zh: '201 篇时间轴文献点阵、L0–L4 系统对比矩阵与全谱系检索台。',
+      desc_zh: '234 篇时间轴文献点阵、L0–L4 系统对比矩阵与全谱系检索台。',
     },
     {
       id: 'arena',
@@ -205,11 +205,11 @@
     const cta = document.getElementById('pwmTopbarCta');
     if (lead && cta) {
       if (pageId === 'survey') {
-        lead.textContent = zh ? '子站 01 · 代码世界模型综述与 201 篇实时点阵图谱' : 'Work 01 · Code World Models Survey & 201-Paper Dot Atlas';
+        lead.textContent = zh ? '子站 01 · 代码世界模型综述与 234 篇实时点阵图谱' : 'Work 01 · Code World Models Survey & 234-Paper Dot Atlas';
         cta.textContent = zh ? '← 返回 Program World Model 总览主页' : '← Back to Program World Model Overview';
       } else {
-        lead.textContent = zh ? '开放研究计划 · 子站 01 领域综述与 201 篇点阵图谱已上线（02 / 03 推进中）' : 'Open Research Portal · 01 Survey & 201-Paper Dot Atlas Live (02 & 03 In Progress)';
-        cta.textContent = zh ? '点开 01 · 综述与 201 篇点阵图谱子页 →' : 'Open 01 · Survey & 201-Paper Dot Atlas →';
+        lead.textContent = zh ? '开放研究计划 · 子站 01 领域综述与 234 篇点阵图谱已上线（02 / 03 推进中）' : 'Open Research Portal · 01 Survey & 234-Paper Dot Atlas Live (02 & 03 In Progress)';
+        cta.textContent = zh ? '点开 01 · 综述与 234 篇点阵图谱子页 →' : 'Open 01 · Survey & 234-Paper Dot Atlas →';
       }
     }
 
