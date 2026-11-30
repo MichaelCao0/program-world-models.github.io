@@ -1,12 +1,12 @@
 // Auto-generated from FreedomIntelligence/Awesome-Code-World-Model by scripts/sync_survey_data.py
 window.CWM_DATA = {
-  "updated_on": "2026-11-29",
-  "literature_cutoff": "2026-11-29",
-  "total_sources": 264,
+  "updated_on": "2026-11-30",
+  "literature_cutoff": "2026-11-30",
+  "total_sources": 265,
   "section_counts": {
     "worldcoder": 54,
     "code_as_world": 46,
-    "vibeworlding": 54
+    "vibeworlding": 55
   },
   "group_counts": {
     "gui": 26,
@@ -37,7 +37,7 @@ window.CWM_DATA = {
       "description_en": "Code specifies the full 3D world (geometry, materials, layout, and optionally physics) for conventional rendering or simulation; static scenes included.",
       "title_zh": "VibeWorlding-type · agentic 3D 世界构建",
       "description_zh": "代码写出完整 3D 世界（几何、材质、布局，可含物理），由常规渲染器或仿真器执行；包含静态场景。",
-      "count": 54
+      "count": 55
     }
   ],
   "papers": [
@@ -108,6 +108,61 @@ window.CWM_DATA = {
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{li2026generativerenderers,\n  title = {{Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond}},\n  author = {Xinye Li and Liuzhou Zhang and Te Sun and Shipeng Luo and Lingshuai Lin and Yijie Jin and Zirui Lang and Guian Fang and Haoqin Hong and Xuyang Liu and Yuxuan Tian and Shihong Huang and Yuzhe Chen and Jiarui Chen and Jiaxin Fang and Kexu Cheng and Hanqing Wang and Xiangnan Wu and Jingwen Wu and Haojing Chen and Haodong Chen and Disen Lan and Yuanlei Wang and Ye Huang and Zhenhao Zhang and Dengpeng Wu and Tinghe Zhang and Wulin Xie and Shu Wu and Yan Huang and Wai Lam},\n  year = {2026},\n  url = {https://genrender-hub.github.io/},\n  note = {Project resource; verified available by 2026-11-26; first release date unverified},\n}"
+    },
+    {
+      "id": "2611.36484",
+      "citation_key": "cwm_2611_36484",
+      "title": "MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds",
+      "alias": "MeshAxiom",
+      "authors": [
+        "Yonghao Yu",
+        "Ruihan Yu",
+        "Sho Kuno",
+        "Muyao Niu",
+        "Yu-Ju Tsai",
+        "Zheng-Hui Huang",
+        "Fengbo Lan",
+        "Guixu Lin",
+        "Runyi Li",
+        "Chuanhao Li",
+        "Ming-Hsuan Yang",
+        "Kaipeng Zhang",
+        "Zhixiang Wang"
+      ],
+      "year": 2026,
+      "date_sort": "2026-11-26",
+      "date_display": "2026-11-26",
+      "source_url": "https://arxiv.org/abs/2611.36484",
+      "arxiv_id": "2611.36484",
+      "doi": null,
+      "source_type": "paper",
+      "section": "vibeworlding",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "scope": "core",
+      "code_roles": [
+        "observation"
+      ],
+      "tags": [
+        "low-poly-mesh",
+        "3d-foundation",
+        "coding-agent",
+        "asset-assembly",
+        "programmable-world"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Agent-native 3D foundation stack (MeshAxiom-Base trained on 600K Unreal Engine assets <20K faces) that generates explicit low-polygon meshes with controllable face budgets so coding agents can inspect, repair, rig, refine materials, and reuse assets in assembly and animated scene programs.",
+      "summary_zh": "MeshAxiom 是面向可编程世界的智能体原生 3D 基础栈：其基于 60 万个低面数 Unreal 资产训练的 MeshAxiom-Base 按指定面数预算直接生成显式低模网格，使编码智能体能够检查修复网格、绑定骨骼、精修材质，并将资产复用于装配体与动画场景程序。",
+      "evidence_notes": "Alaya Lab companion stack for programmable worlds; evaluated on 500 objects (2K/4K/8K faces), export/rigging/assembly agent efficiency, skill-level RSI pilot, and 123 assets, 19 assemblies, and 12 animated scenes.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "paradigm": "L2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2611_36484,\n  title = {{MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds}},\n  author = {Yonghao Yu and Ruihan Yu and Sho Kuno and Muyao Niu and Yu-Ju Tsai and Zheng-Hui Huang and Fengbo Lan and Guixu Lin and Runyi Li and Chuanhao Li and Ming-Hsuan Yang and Kaipeng Zhang and Zhixiang Wang},\n  year = {2026},\n  eprint = {2611.36484},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.36484},\n}"
     },
     {
       "id": "2611.34849",
