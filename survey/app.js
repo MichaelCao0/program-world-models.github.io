@@ -14,7 +14,7 @@
   const URL_PARAMS = new URLSearchParams(window.location.search);
   const VALID_LAYERS = new Set(['L0', 'L1', 'L2', 'L3', 'L4']);
   const RAW_LAYER = (URL_PARAMS.get('layer') || '').trim().toUpperCase();
-  const VALID_SECTIONS = new Set(['all', 'worldcoder', 'code_as_world', 'vibeworlding', 'gui', 'benchmark', 'survey', 'survey_ref']);
+  const VALID_SECTIONS = new Set(['all', 'worldcoder', 'code_as_world', 'vibeworlding', 'gui', 'benchmark', 'comparator', 'survey', 'survey_ref']);
   const VALID_PARADIGMS = new Map([
     ['all', 'all'],
     ['l0', 'L0'],
@@ -1376,6 +1376,7 @@
     if (p.section === 'vibeworlding') return zh ? '03 · 3D 世界构建' : '03 · VibeWorlding';
     if (p.unassigned_group === 'gui') return zh ? '其他 · GUI 世界模型' : 'Other · GUI';
     if (p.unassigned_group === 'benchmark') return zh ? `基准 · ${p.benchmark_target}` : `Benchmark · ${p.benchmark_target}`;
+    if (p.unassigned_group === 'comparator') return zh ? `范式对照 · ${p.paradigm}` : `Comparator · ${p.paradigm}`;
     if (p.unassigned_group === 'survey') return zh ? '相关综述' : 'Related Survey';
     if (p.unassigned_group === 'survey_ref') {
       if (p.paradigm === 'Context') return zh ? '综述引用 · 条件渲染上下文' : 'Survey Ref · Context';
@@ -1391,6 +1392,11 @@
     if (p.section === 'vibeworlding') return 'teal';
     if (p.unassigned_group === 'benchmark') return 'amber';
     if (p.unassigned_group === 'gui') return 'purple';
+    if (p.unassigned_group === 'comparator') {
+      if (p.paradigm === 'L1') return 'amber';
+      if (p.paradigm === 'L4') return 'blue';
+      return 'sand';
+    }
     if (p.unassigned_group === 'survey_ref') {
       if (p.paradigm === 'L3') return 'sand';
       if (p.paradigm === 'L0') return 'teal';
@@ -1480,6 +1486,7 @@
       { id: 'vibeworlding', label: zh ? '03 · 3D 世界构建' : '03 · VibeWorlding-type', count: DATA.section_counts.vibeworlding },
       { id: 'gui', label: zh ? '其他 · GUI 世界模型' : 'Other · GUI Models', count: DATA.group_counts.gui },
       { id: 'benchmark', label: zh ? '其他 · 评测基准' : 'Other · Benchmarks', count: DATA.group_counts.benchmark },
+      { id: 'comparator', label: zh ? '其他 · 范式对照' : 'Other · Comparators', count: DATA.group_counts.comparator || 0 },
       { id: 'survey', label: zh ? '相关综述对比' : 'Related Surveys', count: DATA.group_counts.survey },
       { id: 'survey_ref', label: zh ? '综述 L0–L4 谱系参照' : 'Survey L0–L4 Refs', count: EXTRA_REFS.length },
     ];

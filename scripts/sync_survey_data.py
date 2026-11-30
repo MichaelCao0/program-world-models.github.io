@@ -18,10 +18,16 @@ FEEDBACK_NOTES = {
         'note_zh': '生成视频中新出现的实体会被写回编码智能体维护的持久世界状态表（L3 共享动力学）。',
     },
     '2611.19247': {
-        'paradigm': 'L2-L3',
-        'regime': 'I / L3 Candidate',
-        'note_en': 'Pairs an authoritative rule engine with an interactive video model; L3 status depends on whether VM mutates engine state.',
-        'note_zh': '规则引擎与交互视频模型配对；是否归入 L3 取决于视频侧是否反向修改引擎持久状态。',
+        'paradigm': 'L0',
+        'regime': 'I · Engine-Authoritative Rendering',
+        'note_en': 'Pairs a hand-authored game engine with a video model; the engine computes interaction outcomes before rendering without pixel writeback (L0).',
+        'note_zh': '手写游戏引擎与视频渲染模型配对，交互结果由引擎在渲染前权威计算且不回写像素（L0 引擎权威）。',
+    },
+    '2610.25414': {
+        'paradigm': 'L3',
+        'regime': 'III · State Writeback',
+        'note_en': 'User prescribes 6-DoF edits while the video model generates physical responses whose 3D geometry and latents register back into persistent memory (L3 candidate).',
+        'note_zh': '用户施加 6-DoF 干预后由视频模型生成物理响应，并将受影响区域的 3D 几何与潜变量写回持久记忆（L3 候选项）。',
     },
     '2609.26458': {
         'paradigm': 'L2',
@@ -175,6 +181,18 @@ def infer_paradigm(p, ugroup, btarget):
         return 'Eval-L4' if btarget == 'video_wm' else 'Eval-L2'
     if ugroup == 'gui':
         return 'GUI'
+    if ugroup == 'comparator':
+        tags = set(p.get('tags', []))
+        if 'l1-llm-predictor' in tags or p['citation_key'] in ('hao2023rap', 'wang2024bytesized', 'gu2024webdreamer'):
+            return 'L1'
+        if p['citation_key'] in ('deepmind2026genie4', 'meta2025cwmllm'):
+            return 'Unlabeled'
+        if any(t in tags for t in ('l4-learned-dynamics', 'explicit-3d-state', 'spatial-memory', 'video-world-model', 'latent-world-model')) or p['citation_key'] in (
+            'zhang2026playgen2', 'cai2026mass', 'garcin2026persist', 'zhao2025spatia', 'wang2026lsmworld',
+            'po2026multigen', 'cwm_2607_26754', 'valevski2024gamengen', 'ha2018worldmodels', 'hafner2023dreamerv3'
+        ):
+            return 'L4'
+        return 'Context'
     if ugroup == 'survey':
         return 'Survey'
     return 'Other'
@@ -240,7 +258,7 @@ def main():
         })
 
     section_counts = {s['id']: sum(1 for p in items if p['section'] == s['id']) for s in papers_data['sections']}
-    group_counts = {g: sum(1 for p in items if p['unassigned_group'] == g) for g in ('gui', 'benchmark', 'survey')}
+    group_counts = {g: sum(1 for p in items if p['unassigned_group'] == g) for g in ('gui', 'benchmark', 'comparator', 'survey')}
 
     payload = {
         'updated_on': papers_data['updated_on'],
