@@ -89,6 +89,7 @@
     roleFilter: 'all',
     depthFilter: 'all',
     yearFilter: 'all',
+    pageLimit: 16,
     cmdIndex: 0,
   };
 
@@ -96,7 +97,7 @@
     en: {
       search_short: 'Search...',
       style_prefix: 'Style:',
-      download_bib: 'Download BibTeX',
+      download_bib: 'BibTeX ↓',
       atlas_by_family: 'By Family',
       atlas_by_paradigm: 'By Sec 2–7',
       atlas_replay: 'Replay',
@@ -104,7 +105,7 @@
       heroTitle: 'Worlds written as executable code.',
       heroSub: `Tracing the three-stage evolution from end-to-end video prediction (Stage 1) to Code World Models (Stage 2) and native 3D/4D + neural cooperation (Stage 3)—organized across six technical parts (Sec 2–7) and ${TOTAL_SOURCES} verified sources.`,
       heroPrimaryCta: `Browse ${TOTAL_SOURCES} sources`,
-      heroSecondaryCta: 'Code WM Mechanism Matrix',
+      heroSecondaryCta: 'Mechanism Matrix',
       stat_sources: 'Shared library sources',
       stat_paradigms: `6 parts · ${ORGANIZED_COUNT} mapped`,
       stat_families: 'Evolution framework',
@@ -149,7 +150,7 @@
     zh: {
       search_short: '检索...',
       style_prefix: '风格:',
-      download_bib: '下载全部 BibTeX',
+      download_bib: 'BibTeX ↓',
       atlas_by_family: '按载体主线',
       atlas_by_paradigm: '按 Sec 2–7',
       atlas_replay: '重播',
@@ -157,7 +158,7 @@
       heroTitle: '以可执行代码构建交互世界。',
       heroSub: `沿着“端到端视频预测（Stage 1）→ 代码世界模型（Stage 2 核心聚焦）→ 原生 3D/4D 与神经协同（Stage 3 目标方向）”三阶段演化脉络，按 Sec 2–7 六大技术模块系统组织 ${TOTAL_SOURCES} 篇核实文献（其中 ${ORGANIZED_COUNT} 篇纳入正文模块对比）。`,
       heroPrimaryCta: `浏览 ${TOTAL_SOURCES} 篇文献`,
-      heroSecondaryCta: 'Code WM 机制矩阵',
+      heroSecondaryCta: '机制矩阵',
       stat_sources: '统一文献库来源',
       stat_paradigms: `六大模块 · ${ORGANIZED_COUNT} 篇归档`,
       stat_families: '三阶段演化框架',
@@ -874,13 +875,56 @@
       return i < cur.pipe.length - 1 ? node + '<span class="pipe-arrow">→</span>' : node;
     }).join('');
 
-    const barsHtml = cur.metrics.map((val, idx) => `
-      <div class="tbar-row tabular">
-        <span style="color:var(--aui-secondary)">${escapeHtml(labels[idx])}</span>
-        <div class="tbar-track"><div class="tbar-fill ${cur.core ? 'sand' : ''}" style="width:${val}%"></div></div>
-        <span class="mono" style="text-align:right;color:var(--aui-muted)">${val}%</span>
+    const loopSvgHtml = `
+      <div class="survey-loop-box">
+        <svg class="survey-loop-svg" viewBox="0 0 460 198" fill="none" aria-label="Sec 2-7 Closed-Loop Architecture">
+          <path d="M144 76 H172" stroke="currentColor" stroke-opacity="0.26" stroke-width="1.5"/>
+          <path d="M294 76 H322" stroke="currentColor" stroke-opacity="0.26" stroke-width="1.5"/>
+          <path d="M385 108 V158 H294" stroke="currentColor" stroke-opacity="0.26" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <path d="M172 158 H80 V108" stroke="currentColor" stroke-opacity="0.26" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <circle r="3.2" fill="#0190fe">
+            <animateMotion dur="2.8s" repeatCount="indefinite" path="M80,76 L233,76 L385,76 L385,158 L233,158 L80,158 Z" />
+          </circle>
+
+          <g class="s-loop-node ${cur.id === '02' ? 'is-active' : ''}" data-snode="02">
+            <rect x="14" y="8" width="208" height="22" rx="5"/>
+            <text x="22" y="22.5" class="s-loop-sub">Sec 2 · Stage 1 → 2 → 3 Evolution</text>
+          </g>
+          <g class="s-loop-node ${cur.id === '07' ? 'is-active' : ''}" data-snode="07">
+            <rect x="238" y="8" width="208" height="22" rx="5"/>
+            <text x="246" y="22.5" class="s-loop-sub">Sec 7 · B1–B4 Evaluation Hierarchy</text>
+          </g>
+
+          <g class="s-loop-node ${cur.id === '03' ? 'is-active' : ''}" data-snode="03">
+            <rect x="14" y="44" width="130" height="64" rx="8"/>
+            <text x="24" y="61" class="s-loop-kicker">SEC 3 · STATE</text>
+            <text x="24" y="78" class="s-loop-title">State Substrate</text>
+            <text x="24" y="94" class="s-loop-sub">Tables · 3D OBB</text>
+          </g>
+
+          <g class="s-loop-node ${cur.id === '04' ? 'is-active' : ''}" data-snode="04">
+            <rect x="172" y="44" width="122" height="64" rx="8"/>
+            <text x="182" y="61" class="s-loop-kicker">SEC 4 · DYNAMICS</text>
+            <text x="182" y="78" class="s-loop-title">Rule &amp; Engine</text>
+            <text x="182" y="94" class="s-loop-sub">F(s_t, a_t) → s_{t+1}</text>
+          </g>
+
+          <g class="s-loop-node ${cur.id === '05' ? 'is-active' : ''}" data-snode="05">
+            <rect x="322" y="44" width="124" height="64" rx="8"/>
+            <text x="332" y="61" class="s-loop-kicker">SEC 5 · RENDER</text>
+            <text x="332" y="78" class="s-loop-title">Neural Video</text>
+            <text x="332" y="94" class="s-loop-sub">Π(s_t) → R_θ</text>
+          </g>
+
+          <g class="s-loop-node ${cur.id === '06' ? 'is-active' : ''}" data-snode="06">
+            <rect x="156" y="128" width="154" height="58" rx="8"/>
+            <text x="166" y="145" class="s-loop-kicker">SEC 6 · LOOP</text>
+            <text x="166" y="162" class="s-loop-title">Gated Writeback &amp; Edit</text>
+            <text x="166" y="176" class="s-loop-sub">Feedback · Live Patch</text>
+          </g>
+        </svg>
       </div>
-    `).join('');
+    `;
 
     const jumpBtn = `<div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button type="button" class="pill-btn primary" data-filter-part="${cur.id}">${zh ? `在文献库筛选 ${cur.code}（${spData.count} 篇）→` : `Filter ${cur.code} (${spData.count} sources) in library →`}</button>
@@ -908,17 +952,20 @@
 
       <div class="stage-right">
         <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <span style="font-size:11px;font-weight:600;color:var(--aui-muted);text-transform:uppercase;letter-spacing:0.04em;">
+              ${zh ? '双时间尺度引擎闭环（点击节点切换章节）' : 'Interactive Engine Loop (Click Node)'}
+            </span>
+            <span class="mono" style="font-size:10.5px;color:var(--aui-sand);">${escapeHtml(cur.code)}</span>
+          </div>
+          ${loopSvgHtml}
+        </div>
+
+        <div>
           <div style="font-size:11px;font-weight:600;color:var(--aui-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">
             ${zh ? '模块关键机制链路' : 'Section Mechanism Pipeline'}
           </div>
           <div class="pipeline-diagram">${pipeHtml}</div>
-        </div>
-
-        <div>
-          <div style="font-size:11px;font-weight:600;color:var(--aui-muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">
-            ${zh ? '技术维度关注剖面（示意）' : 'Capability & Audit Emphasis'}
-          </div>
-          <div class="telemetry-bars">${barsHtml}</div>
         </div>
 
         <div class="case-callout">
@@ -927,6 +974,13 @@
         </div>
       </div>
     `;
+
+    stage.querySelectorAll('[data-snode]').forEach((node) => {
+      node.addEventListener('click', () => {
+        STATE.activeLayer = node.getAttribute('data-snode');
+        renderParadigms();
+      });
+    });
 
     stage.querySelectorAll('[data-open-paper]').forEach((btn) => {
       btn.addEventListener('click', () => openPaperModal(btn.getAttribute('data-open-paper')));
@@ -980,74 +1034,103 @@
     document.getElementById('cmpUrl').textContent = cur.url;
 
     const svgLeft = STATE.activeCase === 'caseA'
-      ? `<svg width="100%" height="84" viewBox="0 0 760 84" fill="none">
-          <line x1="60" y1="42" x2="540" y2="42" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 5"/>
-          <rect x="372" y="10" width="16" height="64" rx="3" fill="rgba(240,68,56,0.22)" stroke="#f04438" stroke-dasharray="3 3"/>
-          <circle cx="110" cy="42" r="9" fill="#d97706"/>
-          <circle cx="490" cy="42" r="9" fill="#f04438" opacity="0.65"/>
-          <text x="398" y="28" fill="#c4320a" font-size="11" font-family="monospace">wall dissolves → clips through (x=490)</text>
+      ? `<svg width="100%" height="132" viewBox="0 0 820 132" fill="none">
+          <path d="M24 106 H796 M24 26 H796" stroke="rgba(255,255,255,0.06)"/>
+          <line x1="70" y1="68" x2="620" y2="68" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="7 5"/>
+          <rect x="404" y="18" width="18" height="96" rx="3" fill="rgba(240,68,56,0.22)" stroke="#f04438" stroke-dasharray="4 3"/>
+          <circle cx="110" cy="68" r="10" fill="#f59e0b"/>
+          <circle cx="570" cy="68" r="10" fill="#f04438" opacity="0.72"/>
+          <text x="28" y="44" fill="#ffb35c" font-size="10.5" font-family="monospace">STAGE 1 · PIXELS</text>
+          <text x="28" y="98" fill="#ff8a7a" font-size="10.5" font-family="monospace">✗ ghost clips wall</text>
         </svg>`
       : STATE.activeCase === 'caseB'
-      ? `<svg width="100%" height="84" viewBox="0 0 760 84" fill="none">
-          <rect x="90" y="29" width="32" height="26" rx="4" fill="#d97706"/>
-          <line x1="130" y1="42" x2="430" y2="42" stroke="#d97706" stroke-width="2"/>
-          <circle cx="465" cy="42" r="15" stroke="#f04438" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <text x="492" y="46" fill="#c4320a" font-size="11" font-family="monospace">t=40 revisit: boulder evicted from frame window</text>
+      ? `<svg width="100%" height="132" viewBox="0 0 820 132" fill="none">
+          <path d="M24 106 H796 M24 26 H796" stroke="rgba(255,255,255,0.06)"/>
+          <rect x="86" y="54" width="38" height="28" rx="4" fill="#f59e0b"/>
+          <line x1="132" y1="68" x2="480" y2="68" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle cx="520" cy="68" r="17" stroke="#f04438" stroke-width="1.8" stroke-dasharray="4 4"/>
+          <text x="28" y="40" fill="#ffb35c" font-size="10.5" font-family="monospace">STAGE 1 · KV WINDOW</text>
+          <text x="28" y="102" fill="#ff8a7a" font-size="10.5" font-family="monospace">✗ boulder evicted</text>
         </svg>`
-      : `<svg width="100%" height="84" viewBox="0 0 760 84" fill="none">
-          <rect x="120" y="24" width="120" height="36" rx="6" stroke="#d97706" stroke-width="1.5"/>
-          <text x="140" y="46" fill="#b25e00" font-size="11" font-family="monospace">pull #1</text>
-          <line x1="250" y1="42" x2="420" y2="42" stroke="#f04438" stroke-width="2"/>
-          <rect x="430" y="20" width="190" height="44" rx="6" fill="rgba(240,68,56,0.12)" stroke="#f04438"/>
-          <text x="448" y="46" fill="#c4320a" font-size="11" font-family="monospace">door opens prematurely ✗</text>
+      : `<svg width="100%" height="132" viewBox="0 0 820 132" fill="none">
+          <path d="M24 106 H796 M24 26 H796" stroke="rgba(255,255,255,0.06)"/>
+          <rect x="86" y="46" width="136" height="42" rx="6" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="106" y="71" fill="#ffb35c" font-size="11" font-family="monospace">pull #1</text>
+          <line x1="230" y1="67" x2="460" y2="67" stroke="#f04438" stroke-width="2.2"/>
+          <rect x="470" y="42" width="220" height="50" rx="6" fill="rgba(240,68,56,0.16)" stroke="#f04438"/>
+          <text x="28" y="34" fill="#ffb35c" font-size="10.5" font-family="monospace">STAGE 1 · PROMPT</text>
+          <text x="28" y="106" fill="#ff8a7a" font-size="10.5" font-family="monospace">✗ opens early</text>
         </svg>`;
 
     const svgRight = STATE.activeCase === 'caseA'
-      ? `<svg width="100%" height="84" viewBox="0 0 760 84" fill="none">
-          <line x1="60" y1="42" x2="356" y2="42" stroke="#1e8a4f" stroke-width="2.5"/>
-          <rect x="372" y="10" width="16" height="64" rx="3" fill="#1e8a4f"/>
-          <circle cx="110" cy="42" r="9" fill="#0190fe"/>
-          <circle cx="356" cy="42" r="9" fill="#1e8a4f"/>
-          <text x="402" y="46" fill="#1e8a4f" font-size="11" font-family="monospace">collides(nxt)==True → exact stop at x=356 ✓</text>
+      ? `<svg width="100%" height="132" viewBox="0 0 820 132" fill="none">
+          <path d="M24 106 H796 M24 26 H796" stroke="rgba(255,255,255,0.06)"/>
+          <line x1="70" y1="68" x2="386" y2="68" stroke="#4fc3b4" stroke-width="2.8"/>
+          <rect x="404" y="18" width="18" height="96" rx="3" fill="#1e8a4f" stroke="#7dcf9f"/>
+          <circle cx="110" cy="68" r="10" fill="#4fb0fe"/>
+          <circle cx="386" cy="68" r="10" fill="#7dcf9f"/>
+          <text x="792" y="44" text-anchor="end" fill="#d8ceb4" font-size="10.5" font-family="monospace">STAGE 2 · CODE ENGINE</text>
+          <text x="792" y="98" text-anchor="end" fill="#7dcf9f" font-size="10.5" font-family="monospace">✓ exact stop · Π(s_t) crisp</text>
         </svg>`
       : STATE.activeCase === 'caseB'
-      ? `<svg width="100%" height="84" viewBox="0 0 760 84" fill="none">
-          <rect x="90" y="29" width="32" height="26" rx="4" fill="#0190fe"/>
-          <line x1="130" y1="42" x2="430" y2="42" stroke="#1e8a4f" stroke-width="2.5"/>
-          <circle cx="465" cy="42" r="15" fill="rgba(30,138,79,0.2)" stroke="#1e8a4f" stroke-width="2"/>
-          <text x="492" y="46" fill="#1e8a4f" font-size="11" font-family="monospace">t=40 revisit: OBB (6.2, 0, -3.0) re-projected ✓</text>
+      ? `<svg width="100%" height="132" viewBox="0 0 820 132" fill="none">
+          <path d="M24 106 H796 M24 26 H796" stroke="rgba(255,255,255,0.06)"/>
+          <rect x="86" y="54" width="38" height="28" rx="4" fill="#4fb0fe"/>
+          <line x1="132" y1="68" x2="494" y2="68" stroke="#4fc3b4" stroke-width="2.6"/>
+          <circle cx="520" cy="68" r="17" fill="rgba(30,138,79,0.28)" stroke="#7dcf9f" stroke-width="2.2"/>
+          <text x="792" y="40" text-anchor="end" fill="#d8ceb4" font-size="10.5" font-family="monospace">STAGE 2 · OBB LEDGER</text>
+          <text x="792" y="102" text-anchor="end" fill="#7dcf9f" font-size="10.5" font-family="monospace">✓ OBB persisted &amp; re-projected</text>
         </svg>`
-      : `<svg width="100%" height="84" viewBox="0 0 760 84" fill="none">
-          <rect x="120" y="24" width="120" height="36" rx="6" stroke="#0190fe" stroke-width="1.5"/>
-          <text x="140" y="46" fill="#0068c9" font-size="11" font-family="monospace">pulls == 1 &lt; 2</text>
-          <line x1="250" y1="42" x2="420" y2="42" stroke="#1e8a4f" stroke-width="2"/>
-          <rect x="430" y="20" width="190" height="44" rx="6" fill="rgba(30,138,79,0.12)" stroke="#1e8a4f"/>
-          <text x="448" y="46" fill="#1e8a4f" font-size="11" font-family="monospace">door_open == False (locked) ✓</text>
+      : `<svg width="100%" height="132" viewBox="0 0 820 132" fill="none">
+          <path d="M24 106 H796 M24 26 H796" stroke="rgba(255,255,255,0.06)"/>
+          <rect x="86" y="46" width="136" height="42" rx="6" stroke="#4fb0fe" stroke-width="1.6"/>
+          <text x="102" y="71" fill="#64b8ff" font-size="11" font-family="monospace">pulls == 1 &lt; 2</text>
+          <line x1="230" y1="67" x2="460" y2="67" stroke="#4fc3b4" stroke-width="2.2"/>
+          <rect x="470" y="42" width="206" height="50" rx="6" fill="rgba(30,138,79,0.20)" stroke="#7dcf9f"/>
+          <text x="488" y="71" fill="#7dcf9f" font-size="11" font-family="monospace">✓ locked</text>
+          <text x="792" y="34" text-anchor="end" fill="#d8ceb4" font-size="10.5" font-family="monospace">STAGE 2 · RULE PATCH</text>
+          <text x="792" y="106" text-anchor="end" fill="#7dcf9f" font-size="10.5" font-family="monospace">✓ 2-pull gate enforced</text>
         </svg>`;
 
     document.getElementById('splitLeftContent').innerHTML = `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-        <strong>${escapeHtml(zh ? cur.left_title_zh : cur.left_title_en)}</strong>
+      <div style="display:flex;align-items:center;justify-content:flex-start;gap:8px;">
         <span class="badge amber">${escapeHtml(zh ? cur.left_status_zh : cur.left_status_en)}</span>
       </div>
       <div class="split-scene-viz">${svgLeft}</div>
-      <p style="margin:0;font-size:12.5px;line-height:1.55;color:var(--aui-secondary);">
-        ${escapeHtml(zh ? cur.left_desc_zh : cur.left_desc_en)}
-      </p>
-      <pre class="sim-code" style="margin:0;padding:9px 12px;font-size:11px;line-height:1.45;">${escapeHtml(cur.left_code)}</pre>
     `;
 
     document.getElementById('splitRightContent').innerHTML = `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-        <strong style="color:var(--aui-sand)">${escapeHtml(zh ? cur.right_title_zh : cur.right_title_en)}</strong>
+      <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;">
         <span class="badge green">${escapeHtml(zh ? cur.right_status_zh : cur.right_status_en)}</span>
       </div>
       <div class="split-scene-viz" style="border-color:var(--aui-sand-border);">${svgRight}</div>
-      <p style="margin:0;font-size:12.5px;line-height:1.55;color:var(--aui-secondary);">
-        ${escapeHtml(zh ? cur.right_desc_zh : cur.right_desc_en)}
-      </p>
-      <pre class="sim-code" style="margin:0;padding:9px 12px;font-size:11px;line-height:1.45;border-color:var(--aui-sand-border);">${escapeHtml(cur.right_code)}</pre>
     `;
+
+    const deckEl = document.getElementById('splitDeckGrid');
+    if (deckEl) {
+      deckEl.innerHTML = `
+        <div class="split-deck-col">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <strong>${escapeHtml(zh ? cur.left_title_zh : cur.left_title_en)}</strong>
+            <span class="badge amber">${escapeHtml(zh ? cur.left_status_zh : cur.left_status_en)}</span>
+          </div>
+          <p style="margin:0;font-size:12.5px;line-height:1.55;color:var(--aui-secondary);">
+            ${escapeHtml(zh ? cur.left_desc_zh : cur.left_desc_en)}
+          </p>
+          <pre class="sim-code" style="margin:0;padding:9px 12px;font-size:11px;line-height:1.45;">${escapeHtml(cur.left_code)}</pre>
+        </div>
+        <div class="split-deck-col">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <strong style="color:var(--aui-sand)">${escapeHtml(zh ? cur.right_title_zh : cur.right_title_en)}</strong>
+            <span class="badge green">${escapeHtml(zh ? cur.right_status_zh : cur.right_status_en)}</span>
+          </div>
+          <p style="margin:0;font-size:12.5px;line-height:1.55;color:var(--aui-secondary);">
+            ${escapeHtml(zh ? cur.right_desc_zh : cur.right_desc_en)}
+          </p>
+          <pre class="sim-code" style="margin:0;padding:9px 12px;font-size:11px;line-height:1.45;border-color:var(--aui-sand-border);">${escapeHtml(cur.right_code)}</pre>
+        </div>
+      `;
+    }
   }
 
   // Render Section 3: 3-Family Showcase + 4 Peripheral Library Groups
@@ -1179,6 +1262,62 @@
         document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
       });
     });
+
+    const surgeEl = document.getElementById('surveySurgeCard');
+    if (surgeEl && Array.isArray(DATA.monthly_series) && DATA.monthly_series.length) {
+      const series = DATA.monthly_series;
+      const maxTot = Math.max(1, ...series.map((m) => m.total || 0));
+      const bars = series.map((m) => {
+        const shortYm = `'${m.ym.slice(2, 4)}.${m.ym.slice(5)}`;
+        const stackPx = m.total > 0 ? Math.max(5, Math.round((m.total / maxTot) * 84)) : 2;
+        const segs = ['02', '03', '04', '05', '06', '07'].map((pid) => {
+          const c = (m.by_part && m.by_part[pid]) || 0;
+          if (!c || !m.total) return '';
+          const h = Math.max(2, Math.round((c / m.total) * stackPx));
+          return `<span class="ss-seg-${pid}" style="height:${h}px;width:100%;display:block;"></span>`;
+        }).join('');
+        return `
+          <button type="button" class="ss-col" data-surge-ym="${escapeHtml(m.ym)}" title="${escapeHtml(m.ym)}: ${m.total} ${zh ? '篇文献' : 'sources'}">
+            <span class="ss-cnt">${m.total || ''}</span>
+            <span class="ss-stack" style="height:${stackPx}px;${m.total === 0 ? 'background:var(--aui-border);' : ''}">${segs}</span>
+            <span class="ss-lbl">${escapeHtml(shortYm)}</span>
+          </button>
+        `;
+      }).join('');
+
+      surgeEl.innerHTML = `
+        <div class="survey-surge-head">
+          <div>
+            <strong style="font-size:14px;">${zh ? '2025–2026 月度文献激增趋势（点击柱条按月份筛选）' : '2025–2026 Monthly Publication Surge (Click any month to filter)'}</strong>
+            <div style="font-size:12px;color:var(--aui-muted);margin-top:2px;">
+              ${zh ? '2026 年 Q3–Q4 进入密集爆发期（10 月 75 篇 · 11 月 71 篇），色块对应 Sec 2–7 主归属模块。' : 'Rapid acceleration in Q3–Q4 2026 (75 sources in Oct · 71 in Nov), stacked by primary Sec 2–7 part.'}
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:10.5px;color:var(--aui-muted);" class="mono">
+            <span><i class="ss-seg-03" style="display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;"></i>Sec 3</span>
+            <span><i class="ss-seg-04" style="display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;"></i>Sec 4</span>
+            <span><i class="ss-seg-05" style="display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;"></i>Sec 5</span>
+            <span><i class="ss-seg-06" style="display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;"></i>Sec 6</span>
+            <span><i class="ss-seg-07" style="display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;"></i>Sec 7</span>
+          </div>
+        </div>
+        <div class="survey-surge-bars">${bars}</div>
+      `;
+
+      surgeEl.querySelectorAll('[data-surge-ym]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const ym = btn.getAttribute('data-surge-ym');
+          clearFilterState();
+          STATE.search = ym;
+          const s1 = document.getElementById('searchInput');
+          const s2 = document.getElementById('masterSearchInput');
+          if (s1) s1.value = ym;
+          if (s2) s2.value = ym;
+          renderLibrary();
+          document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
   }
 
   // Render Section 4: Conditioning Interfaces, B1–B4 Evaluation Hierarchy, 10-Chapter Blueprint
@@ -1431,7 +1570,7 @@
         ? `<button type="button" class="matrix-sys-btn" data-open-paper="${escapeHtml(s.id)}"><span>${escapeHtml(s.name)}</span><span style="font-size:10.5px;opacity:0.55;">↗</span></button>${auditMark}`
         : `<strong>${escapeHtml(s.name)}</strong>${auditMark}`;
       return `
-        <tr>
+        <tr class="${s.audited ? 'is-audited-row' : ''}">
           <td style="white-space:nowrap;">${sysCell}</td>
           <td style="white-space:nowrap;">
             <span class="badge ${stageBadgeClass(s.stage)} mono">${escapeHtml(s.stage)}</span>
@@ -1779,41 +1918,50 @@
     document.querySelectorAll('#paradigmFilterGroup [data-part]').forEach((b) => b.addEventListener('click', () => {
       const pt = b.getAttribute('data-part');
       STATE.partFilter = pt;
+      STATE.pageLimit = 16;
       if (pt !== '07') STATE.evalTierFilter = 'all';
       renderLibrary();
     }));
     document.querySelectorAll('[data-etier]').forEach((b) => b.addEventListener('click', () => {
       STATE.evalTierFilter = b.getAttribute('data-etier');
+      STATE.pageLimit = 16;
       if (STATE.evalTierFilter !== 'all') STATE.partFilter = '07';
       renderLibrary();
     }));
     document.querySelectorAll('#paradigmFilterGroup [data-stage]').forEach((b) => b.addEventListener('click', () => {
       STATE.stageFilter = b.getAttribute('data-stage');
+      STATE.pageLimit = 16;
       renderLibrary();
     }));
     document.querySelectorAll('[data-sec]').forEach((b) => b.addEventListener('click', () => {
       STATE.sectionFilter = b.getAttribute('data-sec');
       STATE.benchmarkSubFilter = 'all';
+      STATE.pageLimit = 16;
       renderLibrary();
     }));
     document.querySelectorAll('[data-bsub]').forEach((b) => b.addEventListener('click', () => {
       STATE.benchmarkSubFilter = b.getAttribute('data-bsub');
+      STATE.pageLimit = 16;
       renderLibrary();
     }));
     document.querySelectorAll('[data-role]').forEach((b) => b.addEventListener('click', () => {
       STATE.roleFilter = b.getAttribute('data-role');
+      STATE.pageLimit = 16;
       renderLibrary();
     }));
     document.querySelectorAll('[data-depth]').forEach((b) => b.addEventListener('click', () => {
       STATE.depthFilter = b.getAttribute('data-depth');
+      STATE.pageLimit = 16;
       renderLibrary();
     }));
     document.querySelectorAll('[data-year]').forEach((b) => b.addEventListener('click', () => {
       STATE.yearFilter = b.getAttribute('data-year');
+      STATE.pageLimit = 16;
       renderLibrary();
     }));
 
     const filtered = getFilteredPapers();
+    const pagerEl = document.getElementById('libraryPager');
     if (STATE.corpusScope === 'organized') {
       document.getElementById('resultsCounter').textContent = zh
         ? `当前显示 ${filtered.length} / ${ORGANIZED_COUNT} 篇 Sec 2–7 归档文献（全库共 ${TOTAL_SOURCES} 篇）`
@@ -1826,6 +1974,7 @@
 
     const container = document.getElementById('papersContainer');
     if (!filtered.length) {
+      if (pagerEl) pagerEl.innerHTML = '';
       const fullMatches = STATE.corpusScope === 'organized' ? filterPaperPool(ALL_PAPERS).length : 0;
       container.innerHTML = `
         <div style="padding:48px 20px;text-align:center;color:var(--aui-muted);">
@@ -1850,10 +1999,41 @@
       return;
     }
 
+    const visibleList = filtered.slice(0, STATE.pageLimit);
     if (STATE.viewMode === 'cards') {
-      container.innerHTML = `<div class="papers-grid">${filtered.map((p) => renderPaperCard(p, zh)).join('')}</div>`;
+      container.innerHTML = `<div class="papers-grid">${visibleList.map((p) => renderPaperCard(p, zh)).join('')}</div>`;
     } else {
-      container.innerHTML = renderPaperTable(filtered, zh);
+      container.innerHTML = renderPaperTable(visibleList, zh);
+    }
+
+    if (pagerEl) {
+      if (filtered.length > visibleList.length) {
+        const rem = filtered.length - visibleList.length;
+        const nextStep = Math.min(24, rem);
+        pagerEl.innerHTML = `
+          <span style="font-size:12.5px;color:var(--aui-secondary);" class="tabular">
+            ${zh ? `当前展开前 ${visibleList.length} / ${filtered.length} 篇匹配文献` : `Displaying ${visibleList.length} of ${filtered.length} matching sources`}
+          </span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="pill-btn primary" id="loadMorePapersBtn">
+              ${zh ? `继续加载 ${nextStep} 篇` : `Load ${nextStep} more`}
+            </button>
+            <button type="button" class="pill-btn" id="showAllPapersBtn">
+              ${zh ? `展开全部 (${filtered.length})` : `Show all (${filtered.length})`}
+            </button>
+          </div>
+        `;
+        document.getElementById('loadMorePapersBtn').addEventListener('click', () => {
+          STATE.pageLimit += 24;
+          renderLibrary();
+        });
+        document.getElementById('showAllPapersBtn').addEventListener('click', () => {
+          STATE.pageLimit = filtered.length;
+          renderLibrary();
+        });
+      } else {
+        pagerEl.innerHTML = '';
+      }
     }
 
     container.querySelectorAll('[data-open-paper]').forEach((b) => {
@@ -2126,6 +2306,7 @@
     STATE.roleFilter = 'all';
     STATE.depthFilter = 'all';
     STATE.yearFilter = 'all';
+    STATE.pageLimit = 16;
     const searchEl = document.getElementById('searchInput');
     if (searchEl) searchEl.value = '';
     const masterSearchEl = document.getElementById('masterSearchInput');
@@ -2214,6 +2395,7 @@
       if (STATE.search) searchInput.value = STATE.search;
       searchInput.addEventListener('input', (e) => {
         STATE.search = e.target.value;
+        STATE.pageLimit = 16;
         if (masterSearchInput) masterSearchInput.value = STATE.search;
         renderLibrary();
       });
@@ -2222,6 +2404,7 @@
       if (STATE.search) masterSearchInput.value = STATE.search;
       masterSearchInput.addEventListener('input', (e) => {
         STATE.search = e.target.value;
+        STATE.pageLimit = 16;
         if (searchInput) searchInput.value = STATE.search;
         renderLibrary();
       });
@@ -2232,12 +2415,14 @@
     if (scopeCoreBtn) {
       scopeCoreBtn.addEventListener('click', () => {
         STATE.corpusScope = 'all';
+        STATE.pageLimit = 16;
         renderLibrary();
       });
     }
     if (scopeAllBtn) {
       scopeAllBtn.addEventListener('click', () => {
         STATE.corpusScope = 'organized';
+        STATE.pageLimit = 16;
         renderLibrary();
       });
     }

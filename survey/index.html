@@ -77,16 +77,19 @@
           Tracing the three-stage evolution from end-to-end video prediction (Stage 1) to Code World Models (Stage 2) and native 3D/4D + neural cooperation (Stage 3)—organized across six technical parts (Sec 2–7) and 297 verified sources.
         </p>
 
-        <div class="cli-box">
-          <span class="prompt">$</span>
-          <code id="cloneCmd">git clone https://github.com/FreedomIntelligence/Awesome-Code-World-Model.git</code>
-          <button type="button" class="icon-btn" id="copyCloneBtn" title="Copy git clone command" aria-label="Copy clone command">⧉</button>
+        <div class="cli-row">
+          <div class="cli-box">
+            <span class="prompt">$</span>
+            <code id="cloneCmd">git clone https://github.com/FreedomIntelligence/Awesome-Code-World-Model.git</code>
+            <button type="button" class="icon-btn" id="copyCloneBtn" title="Copy git clone command" aria-label="Copy clone command">⧉</button>
+          </div>
+          <span class="badge amber mono" data-en="Survey PDF · WIP" data-zh="综述论文 PDF · WIP">Survey PDF · WIP</span>
         </div>
 
         <div class="hero-actions">
           <a href="#library" class="pill-btn primary lg" id="heroPrimaryCta">Browse 297 sources</a>
-          <a href="#matrix" class="pill-btn lg" id="heroSecondaryCta">Code WM Mechanism Matrix</a>
-          <button type="button" class="pill-btn lg" id="downloadAllBibBtn" data-i18n="download_bib">Download BibTeX</button>
+          <a href="#matrix" class="pill-btn lg" id="heroSecondaryCta">Mechanism Matrix</a>
+          <button type="button" class="pill-btn lg" id="downloadAllBibBtn" data-i18n="download_bib">BibTeX ↓</button>
         </div>
 
         <div class="hero-metrics tabular">
@@ -142,44 +145,46 @@
     </div>
   </section>
 
-  <!-- Section 2: Interactive Draggable Split Comparison -->
-  <section class="section" id="compare">
+  <!-- Section 2: High-Contrast Dark Interactive Behavioral Probes Stage -->
+  <section class="section section--stage" id="compare">
     <div class="container">
       <div class="section-header">
-        <div class="eyebrow" id="cEyebrow">Sec 2.1 Behavioral Probes · Stage 1 vs. Stage 2</div>
+        <div class="eyebrow sand" id="cEyebrow">Sec 2.1 Behavioral Probes · Stage 1 vs. Stage 2</div>
         <h2 class="section-title" id="cTitle">Same intervention, executable difference</h2>
         <p class="section-desc" id="cDesc">
-          Drag the divider to compare observation-history video prediction (Stage 1) against authoritative programmatic state + conditional rendering (Stage 2 Code World Models) across behavioral probes.
+          Drag the viewport handle to wipe between observation-history video prediction (Stage 1) and authoritative programmatic state + conditional rendering (Stage 2), with full code traces side-by-side below.
         </p>
       </div>
 
       <div class="underline-tabs" id="caseTabs"></div>
 
       <div class="compare-labels">
-        <span class="badge" id="cmpLeftBadge">Stage 1 · Observation-History Video WM</span>
-        <span style="font-size:12px;color:var(--aui-muted)" id="cmpHint">← Drag handle to compare →</span>
-        <span class="badge sand" id="cmpRightBadge">Stage 2 · Code World Model</span>
+        <span class="badge amber" id="cmpLeftBadge">Stage 1 · Observation-History Video WM</span>
+        <span class="compare-hint-lbl" id="cmpHint">← Drag handle across scene viewport →</span>
+        <span class="badge green" id="cmpRightBadge">Stage 2 · Code World Model</span>
       </div>
 
       <div class="browser-frame">
         <div class="browser-chrome">
           <div class="traffic-dots"><span></span><span></span><span></span></div>
-          <div class="browser-url" id="cmpUrl">sim://interactive-rollout/case-a-wall-collision</div>
+          <div class="browser-url" id="cmpUrl">sim://behavioral-probe/case-a-wall-collision</div>
           <span class="mono" style="font-size:11px;color:var(--aui-muted)">s_{t+1} ~ F(s_t, a_t)</span>
         </div>
 
-        <div class="split-stage" id="splitStage" style="--split-pos: 48%;">
+        <div class="split-stage" id="splitStage" style="--split-pos: 50%;">
           <div class="split-pane split-left" id="splitLeftContent"></div>
           <div class="split-pane split-right" id="splitRightContent"></div>
           <div class="split-handle"><div class="split-knob">↔</div></div>
-          <input type="range" min="8" max="92" value="48" class="split-range" id="splitSlider" aria-label="Comparison slider between pixel prediction and code world model" />
+          <input type="range" min="8" max="92" value="50" class="split-range" id="splitSlider" aria-label="Comparison slider between pixel prediction and code world model" />
         </div>
+
+        <div class="split-deck" id="splitDeckGrid"></div>
       </div>
     </div>
   </section>
 
-  <!-- Section 3: Secondary Library Facet — 3 Code-Substrate Families + 4 Peripheral Groups -->
-  <section class="section" id="families">
+  <!-- Section 3: Secondary Library Facet + 2025–2026 Monthly Publication Surge -->
+  <section class="section section--canvas" id="families">
     <div class="container">
       <div class="section-header">
         <div class="eyebrow" id="fEyebrow">Secondary Library Facet · Substrate Axis Across 297 Sources</div>
@@ -192,6 +197,9 @@
       <div class="family-grid" id="familyGrid"></div>
 
       <div class="bento-4" id="otherGroupsGrid"></div>
+
+      <!-- 2025–2026 Monthly Publication Surge Card -->
+      <div class="survey-surge-card" id="surveySurgeCard"></div>
     </div>
   </section>
 
@@ -212,7 +220,7 @@
   </section>
 
   <!-- Section 4.5: Code World Model & Cross-Stage Mechanism Matrix -->
-  <section class="section" id="matrix" style="border-bottom:none;">
+  <section class="section section--canvas" id="matrix" style="border-bottom:none;">
     <div class="container">
       <div class="section-header">
         <div class="eyebrow sand" id="mEyebrow">Mechanism Audit · Sec 3–6 System Matrix</div>
@@ -233,11 +241,14 @@
         </div>
       </div>
 
-      <div class="table-wrap">
+      <div class="table-wrap matrix-scroll-frame">
         <table class="aui-table matrix-table" id="matrixTable">
           <thead id="matrixThead"></thead>
           <tbody id="matrixTbody"></tbody>
         </table>
+      </div>
+      <div class="matrix-foot-hint mono" id="matrixFootHint">
+        ↑ Top 6 rows [FT] correspond to targeted full-text mechanism profiles · Scroll inside frame or filter by stage above
       </div>
     </div>
   </section>
@@ -303,6 +314,7 @@
           </div>
 
           <div id="papersContainer"></div>
+          <div class="library-pager" id="libraryPager"></div>
         </main>
       </div>
     </div>
