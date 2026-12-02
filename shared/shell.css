@@ -131,6 +131,17 @@
   font-family: "Inter", "Noto Sans SC", system-ui, -apple-system, sans-serif;
 }
 
+.pwm-scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: var(--pwm-scroll-pct, 0%);
+  background: linear-gradient(90deg, #1e6f5c 0%, #2d7ff9 60%, #8a7a56 100%);
+  pointer-events: none;
+  transition: width 80ms linear;
+}
+
 .pwm-global-nav__inner {
   max-width: 1240px;
   height: 100%;

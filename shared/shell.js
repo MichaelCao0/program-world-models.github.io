@@ -56,18 +56,18 @@
       href: `${basePrefix}/`,
       en: 'Overview',
       zh: '总览主页',
-      desc_en: 'Research thesis, three connected workstreams, and shared L0–L4 framing.',
-      desc_zh: '研究主旨、核心系列工作与统一的 L0–L4 状态决定权框架。',
+      desc_en: 'Research thesis, three workstreams, three-stage evolution, and Sec 2–7 architecture.',
+      desc_zh: '研究主旨、核心系列工作、三阶段演化叙事与 Sec 2–7 四大技术主体架构。',
     },
     {
       id: 'survey',
       num: '01',
-      badge: '265',
+      badge: '297',
       href: `${basePrefix}/survey/`,
       en: 'Survey & Atlas',
       zh: '综述与图谱',
-      desc_en: 'Interactive chronological dot atlas, L0–L4 system matrix, observation & evaluation tables.',
-      desc_zh: '265 篇时间轴文献点阵、L0–L4 系统对比矩阵与全谱系检索台。',
+      desc_en: '297-source library, Sec 2–7 technical taxonomy, Code WM mechanism matrix & B1–B4 benchmarks.',
+      desc_zh: '297 篇共享文献库、Sec 2–7 技术分类导航、Code WM 机制矩阵与 B1–B4 评测体系。',
     },
     {
       id: 'arena',
@@ -105,7 +105,7 @@
           <button class="pwm-topbar__close" id="pwmTopbarClose" type="button" aria-label="Dismiss announcement">✕</button>
         </div>
 
-        <header class="pwm-global-nav">
+        <header class="pwm-global-nav" id="pwmGlobalNav">
           <div class="pwm-global-nav__inner">
             <div class="pwm-global-nav__left">
               <a class="pwm-brand" href="${basePrefix}/">
@@ -142,6 +142,7 @@
               </a>
             </div>
           </div>
+          <div class="pwm-scroll-progress" id="pwmScrollProgress" aria-hidden="true"></div>
         </header>
       `;
 
@@ -156,6 +157,17 @@
       document.getElementById('pwmLangZh').addEventListener('click', () => SHELL.setLang('zh'));
       document.getElementById('pwmThemeLight').addEventListener('click', () => SHELL.setTheme('light'));
       document.getElementById('pwmThemeDark').addEventListener('click', () => SHELL.setTheme('dark'));
+
+      const navEl = document.getElementById('pwmGlobalNav');
+      const updateScrollProgress = () => {
+        if (!navEl) return;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+        navEl.style.setProperty('--pwm-scroll-pct', `${pct.toFixed(2)}%`);
+      };
+      updateScrollProgress();
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      window.addEventListener('resize', updateScrollProgress, { passive: true });
     }
 
     const subnavMount = document.getElementById('pwm-shell-subnav');
@@ -205,11 +217,11 @@
     const cta = document.getElementById('pwmTopbarCta');
     if (lead && cta) {
       if (pageId === 'survey') {
-        lead.textContent = zh ? '子站 01 · 代码世界模型综述与 265 篇实时点阵图谱' : 'Work 01 · Code World Models Survey & 265-Paper Dot Atlas';
+        lead.textContent = zh ? '子站 01 · 代码世界模型综述与 297 篇实时文献图谱' : 'Work 01 · Code World Models Survey & 297-Source Atlas';
         cta.textContent = zh ? '← 返回 Program World Model 总览主页' : '← Back to Program World Model Overview';
       } else {
-        lead.textContent = zh ? '开放研究计划 · 子站 01 领域综述与 265 篇点阵图谱已上线（02 / 03 推进中）' : 'Open Research Portal · 01 Survey & 265-Paper Dot Atlas Live (02 & 03 In Progress)';
-        cta.textContent = zh ? '点开 01 · 综述与 265 篇点阵图谱子页 →' : 'Open 01 · Survey & 265-Paper Dot Atlas →';
+        lead.textContent = zh ? '开放研究门户 · 01 综述与 Sec 2–7 文献图谱（297 篇）已上线' : 'Open Research Portal · 01 Survey & Sec 2–7 Atlas (297 Sources) Live';
+        cta.textContent = zh ? '浏览 01 · 综述与图谱子页 →' : 'Open 01 · Survey & Atlas →';
       }
     }
 

@@ -1453,18 +1453,20 @@ def run_tier1(
             page.locator('.lp-tab[data-filter="all"]').click()
             assert page.locator(".work-card:not([hidden])").count() == 3, "Filter reset did not restore 3 work cards"
 
-            # L0-L4 spectrum #frame + WAI-ARIA tablist keyboard navigation
-            page.locator('.spec-card[data-level="L0"]').focus()
+            # Sec 2-7 architecture #frame + WAI-ARIA tablist keyboard navigation
+            page.locator('.spec-card[data-level="02"]').focus()
             page.keyboard.press("ArrowRight")
             page.wait_for_timeout(80)
             focused_lvl = page.evaluate("() => document.activeElement && document.activeElement.getAttribute('data-level')")
-            assert focused_lvl == "L1", f"ArrowRight on L0 did not move focus to L1 (got {focused_lvl!r})"
-            assert page.locator('.spec-card[data-level="L1"]').get_attribute("aria-selected") == "true", "ArrowRight did not select L1"
-            page.locator('.spec-card[data-level="L3"]').click()
+            assert focused_lvl == "03", f"ArrowRight on Sec 02 did not move focus to 03 (got {focused_lvl!r})"
+            assert page.locator('.spec-card[data-level="03"]').get_attribute("aria-selected") == "true", "ArrowRight did not select 03"
+            page.locator('.spec-card[data-level="06"]').click()
             spec_title = page.locator("#spec-detail-title").inner_text()
-            assert "Hybrid" in spec_title or "混合" in spec_title, f"Unexpected L3 spec title: {spec_title!r}"
+            assert "Loop" in spec_title or "闭环" in spec_title, f"Unexpected Sec 06 spec title: {spec_title!r}"
             atlas_href = page.locator("#spec-atlas-link").get_attribute("href")
-            assert atlas_href == "./survey/?layer=L3#paradigms", f"Unexpected #spec-atlas-link href: {atlas_href!r}"
+            assert atlas_href == "./survey/?part=06#library", f"Unexpected #spec-atlas-link href: {atlas_href!r}"
+            assert page.locator("#surge-bars .surge-col").count() >= 20, "Expected >=20 monthly bars in #surge-bars"
+            assert page.locator('[data-hero-scene]').count() == 3, "Expected 3 hero showcase scenario tabs"
 
             # #inspector loop + arena mode
             page.locator('.screen-tab[data-screen="arena"]').click()
@@ -1490,7 +1492,7 @@ def run_tier1(
             split_val = page.locator("#ba-stage").evaluate("el => el.style.getPropertyValue('--split')")
             assert split_val.strip() == "75%", f"Expected --split 75%, got {split_val!r}"
             monitor.assert_clean("T1-01")
-            return "hero, work filter, L3 spectrum link, tablist keyboard, world.step loop, arena mode, and slider verified"
+            return "hero showcase, work filter, Sec 06 deep-link, tablist keyboard, world.step loop, arena mode, surge chart, and slider verified"
 
         runner.record("Tier 1", "T1-01", t1_01)
 
@@ -1571,24 +1573,24 @@ def run_tier1(
             assert stats.get("year") == "2026", f"#atlasField sweep did not complete to 2026 (got {stats.get('year')!r})"
 
             before_sig = atlas_sig()
-            page.locator("#atlasModeParadigm").click()
-            page.wait_for_timeout(350)
-            assert is_btn_active("#atlasModeParadigm") and not is_btn_active("#atlasModeFamily"), (
-                "#atlasModeParadigm did not switch active button state"
-            )
-            paradigm_sig = atlas_sig()
-            assert paradigm_sig["hash"] != before_sig["hash"] or paradigm_sig["nonZero"] != before_sig["nonZero"], (
-                "Clicking #atlasModeParadigm did not change #atlasField canvas pixels"
-            )
-
             page.locator("#atlasModeFamily").click()
-            page.wait_for_timeout(450)
+            page.wait_for_timeout(350)
             assert is_btn_active("#atlasModeFamily") and not is_btn_active("#atlasModeParadigm"), (
-                "#atlasModeFamily did not restore active button state"
+                "#atlasModeFamily did not switch active button state"
             )
             family_sig = atlas_sig()
-            assert family_sig["hash"] != paradigm_sig["hash"] or family_sig["nonZero"] != paradigm_sig["nonZero"], (
-                "Clicking #atlasModeFamily did not update #atlasField canvas pixels"
+            assert family_sig["hash"] != before_sig["hash"] or family_sig["nonZero"] != before_sig["nonZero"], (
+                "Clicking #atlasModeFamily did not change #atlasField canvas pixels"
+            )
+
+            page.locator("#atlasModeParadigm").click()
+            page.wait_for_timeout(450)
+            assert is_btn_active("#atlasModeParadigm") and not is_btn_active("#atlasModeFamily"), (
+                "#atlasModeParadigm did not restore active button state"
+            )
+            paradigm_sig = atlas_sig()
+            assert paradigm_sig["hash"] != family_sig["hash"] or paradigm_sig["nonZero"] != family_sig["nonZero"], (
+                "Clicking #atlasModeParadigm did not update #atlasField canvas pixels"
             )
 
             # Hover a rendered dot to verify #atlasTip.visible, then click dot to open #paperDialog
@@ -1692,51 +1694,52 @@ def run_tier1(
 
         runner.record("Tier 1", "T1-03", t1_03)
 
-        # T1-04: /survey/ L0-L4, split slider, 3 families, contracts/eval/outline
+        # T1-04: /survey/ Sec 2-7 & Stage 1-3, split slider, 3 families, contracts/eval/outline
         def t1_04() -> str:
             require_route_available(root, "survey/", skip_missing_routes)
             navigate_route(page, monitor, f"{base_url}/survey/")
+            assert page.locator("#stageTrioGrid > *").count() == 3, "Expected 3 Stage 1-3 cards in #stageTrioGrid"
             # Keyboard navigation (ArrowRight/End/ArrowLeft/Home) on #spectrumRail
-            page.locator('#spectrumRail [data-layer="L0"]').focus()
+            page.locator('#spectrumRail [data-layer="02"]').focus()
             page.keyboard.press("ArrowRight")
             page.wait_for_timeout(80)
-            assert page.evaluate("() => document.activeElement && document.activeElement.getAttribute('data-layer')") == "L1", (
-                "#spectrumRail ArrowRight did not move focus from L0 to L1"
+            assert page.evaluate("() => document.activeElement && document.activeElement.getAttribute('data-layer')") == "03", (
+                "#spectrumRail ArrowRight did not move focus from 02 to 03"
             )
-            assert page.locator('#spectrumRail [data-layer="L1"]').get_attribute("aria-selected") == "true", (
-                "#spectrumRail ArrowRight did not select L1"
+            assert page.locator('#spectrumRail [data-layer="03"]').get_attribute("aria-selected") == "true", (
+                "#spectrumRail ArrowRight did not select 03"
             )
             page.keyboard.press("End")
             page.wait_for_timeout(60)
-            assert page.evaluate("() => document.activeElement && document.activeElement.getAttribute('data-layer')") == "L4", (
-                "#spectrumRail End did not move focus to L4"
+            assert page.evaluate("() => document.activeElement && document.activeElement.getAttribute('data-layer')") == "07", (
+                "#spectrumRail End did not move focus to 07"
             )
             page.keyboard.press("ArrowRight")
             page.wait_for_timeout(60)
-            assert page.evaluate("() => document.activeElement && document.activeElement.getAttribute('data-layer')") == "L0", (
-                "#spectrumRail ArrowRight on L4 did not wrap to L0"
+            assert page.evaluate("() => document.activeElement && document.activeElement.getAttribute('data-layer')") == "02", (
+                "#spectrumRail ArrowRight on 07 did not wrap to 02"
             )
             page.keyboard.press("ArrowLeft")
             page.wait_for_timeout(60)
-            assert page.evaluate("() => document.activeElement && document.activeElement.getAttribute('data-layer')") == "L4", (
-                "#spectrumRail ArrowLeft on L0 did not wrap to L4"
+            assert page.evaluate("() => document.activeElement && document.activeElement.getAttribute('data-layer')") == "07", (
+                "#spectrumRail ArrowLeft on 02 did not wrap to 07"
             )
             page.keyboard.press("Home")
             page.wait_for_timeout(60)
-            assert page.evaluate("() => document.activeElement && document.activeElement.getAttribute('data-layer')") == "L0", (
-                "#spectrumRail Home did not move focus to L0"
+            assert page.evaluate("() => document.activeElement && document.activeElement.getAttribute('data-layer')") == "02", (
+                "#spectrumRail Home did not move focus to 02"
             )
 
             seen_stages: List[str] = []
-            for layer in ("L0", "L1", "L2", "L3", "L4"):
+            for layer in ("02", "03", "04", "05", "06", "07"):
                 tab = page.locator(f'#spectrumRail [data-layer="{layer}"]')
                 tab.click()
-                assert tab.get_attribute("aria-selected") == "true", f"{layer} tab not selected"
+                assert tab.get_attribute("aria-selected") == "true", f"Sec {layer} tab not selected"
                 txt = page.locator("#inspectorStage").inner_text().strip()
-                assert txt, f"#inspectorStage empty for {layer}"
+                assert txt, f"#inspectorStage empty for Sec {layer}"
                 seen_stages.append(txt[:80])
-            assert len(set(seen_stages)) >= 4, "L0-L4 tabs did not update #inspectorStage content"
-            assert page.locator("#pitfallsGrid > *").count() >= 3, "Expected 3 boundary pitfalls"
+            assert len(set(seen_stages)) >= 5, "Sec 2-7 tabs did not update #inspectorStage content"
+            assert page.locator("#pitfallsGrid > *").count() >= 3, "Expected 3 taxonomic guardrails"
 
             # Split slider & case tabs
             page.locator("#splitSlider").fill("74")
@@ -1755,7 +1758,7 @@ def run_tier1(
             for fam in ("WorldCoder", "Code-as-World", "VibeWorlding"):
                 assert fam in fam_txt, f"Missing family {fam!r} in #familyGrid"
 
-            # Framework tabs (contracts, eval obligations B1-B4, 9-chapter outline)
+            # Framework tabs (contracts, eval obligations B1-B4, 10-chapter outline)
             fw_tabs = page.locator("#frameworkTabs button")
             assert fw_tabs.count() >= 3, "Expected 3 framework tabs"
             fw_texts: List[str] = []
@@ -1763,13 +1766,13 @@ def run_tier1(
                 fw_tabs.nth(i).click()
                 fw_texts.append(page.locator("#frameworkStage").inner_text())
             joined_fw = "\n".join(fw_texts)
-            assert "B1" in joined_fw and "B4" in joined_fw, "Evaluation obligations B1-B4 missing"
+            assert "B1" in joined_fw and "B4" in joined_fw, "Evaluation tiers B1-B4 missing"
             assert (
                 ("§01" in joined_fw or "§1" in joined_fw)
-                and ("§09" in joined_fw or "§9" in joined_fw)
-            ) or "Chapter" in joined_fw, "Survey outline missing"
+                and ("§10" in joined_fw or "§09" in joined_fw)
+            ), "Survey 10-chapter outline missing"
             monitor.assert_clean("T1-04")
-            return "L0-L4 tabs, split slider, 3 families, and contracts/eval/outline tabs verified"
+            return "Sec 2-7 & Stage 1-3 tabs, split slider, 3 families, and contracts/B1-B4/10-chapter outline verified"
 
         runner.record("Tier 1", "T1-04", t1_04)
 
@@ -1798,19 +1801,20 @@ def run_tier1(
             page.locator("#closePaperBtn").click()
             assert not dialog.evaluate("el => Boolean(el.open)"), "#paperDialog did not close"
 
-            # Verify L0-L4 Master System Matrix & L0-L4 Unified Search Pills
+            # Verify Code WM Mechanism Matrix & Sec 2-7 Unified Search Pills
             assert page.locator("#matrixTable tbody tr").count() >= 25, "Expected >=25 rows in #matrixTable"
-            page.locator('#matrixPills [data-mfilter="L0"]').click()
-            assert 1 <= page.locator("#matrixTable tbody tr").count() <= 8, "L0 filter in #matrixPills did not narrow #matrixTable"
+            page.locator('#matrixPills [data-mfilter="audited"]').click()
+            assert page.locator("#matrixTable tbody tr").count() == 6, "Audited filter in #matrixPills did not show 6 core exemplars"
             page.locator('#matrixPills [data-mfilter="all"]').click()
 
-            page.locator('#quickParadigmBar [data-qpar="L0"]').click()
-            assert "mujoco" in page.locator("#papersContainer").inner_text().lower(), "Quick L0 filter did not surface MuJoCo in #papersContainer"
+            sec4_cnt = page.evaluate("() => window.CWM_DATA.part_counts['04']")
+            page.locator('#quickParadigmBar [data-qpar="part:04"]').click()
+            assert str(sec4_cnt) in page.locator("#resultsCounter").inner_text(), "Quick Sec 4 filter did not narrow #resultsCounter"
             page.locator("#resetFiltersTopBtn").click()
-            assert str(total_src) in page.locator("#resultsCounter").inner_text(), "Reset after L0 filter did not restore core count"
+            assert str(total_src) in page.locator("#resultsCounter").inner_text(), "Reset after Sec 4 filter did not restore full library count"
 
             monitor.assert_clean("T1-05")
-            return f"{total_src}-paper Cards/Table views, #matrixTable L0-L4 filter, unified L0-L4 search, and #paperDialog verified"
+            return f"{total_src}-paper Cards/Table views, #matrixTable mechanism filter, Sec 2-7 quick pills, and #paperDialog verified"
 
         runner.record("Tier 1", "T1-05", t1_05)
 
@@ -1825,9 +1829,9 @@ def run_tier1(
                 assert not re.search(rf"\b{re.escape(leak)}\b", main_txt, re.I), (
                     f"Unreleased benchmark detail {leak!r} leaked on /arena/"
                 )
-            int_link = page.locator('a[href*="survey/?sec=benchmark"]')
+            int_link = page.locator('a[href*="survey/?part=07"]')
             root_link = page.locator('main a[href="../"]')
-            assert int_link.count() >= 1 and int_link.first.is_visible(), "Missing relative ../survey/?sec=benchmark#library link"
+            assert int_link.count() >= 1 and int_link.first.is_visible(), "Missing relative ../survey/?part=07#library link"
             assert root_link.count() >= 1 and root_link.first.is_visible(), "Missing relative ../ overview link on /arena/"
             monitor.assert_clean("T1-06")
             return "/arena/ In Progress framing, relative links, and zero unreleased detail leaks verified"
@@ -1884,10 +1888,10 @@ def run_tier1(
         def t1_09() -> str:
             require_route_available(root, "method/", skip_missing_routes)
             navigate_route(page, monitor, f"{base_url}/method/")
-            survey_link = page.locator('a[href*="survey/?layer=L2"]')
+            survey_link = page.locator('a[href*="survey/?part=04"]')
             arena_link = page.locator('a[href*="arena/"]')
             root_link = page.locator('main a[href="../"]')
-            assert survey_link.count() >= 1 and survey_link.first.is_visible(), "Missing link to ../survey/?layer=L2#paradigms"
+            assert survey_link.count() >= 1 and survey_link.first.is_visible(), "Missing link to ../survey/?part=04#library"
             assert arena_link.count() >= 1 and arena_link.first.is_visible(), "Missing link to ../arena/"
             assert root_link.count() >= 1 and root_link.first.is_visible(), "Missing link to ../ on /method/"
 
@@ -1898,7 +1902,7 @@ def run_tier1(
             page.wait_for_timeout(80)
             assert "In Progress" in page.locator("main").inner_text(), "/method/ did not revert to English In Progress notice"
             monitor.assert_clean("T1-09")
-            return "/method/ relative links (L2 survey, /arena/, ../) & EN <-> 中文 toggle verified"
+            return "/method/ relative links (Sec 4 survey, /arena/, ../) & EN <-> 中文 toggle verified"
 
         runner.record("Tier 1", "T1-09", t1_09)
     finally:
@@ -1926,26 +1930,28 @@ def run_tier2(
         pg.set_default_timeout(timeout_ms)
         return ctx, pg, PageMonitor(pg, base_url)
 
-    # T2-01: ?layer=L3#paradigms and case-insensitive ?layer=l3#paradigms
+    # T2-01: ?part=06#paradigms and case-insensitive ?part=SEC06#paradigms
     def t2_01() -> str:
         require_route_available(root, "survey/", skip_missing_routes)
-        for q_layer in ("L3", "l3"):
+        for q_part in ("06", "SEC06"):
             ctx, pg, mon = new_ctx_page()
             try:
-                navigate_route(pg, mon, f"{base_url}/survey/?layer={q_layer}#paradigms")
-                assert pg.locator('#spectrumRail [data-layer="L3"]').get_attribute("aria-selected") == "true", (
-                    f"?layer={q_layer} did not select L3"
+                navigate_route(pg, mon, f"{base_url}/survey/?part={q_part}#paradigms")
+                assert pg.locator('#spectrumRail [data-layer="06"]').get_attribute("aria-selected") == "true", (
+                    f"?part={q_part} did not select Sec 06"
                 )
                 stage = pg.locator("#inspectorStage").inner_text()
-                assert "L3" in stage or "Hybrid" in stage, f"Unexpected L3 stage text for ?layer={q_layer}: {stage[:80]!r}"
-                mon.assert_clean(f"T2-01 ?layer={q_layer}")
+                assert "Sec 6" in stage or "Loop" in stage or "闭环" in stage, (
+                    f"Unexpected Sec 06 stage text for ?part={q_part}: {stage[:80]!r}"
+                )
+                mon.assert_clean(f"T2-01 ?part={q_part}")
             finally:
                 ctx.close()
-        return "?layer=L3 & case-insensitive ?layer=l3 activate L3 tab and details"
+        return "?part=06 & case-insensitive ?part=SEC06 activate Sec 6 tab and details"
 
     runner.record("Tier 2", "T2-01", t2_01)
 
-    # T2-02: ?sec=benchmark, case-insensitive ?sec=BENCHMARK, and ?par=l2
+    # T2-02: ?sec=benchmark, case-insensitive ?sec=BENCHMARK, and ?tier=b3
     def t2_02() -> str:
         require_route_available(root, "survey/", skip_missing_routes)
         for sec_val in ("benchmark", "BENCHMARK"):
@@ -1963,16 +1969,18 @@ def run_tier2(
 
         ctx, pg, mon = new_ctx_page()
         try:
-            navigate_route(pg, mon, f"{base_url}/survey/?par=l2#library")
-            meta_counts = pg.evaluate("() => ({ total: window.CWM_DATA.total_sources, bench: window.CWM_DATA.group_counts.benchmark })")
+            navigate_route(pg, mon, f"{base_url}/survey/?tier=b3#library")
+            meta_counts = pg.evaluate(
+                "() => ({ total: window.CWM_DATA.total_sources, bench: window.CWM_DATA.group_counts.benchmark, b3: window.CWM_DATA.eval_tier_counts.B3 })"
+            )
             cnt_txt = pg.locator("#resultsCounter").inner_text()
             nums = [int(x) for x in re.findall(r"\d+", cnt_txt)]
-            assert nums and 1 <= nums[0] < meta_counts["total"], f"Expected filtered count for ?par=l2, got {cnt_txt!r}"
-            assert pg.locator('#paradigmFilterGroup [data-par="L2"].active').count() == 1, (
-                "?par=l2 did not activate canonical L2 paradigm filter button"
+            assert nums and nums[0] == meta_counts["b3"], f"Expected {meta_counts['b3']} for ?tier=b3, got {cnt_txt!r}"
+            assert pg.locator('#paradigmFilterGroup [data-etier="B3"].active').count() == 1, (
+                "?tier=b3 did not activate canonical B3 tier filter button"
             )
-            mon.assert_clean("T2-02 ?par=l2")
-            return f"?sec=benchmark, ?sec=BENCHMARK ({meta_counts['bench']}/{meta_counts['total']}), and ?par=l2 ({nums[0]}/{meta_counts['total']}) verified"
+            mon.assert_clean("T2-02 ?tier=b3")
+            return f"?sec=benchmark, ?sec=BENCHMARK ({meta_counts['bench']}/{meta_counts['total']}), and ?tier=b3 ({nums[0]}/{meta_counts['total']}) verified"
         finally:
             ctx.close()
 
@@ -2123,6 +2131,7 @@ def run_tier2(
         sticky_fails: List[str] = []
         checked_routes: List[str] = []
         viewports = [
+            ("1440x900", 1440, 900, False),
             ("965x800", 965, 800, False),
             ("980x800", 980, 800, False),
             ("390x844", 390, 844, True),
@@ -2489,19 +2498,19 @@ def run_tier4(
         pg.set_default_timeout(timeout_ms)
         mon = PageMonitor(pg, base_url)
         try:
-            # 1. Start on /, switch to Dark theme, select L2, follow #spec-atlas-link
+            # 1. Start on /, switch to Dark theme, select Sec 04, follow #spec-atlas-link
             navigate_route(pg, mon, f"{base_url}/")
             pg.locator("#pwmThemeDark").click()
             pg.wait_for_timeout(100)
-            pg.locator('.spec-card[data-level="L2"]').click()
+            pg.locator('.spec-card[data-level="04"]').click()
             pg.locator("#spec-atlas-link").click()
             pg.wait_for_load_state("domcontentloaded")
             pg.wait_for_selector('body[data-pwm-page="survey"]')
             pg.wait_for_selector("#pwm-shell-header .pwm-global-nav", state="attached")
-            pg.wait_for_selector('#spectrumRail [data-layer="L2"]')
+            pg.wait_for_selector('#spectrumRail [data-layer="04"]')
             pg.wait_for_timeout(180)
             assert pg.locator("html").get_attribute("data-theme") == "dark", "Dark theme dropped on /survey/"
-            assert pg.locator('#spectrumRail [data-layer="L2"]').get_attribute("aria-selected") == "true", "L2 not active on /survey/"
+            assert pg.locator('#spectrumRail [data-layer="04"]').get_attribute("aria-selected") == "true", "Sec 04 not active on /survey/"
 
             # 2. Search 'worldcoder', open paper modal, inspect BibTeX, close modal
             pg.locator("#searchInput").fill("worldcoder")

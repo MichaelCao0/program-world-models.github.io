@@ -1,19 +1,717 @@
 // Auto-generated from FreedomIntelligence/Awesome-Code-World-Model by scripts/sync_survey_data.py
 window.CWM_DATA = {
-  "updated_on": "2026-11-30",
-  "literature_cutoff": "2026-11-30",
-  "total_sources": 265,
+  "updated_on": "2026-12-01",
+  "literature_cutoff": "2026-12-01",
+  "total_sources": 297,
+  "repo_organized_count": 156,
   "section_counts": {
-    "worldcoder": 54,
-    "code_as_world": 46,
-    "vibeworlding": 55
+    "worldcoder": 56,
+    "code_as_world": 49,
+    "vibeworlding": 56
   },
   "group_counts": {
     "gui": 26,
-    "benchmark": 47,
-    "comparator": 23,
-    "survey": 14
+    "benchmark": 49,
+    "comparator": 46,
+    "survey": 15
   },
+  "part_counts": {
+    "02": 39,
+    "03": 44,
+    "04": 51,
+    "05": 53,
+    "06": 35,
+    "07": 52
+  },
+  "eval_tier_counts": {
+    "B1": 16,
+    "B2": 9,
+    "B3": 21,
+    "B4": 3
+  },
+  "survey_parts": [
+    {
+      "id": "02",
+      "label": "Sec 2",
+      "title_en": "Foundations and Paradigm Evolution",
+      "title_zh": "基础与范式演化",
+      "question_en": "How do end-to-end video models, Code WMs, and emerging decoupled components relate?",
+      "question_zh": "端到端视频、Code WM 与新型解耦组件如何联系？",
+      "count": 39,
+      "primary_count": 22,
+      "comparison_count": 17,
+      "subsections": [
+        {
+          "key": "2.1",
+          "title_en": "Problem Formulation, Behavioral Probes, and Scope",
+          "title_zh": "问题定义、行为探针与范围",
+          "focus_en": "Define state, transitions, observations, and inclusion boundaries.",
+          "focus_zh": "定义状态、转移、观测与纳入边界。",
+          "primary_count": 7,
+          "comparison_count": 14,
+          "total_count": 21
+        },
+        {
+          "key": "2.2",
+          "title_en": "From End-to-End Video Models to Code World Models and Beyond",
+          "title_zh": "从端到端视频到 Code WM 及后续方向",
+          "focus_en": "Stage 1 supplies context; Stage 2 Code WMs are the focus; Stage 3 describes a target design and maturing components.",
+          "focus_zh": "Stage 1 提供背景，Stage 2 Code WM 是重点，Stage 3 描述目标架构与逐渐成熟的组件。",
+          "primary_count": 11,
+          "comparison_count": 2,
+          "total_count": 13
+        },
+        {
+          "key": "2.3",
+          "title_en": "Two-Timescale Engine Formulation",
+          "title_zh": "双时间尺度引擎形式化",
+          "focus_en": "Separate fast state execution and rendering from slower semantic edits.",
+          "focus_zh": "区分快速状态执行与渲染，以及较慢的语义编辑。",
+          "primary_count": 5,
+          "comparison_count": 1,
+          "total_count": 6
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "label": "Sec 3",
+      "title_en": "World State Substrates",
+      "title_zh": "世界状态载体",
+      "question_en": "What persists beyond the current frame, and at what granularity?",
+      "question_zh": "哪些事实跨帧持久存在，以什么粒度存储？",
+      "count": 44,
+      "primary_count": 41,
+      "comparison_count": 3,
+      "subsections": [
+        {
+          "key": "3.1",
+          "title_en": "Symbolic Tables, Bounding Boxes, and Whitebox Proxies",
+          "title_zh": "符号表、包围盒与白模代理",
+          "focus_en": "Compare Code WM ledgers, entity boxes, executable scenes, and the limitations of frame history.",
+          "focus_zh": "比较 Code WM 的状态表、实体包围盒和可执行场景，并以帧历史作为对照。",
+          "primary_count": 17,
+          "comparison_count": 0,
+          "total_count": 17
+        },
+        {
+          "key": "3.2",
+          "title_en": "Native 3D, 4D, and Multimodal Spatial Representations",
+          "title_zh": "原生 3D、4D 与多模态空间表示",
+          "focus_en": "Compare explicit spatial representations and memory with programmatic proxies.",
+          "focus_zh": "将显式空间表示和记忆与程序化代理进行比较。",
+          "primary_count": 14,
+          "comparison_count": 1,
+          "total_count": 15
+        },
+        {
+          "key": "3.3",
+          "title_en": "Commitment Granularity and Off-Screen Persistence",
+          "title_zh": "状态承诺粒度与视野外持久性",
+          "focus_en": "Distinguish stored facts, appearance caches, off-screen retention, and continued simulation.",
+          "focus_zh": "区分状态事实、外观缓存、视野外保留和持续仿真。",
+          "primary_count": 22,
+          "comparison_count": 2,
+          "total_count": 24
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "label": "Sec 4",
+      "title_en": "World Dynamics and Control",
+      "title_zh": "世界动力学与控制",
+      "question_en": "Who computes action consequences, and which state is authoritative?",
+      "question_zh": "谁计算动作后果，冲突时采用哪个状态？",
+      "count": 51,
+      "primary_count": 41,
+      "comparison_count": 10,
+      "subsections": [
+        {
+          "key": "4.1",
+          "title_en": "Programmatic and Engine Execution in Code World Models",
+          "title_zh": "Code WM 中的程序与引擎执行",
+          "focus_en": "Compare code acquisition, engine reuse, rule execution, and the division between agents and runtimes.",
+          "focus_zh": "比较代码获取、已有引擎复用、规则执行，以及 agent 与运行时的分工。",
+          "primary_count": 25,
+          "comparison_count": 5,
+          "total_count": 30
+        },
+        {
+          "key": "4.2",
+          "title_en": "Learned 3D and 4D Physical Dynamics",
+          "title_zh": "学习型 3D 与 4D 物理动力学",
+          "focus_en": "Use learned spatial transitions as a mechanism comparison to executable programs.",
+          "focus_zh": "以学习型空间转移对照可执行程序的机制与边界。",
+          "primary_count": 7,
+          "comparison_count": 7,
+          "total_count": 14
+        },
+        {
+          "key": "4.3",
+          "title_en": "MLLM Controllers and Hierarchical Control",
+          "title_zh": "MLLM 控制器与分层控制",
+          "focus_en": "Separate semantic instruction handling from per-step state updates.",
+          "focus_zh": "区分语义指令处理与逐步状态更新。",
+          "primary_count": 12,
+          "comparison_count": 1,
+          "total_count": 13
+        },
+        {
+          "key": "4.4",
+          "title_en": "Authoritative State Ownership",
+          "title_zh": "权威状态的决定权",
+          "focus_en": "Trace conflict resolution when executable state and generated observations disagree.",
+          "focus_zh": "追踪可执行状态与生成观察不一致时的处理规则。",
+          "primary_count": 16,
+          "comparison_count": 0,
+          "total_count": 16
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "label": "Sec 5",
+      "title_en": "Generative Neural Rendering",
+      "title_zh": "生成式神经渲染",
+      "question_en": "How does world state constrain appearance over time?",
+      "question_zh": "世界状态如何约束持续生成的外观？",
+      "count": 53,
+      "primary_count": 48,
+      "comparison_count": 5,
+      "subsections": [
+        {
+          "key": "5.1",
+          "title_en": "Conditioning Interfaces and Geometric Memory",
+          "title_zh": "条件接口与几何记忆",
+          "focus_en": "Compare projected proxies, geometric signals, references, and coordinate-indexed appearance memory.",
+          "focus_zh": "比较投影 proxy、几何信号、参考图及坐标索引的外观记忆。",
+          "primary_count": 37,
+          "comparison_count": 0,
+          "total_count": 37
+        },
+        {
+          "key": "5.2",
+          "title_en": "Sim-to-Real Training and Real-Time Streaming",
+          "title_zh": "Sim-to-Real 训练与实时流式生成",
+          "focus_en": "Compare data pairing, adaptation, causal sampling, latency, and memory budgets.",
+          "focus_zh": "比较数据配对、适配、因果采样、时延与记忆预算。",
+          "primary_count": 18,
+          "comparison_count": 1,
+          "total_count": 19
+        },
+        {
+          "key": "5.3",
+          "title_en": "Proxy Leakage and Cross-Proxy Invariance",
+          "title_zh": "Proxy 泄漏与跨 Proxy 不变性",
+          "focus_en": "Separate structure and motion adherence from unwanted proxy appearance transfer.",
+          "focus_zh": "区分结构与运动遵循，以及不期望的 proxy 外观迁移。",
+          "primary_count": 7,
+          "comparison_count": 5,
+          "total_count": 12
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "label": "Sec 6",
+      "title_en": "Closing the Loop",
+      "title_zh": "闭环",
+      "question_en": "What can observations and live edits change in a running world?",
+      "question_zh": "观察与在线编辑可以改变运行中世界的哪些部分？",
+      "count": 35,
+      "primary_count": 27,
+      "comparison_count": 8,
+      "subsections": [
+        {
+          "key": "6.1",
+          "title_en": "Observation Feedback and Writeback Gating",
+          "title_zh": "观测反馈与回写门控",
+          "focus_en": "Separate visual history, appearance memory, state writeback, and action-mediated feedback.",
+          "focus_zh": "分别比较视觉历史、外观记忆、状态回写与经由动作产生的反馈。",
+          "primary_count": 11,
+          "comparison_count": 2,
+          "total_count": 13
+        },
+        {
+          "key": "6.2",
+          "title_en": "World Editing and Save-Load Consistency",
+          "title_zh": "世界编辑与存取档一致性",
+          "focus_en": "Compare edit scope, preservation of unaffected state, and serialization.",
+          "focus_zh": "比较编辑范围、未受影响状态的保留和序列化。",
+          "primary_count": 14,
+          "comparison_count": 2,
+          "total_count": 16
+        },
+        {
+          "key": "6.3",
+          "title_en": "Live Steering and Two-Timescale Execution",
+          "title_zh": "实时操控与双时间尺度执行",
+          "focus_en": "Compare continuous execution with staged, validated semantic or rule edits.",
+          "focus_zh": "比较持续执行与分阶段检查、提交的语义或规则编辑。",
+          "primary_count": 10,
+          "comparison_count": 4,
+          "total_count": 14
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "label": "Sec 7",
+      "title_en": "Evaluation and Benchmarks",
+      "title_zh": "评测与基准",
+      "question_en": "Which layer does a benchmark test, under what conditions?",
+      "question_zh": "基准测试哪个环节，使用什么条件和指标？",
+      "count": 52,
+      "primary_count": 50,
+      "comparison_count": 2,
+      "subsections": [
+        {
+          "key": "7.1",
+          "title_en": "Functional Evaluation Hierarchy",
+          "title_zh": "功能评测体系",
+          "focus_en": "Use the manuscript’s current B1–B4 definitions, with target-specific metrics and protocols.",
+          "focus_zh": "采用现稿 B1–B4 定义，分别记录对象、指标和实验协议。",
+          "primary_count": 46,
+          "comparison_count": 2,
+          "total_count": 48
+        },
+        {
+          "key": "7.2",
+          "title_en": "Evaluation Pitfalls and Open Gaps",
+          "title_zh": "评测陷阱与未覆盖问题",
+          "focus_en": "Check judge disagreement, matched budgets, feedback conflicts, and systems reporting.",
+          "focus_zh": "检查评判器分歧、预算匹配、反馈冲突与系统性能报告。",
+          "primary_count": 9,
+          "comparison_count": 1,
+          "total_count": 10
+        }
+      ]
+    }
+  ],
+  "monthly_series": [
+    {
+      "ym": "2025-01",
+      "total": 0,
+      "by_part": {
+        "02": 0,
+        "03": 0,
+        "04": 0,
+        "05": 0,
+        "06": 0,
+        "07": 0
+      }
+    },
+    {
+      "ym": "2025-02",
+      "total": 5,
+      "by_part": {
+        "02": 1,
+        "03": 0,
+        "04": 1,
+        "05": 2,
+        "06": 0,
+        "07": 1
+      }
+    },
+    {
+      "ym": "2025-03",
+      "total": 4,
+      "by_part": {
+        "02": 1,
+        "03": 0,
+        "04": 2,
+        "05": 1,
+        "06": 0,
+        "07": 0
+      }
+    },
+    {
+      "ym": "2025-04",
+      "total": 5,
+      "by_part": {
+        "02": 0,
+        "03": 2,
+        "04": 2,
+        "05": 1,
+        "06": 0,
+        "07": 0
+      }
+    },
+    {
+      "ym": "2025-05",
+      "total": 4,
+      "by_part": {
+        "02": 2,
+        "03": 0,
+        "04": 1,
+        "05": 0,
+        "06": 0,
+        "07": 1
+      }
+    },
+    {
+      "ym": "2025-06",
+      "total": 1,
+      "by_part": {
+        "02": 0,
+        "03": 0,
+        "04": 0,
+        "05": 1,
+        "06": 0,
+        "07": 0
+      }
+    },
+    {
+      "ym": "2025-07",
+      "total": 1,
+      "by_part": {
+        "02": 0,
+        "03": 1,
+        "04": 0,
+        "05": 0,
+        "06": 0,
+        "07": 0
+      }
+    },
+    {
+      "ym": "2025-08",
+      "total": 1,
+      "by_part": {
+        "02": 0,
+        "03": 0,
+        "04": 1,
+        "05": 0,
+        "06": 0,
+        "07": 0
+      }
+    },
+    {
+      "ym": "2025-09",
+      "total": 1,
+      "by_part": {
+        "02": 1,
+        "03": 0,
+        "04": 0,
+        "05": 0,
+        "06": 0,
+        "07": 0
+      }
+    },
+    {
+      "ym": "2025-10",
+      "total": 5,
+      "by_part": {
+        "02": 1,
+        "03": 1,
+        "04": 2,
+        "05": 0,
+        "06": 0,
+        "07": 1
+      }
+    },
+    {
+      "ym": "2025-11",
+      "total": 2,
+      "by_part": {
+        "02": 0,
+        "03": 1,
+        "04": 0,
+        "05": 1,
+        "06": 0,
+        "07": 0
+      }
+    },
+    {
+      "ym": "2025-12",
+      "total": 4,
+      "by_part": {
+        "02": 1,
+        "03": 1,
+        "04": 2,
+        "05": 0,
+        "06": 0,
+        "07": 0
+      }
+    },
+    {
+      "ym": "2026-01",
+      "total": 6,
+      "by_part": {
+        "02": 0,
+        "03": 1,
+        "04": 4,
+        "05": 1,
+        "06": 0,
+        "07": 0
+      }
+    },
+    {
+      "ym": "2026-02",
+      "total": 10,
+      "by_part": {
+        "02": 2,
+        "03": 2,
+        "04": 6,
+        "05": 0,
+        "06": 0,
+        "07": 0
+      }
+    },
+    {
+      "ym": "2026-03",
+      "total": 2,
+      "by_part": {
+        "02": 0,
+        "03": 1,
+        "04": 1,
+        "05": 0,
+        "06": 0,
+        "07": 0
+      }
+    },
+    {
+      "ym": "2026-04",
+      "total": 3,
+      "by_part": {
+        "02": 1,
+        "03": 1,
+        "04": 0,
+        "05": 0,
+        "06": 0,
+        "07": 1
+      }
+    },
+    {
+      "ym": "2026-05",
+      "total": 15,
+      "by_part": {
+        "02": 2,
+        "03": 4,
+        "04": 8,
+        "05": 0,
+        "06": 0,
+        "07": 1
+      }
+    },
+    {
+      "ym": "2026-06",
+      "total": 10,
+      "by_part": {
+        "02": 2,
+        "03": 2,
+        "04": 2,
+        "05": 0,
+        "06": 0,
+        "07": 4
+      }
+    },
+    {
+      "ym": "2026-07",
+      "total": 14,
+      "by_part": {
+        "02": 2,
+        "03": 1,
+        "04": 9,
+        "05": 1,
+        "06": 0,
+        "07": 1
+      }
+    },
+    {
+      "ym": "2026-08",
+      "total": 18,
+      "by_part": {
+        "02": 4,
+        "03": 6,
+        "04": 7,
+        "05": 0,
+        "06": 0,
+        "07": 1
+      }
+    },
+    {
+      "ym": "2026-09",
+      "total": 15,
+      "by_part": {
+        "02": 3,
+        "03": 5,
+        "04": 3,
+        "05": 1,
+        "06": 0,
+        "07": 3
+      }
+    },
+    {
+      "ym": "2026-10",
+      "total": 75,
+      "by_part": {
+        "02": 5,
+        "03": 26,
+        "04": 19,
+        "05": 6,
+        "06": 2,
+        "07": 17
+      }
+    },
+    {
+      "ym": "2026-11",
+      "total": 71,
+      "by_part": {
+        "02": 10,
+        "03": 20,
+        "04": 14,
+        "05": 8,
+        "06": 1,
+        "07": 18
+      }
+    }
+  ],
+  "mechanism_systems": [
+    {
+      "id": "2608.25927",
+      "label": "CWM",
+      "focus": "coding agent 如何通过可复用代码维护世界，并连接视频生成",
+      "acquisition": "扩展已有引擎与 proxy primitives；并非全部从零生成",
+      "state": "可执行状态与视觉状态分开表示",
+      "execution": "agent 处理高层决策，代码执行频繁的状态更新",
+      "rendering": "状态编译为粗 proxy 视频，并结合文本条件",
+      "feedback": "反馈改变哪些字段仍需专项核查",
+      "runtime": "代码、agent 和渲染的频率分离；端到端性能待专项比较",
+      "sections": [
+        "02",
+        "03",
+        "04",
+        "05"
+      ],
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2608.25927v1",
+          "location": "§3.1、§4.1",
+          "depth": "targeted_fulltext"
+        }
+      ]
+    },
+    {
+      "id": "2609.10540",
+      "label": "PWM",
+      "focus": "3D 实体、非视觉属性和规则如何形成可执行的持久世界",
+      "acquisition": "视觉布局初始化，agent 将世界规格写成引擎可读程序",
+      "state": "3D OBB、实体属性、关系与规则",
+      "execution": "轻量引擎检查动作并提交规则后果",
+      "rendering": "投影控制信号，配合时序历史和几何对齐外观记忆",
+      "feedback": "渲染记忆更新与世界规则回写分开记录",
+      "runtime": "分块自回归渲染；实时性待专项比较",
+      "sections": [
+        "02",
+        "03",
+        "04",
+        "05"
+      ],
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2609.10540v2",
+          "location": "§4.1–4.2、§4.4.2",
+          "depth": "targeted_fulltext"
+        }
+      ]
+    },
+    {
+      "id": "2610.26811",
+      "label": "State World Models",
+      "focus": "规则先确定后果，视觉反馈在兼容条件下影响后续状态",
+      "acquisition": "coding agent 编写类型化世界定义",
+      "state": "语义、空间事实与规则状态",
+      "execution": "运行时先执行规则，再进行视觉生成",
+      "rendering": "规则约束下的条件编译与冻结视频渲染器",
+      "feedback": "接受规则兼容的观察更新，不推翻已确定的规则结果",
+      "runtime": "规则与回写顺序已查；在线编辑和时延另行核查",
+      "sections": [
+        "02",
+        "03",
+        "04",
+        "06"
+      ],
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2610.26811v1",
+          "location": "摘要、附录 F.1；结合既有主库机制记录",
+          "depth": "targeted_fulltext"
+        }
+      ]
+    },
+    {
+      "id": "2610.01614",
+      "label": "Oneira",
+      "focus": "可执行状态表怎样吸收新观察到的实体",
+      "acquisition": "agent 规划交互并维护可扩展世界状态",
+      "state": "包含实体与属性的世界状态表",
+      "execution": "确定性表更新与视觉补全分工",
+      "rendering": "状态派生的粗视觉条件；完整接口留待 Sec 5",
+      "feedback": "注册新实体；移动对象在视野内静止后可重新注册",
+      "runtime": "本轮未核查端到端时延",
+      "sections": [
+        "03",
+        "04",
+        "06"
+      ],
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2610.01614v1",
+          "location": "§3.2、式 5–7",
+          "depth": "targeted_fulltext"
+        }
+      ]
+    },
+    {
+      "id": "2611.24869",
+      "label": "WorldRuler",
+      "focus": "可执行规则图与感知绑定怎样共同维护世界",
+      "acquisition": "将可配置规则组织为执行图；生成细节继续核查",
+      "state": "3D 规则图、实体状态与感知绑定",
+      "execution": "执行规则所规定的状态变化",
+      "rendering": "与规则图关联的视频生成；条件格式继续核查",
+      "feedback": "更新实例绑定和局部几何，区分规则结果与视觉证据",
+      "runtime": "保存恢复相关机制已定向阅读；时延待查",
+      "sections": [
+        "03",
+        "04",
+        "06"
+      ],
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2611.24869v2",
+          "location": "§3.2–3.3、§5.3",
+          "depth": "targeted_fulltext"
+        }
+      ]
+    },
+    {
+      "id": "2610.27999",
+      "label": "Matrix-Game 4.0",
+      "focus": "引擎、coding agent 与因果视频渲染怎样组成可玩系统",
+      "acquisition": "coding agent 修改已有游戏代码与场景",
+      "state": "引擎持有游戏实体、属性与交互规则",
+      "execution": "引擎确定动作后果，agent 改写玩法",
+      "rendering": "低模 proxy、动态语义条件与自回归视频",
+      "feedback": "已读流程为引擎到渲染；不据此推断感知回写能力",
+      "runtime": "交互性能需分别读取吞吐率与按键到显示延迟",
+      "sections": [
+        "02",
+        "04",
+        "05",
+        "06",
+        "07"
+      ],
+      "evidence": [
+        {
+          "url": "https://arxiv.org/html/2610.27999v1",
+          "location": "§2、§5、§6.4",
+          "depth": "targeted_fulltext"
+        }
+      ]
+    }
+  ],
   "sections": [
     {
       "id": "worldcoder",
@@ -21,7 +719,7 @@ window.CWM_DATA = {
       "description_en": "State-level executable dynamics: transition mechanisms, world-program induction, planning, and model repair, without generated appearance.",
       "title_zh": "WorldCoder-type · 程序化动力学",
       "description_zh": "纯状态层面的可执行动力学：转移机制、世界程序归纳、规划与模型修复，不生成外观。",
-      "count": 54
+      "count": 56
     },
     {
       "id": "code_as_world",
@@ -29,7 +727,7 @@ window.CWM_DATA = {
       "description_en": "Code keeps persistent state and rules over a whitebox/proxy world; a generative renderer supplies appearance.",
       "title_zh": "Code-as-World-type · 白模世界 + 生成式渲染",
       "description_zh": "代码维护白模/proxy 世界的持久状态与规则，由生成式渲染器补全外观。",
-      "count": 46
+      "count": 49
     },
     {
       "id": "vibeworlding",
@@ -37,10 +735,206 @@ window.CWM_DATA = {
       "description_en": "Code specifies the full 3D world (geometry, materials, layout, and optionally physics) for conventional rendering or simulation; static scenes included.",
       "title_zh": "VibeWorlding-type · agentic 3D 世界构建",
       "description_zh": "代码写出完整 3D 世界（几何、材质、布局，可含物理），由常规渲染器或仿真器执行；包含静态场景。",
-      "count": 55
+      "count": 56
     }
   ],
   "papers": [
+    {
+      "id": "mundo",
+      "citation_key": "cwm_mundo",
+      "title": "Mundo: Towards Customizable World Models",
+      "alias": "Mundo",
+      "authors": [
+        "Yihang Luo",
+        "Zunnan Xu",
+        "Shangchen Zhou",
+        "Yushi Lan",
+        "Kang Liao",
+        "Zerui Gong",
+        "Xiao-Ming Wu",
+        "Qingyi Tao",
+        "Zhonghua Wu",
+        "Bixuan Jin",
+        "Fei Wang",
+        "Zhi Hou",
+        "Xiaogang Wang",
+        "Xingang Pan",
+        "Chen Change Loy"
+      ],
+      "year": 2026,
+      "date_sort": "2026-11-27",
+      "date_display": "2026-11-27",
+      "source_url": "https://arxiv.org/abs/2611.37932",
+      "arxiv_id": "2611.37932",
+      "doi": null,
+      "source_type": "preprint",
+      "section": "code_as_world",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "core",
+      "code_roles": [
+        "transition",
+        "observation"
+      ],
+      "tags": [
+        "scene-reconstruction",
+        "physical-simulation",
+        "neural-rendering"
+      ],
+      "review_depth": "targeted_fulltext",
+      "review_badge": "FT",
+      "summary_en": "Images are reconstructed into an editable 3D proxy. A scene program specifies objects and physical parameters; scripts and usually MuJoCo evolve state. Proxy frames condition a video renderer together with context views.",
+      "summary_zh": "从图像重建可编辑的三维代理场景；场景程序指定对象和物理参数，脚本及通常采用的 MuJoCo 推进状态，代理帧与参考视图共同控制视频渲染。",
+      "evidence_notes": "Project announced 2026-10-23; the linked preprint was first submitted 2026-11-27. Stable catalogue ID and citation key retained. The scene program specifies state and simulation rules; executable scripts/physics advance it. Video is the observation, so O is absent. Authors report slow rendering, small-object interaction errors and no long-horizon memory mechanism. Demos do not establish general physical fidelity or downstream robot-training gains. Author blog explicitly gives Published October 23, 2026. This establishes the dated announcement, not an audited first code or model release. New arXiv metadata and abstract checked on 2026-12-01; earlier targeted method review used the official project material.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "04",
+        "05"
+      ],
+      "repo_subsecs": [
+        "3.1",
+        "4.1",
+        "5.1"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "primary",
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_mundo,\n  title = {{Mundo: Towards Customizable World Models}},\n  author = {Yihang Luo and Zunnan Xu and Shangchen Zhou and Yushi Lan and Kang Liao and Zerui Gong and Xiao-Ming Wu and Qingyi Tao and Zhonghua Wu and Bixuan Jin and Fei Wang and Zhi Hou and Xiaogang Wang and Xingang Pan and Chen Change Loy},\n  year = {2026},\n  eprint = {2611.37932},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.37932},\n}"
+    },
+    {
+      "id": "2611.37359",
+      "citation_key": "cwm_2611_37359",
+      "title": "MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned Memory",
+      "alias": "MemoRenderer / CodeMemBench",
+      "authors": [
+        "Ming Lin",
+        "Li Yin",
+        "Zehuan Huang",
+        "Yuzhen Wang",
+        "Yang-Tian Sun",
+        "Haoran Feng",
+        "Jianyi Zhang",
+        "Zhenghao Song",
+        "Hongxing Fan",
+        "Yan-Pei Cao",
+        "Lu Sheng"
+      ],
+      "year": 2026,
+      "date_sort": "2026-11-27",
+      "date_display": "2026-11-27",
+      "source_url": "https://arxiv.org/abs/2611.37359",
+      "arxiv_id": "2611.37359",
+      "doi": null,
+      "source_type": "preprint",
+      "section": "code_as_world",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "eval_tier": "B3",
+      "scope": "enabling",
+      "code_roles": [
+        "observation"
+      ],
+      "tags": [
+        "persistent-memory",
+        "rendering-interface",
+        "evaluation"
+      ],
+      "review_depth": "targeted_fulltext",
+      "review_badge": "FT",
+      "summary_en": "Aligns persistent appearance memory with code-world geometry using normal and instance maps, world/camera memory and instance-specific attention caches; introduces CodeMemBench.",
+      "summary_zh": "利用法线、实例图、世界／相机记忆和实例级注意力缓存，将持久外观记忆与代码世界几何对齐，并提出 CodeMemBench。",
+      "evidence_notes": "Targeted review: geometry-aligned memory and CodeMemBench protocol. Static/dynamic totals and memory-eligible subsets use different denominators; do not collapse them into one accuracy.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "05",
+        "07"
+      ],
+      "repo_subsecs": [
+        "3.3",
+        "5.1",
+        "7.1"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "05": "primary",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2611_37359,\n  title = {{MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned Memory}},\n  author = {Ming Lin and Li Yin and Zehuan Huang and Yuzhen Wang and Yang-Tian Sun and Haoran Feng and Jianyi Zhang and Zhenghao Song and Hongxing Fan and Yan-Pei Cao and Lu Sheng},\n  year = {2026},\n  eprint = {2611.37359},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.37359},\n}"
+    },
+    {
+      "id": "2611.37003",
+      "citation_key": "cwm_2611_37003",
+      "title": "World-R0: A Unified Representation for World Modeling",
+      "alias": "World-R0",
+      "authors": [
+        "Yifeng Shi",
+        "Mingwei Xing",
+        "Xinliang Wang",
+        "Jinrang Jia",
+        "Zhenjia Li"
+      ],
+      "year": 2026,
+      "date_sort": "2026-11-27",
+      "date_display": "2026-11-27",
+      "source_url": "https://arxiv.org/abs/2611.37003",
+      "arxiv_id": "2611.37003",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "comparator",
+      "code_roles": [],
+      "tags": [
+        "3d-world-representation"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Uses a causal encoder and asymmetric distillation for unified video, action and 3D representations; representation unification does not by itself supply executable world rules.",
+      "summary_zh": "通过因果编码器和非对称蒸馏统一视频、动作与三维表示；统一表征本身不提供可执行世界规则。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03"
+      ],
+      "repo_subsecs": [
+        "3.2"
+      ],
+      "repo_roles": {
+        "03": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 3",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2611_37003,\n  title = {{World-R0: A Unified Representation for World Modeling}},\n  author = {Yifeng Shi and Mingwei Xing and Xinliang Wang and Jinrang Jia and Zhenjia Li},\n  year = {2026},\n  eprint = {2611.37003},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.37003},\n}"
+    },
     {
       "id": "genrender",
       "citation_key": "li2026generativerenderers",
@@ -58,6 +952,8 @@ window.CWM_DATA = {
         "Haoqin Hong",
         "Xuyang Liu",
         "Yuxuan Tian",
+        "Chaoran Feng",
+        "Yue Su",
         "Shihong Huang",
         "Yuzhe Chen",
         "Jiarui Chen",
@@ -77,6 +973,12 @@ window.CWM_DATA = {
         "Wulin Xie",
         "Shu Wu",
         "Yan Huang",
+        "Yanbiao Ma",
+        "Shaofeng Zhang",
+        "Yuchao Gu",
+        "Kevin Qinghong Lin",
+        "Fangqiang Ding",
+        "Linfeng Zhang",
         "Wai Lam"
       ],
       "year": 2026,
@@ -89,6 +991,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "survey",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "survey",
       "code_roles": [],
       "tags": [
@@ -97,17 +1000,22 @@ window.CWM_DATA = {
       ],
       "review_depth": "targeted_fulltext",
       "review_badge": "FT",
-      "summary_en": "Surveys conditional video models as generative renderers along a T0–T3b specification ladder covering appearance/structure conditioning, pre-sampled versus causally streamed proxies, 68 systems and 29 benchmarks.",
-      "summary_zh": "以生成式视频渲染器为中心，按 T0–T3b 规格阶梯梳理外观与结构条件接口、预固定与因果流式代理渲染（68 个系统与 29 个基准）。",
+      "summary_en": "A related survey of video models as generative renderers, organized by upstream specification and rendering interfaces; treat its evolving project counts as dated snapshots.",
+      "summary_zh": "生成式视频渲染器相关综述，按上游规格与渲染接口组织；项目页动态计数应注明快照日期。",
       "evidence_notes": "Survey hub and living bibliography verified available by 2026-11-26; arXiv preprint listed as forthcoming.",
       "comparison_en": "It centers on the video renderer along a T0–T3b conditioning specification ladder, where code engines are one upstream proxy source among traditional G-buffers and neural states. Our survey centers on executable code as the world substrate—spanning state-only dynamics (01), proxy+renderer worlds (02) and full 3D engine code (03)—and uses L0–L4 to separate upstream state ownership.",
       "comparison_zh": "该综述以视频渲染器为中心，按上游规格阶梯（T0–T3b）组织条件视频生成，代码引擎只是其中一种上游代理源。本综述以可执行代码世界本身为中心，覆盖纯状态动力学（01）、白模加生成式渲染（02）与完整三维世界构建（03），并用 L0–L4 拆解上游状态决定权。",
       "related_ids": [],
-      "paradigm": "Survey",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "02",
+      "stage": "Survey",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
-      "bibtex": "@misc{li2026generativerenderers,\n  title = {{Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond}},\n  author = {Xinye Li and Liuzhou Zhang and Te Sun and Shipeng Luo and Lingshuai Lin and Yijie Jin and Zirui Lang and Guian Fang and Haoqin Hong and Xuyang Liu and Yuxuan Tian and Shihong Huang and Yuzhe Chen and Jiarui Chen and Jiaxin Fang and Kexu Cheng and Hanqing Wang and Xiangnan Wu and Jingwen Wu and Haojing Chen and Haodong Chen and Disen Lan and Yuanlei Wang and Ye Huang and Zhenhao Zhang and Dengpeng Wu and Tinghe Zhang and Wulin Xie and Shu Wu and Yan Huang and Wai Lam},\n  year = {2026},\n  url = {https://genrender-hub.github.io/},\n  note = {Project resource; verified available by 2026-11-26; first release date unverified},\n}"
+      "bibtex": "@misc{li2026generativerenderers,\n  title = {{Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond}},\n  author = {Xinye Li and Liuzhou Zhang and Te Sun and Shipeng Luo and Lingshuai Lin and Yijie Jin and Zirui Lang and Guian Fang and Haoqin Hong and Xuyang Liu and Yuxuan Tian and Chaoran Feng and Yue Su and Shihong Huang and Yuzhe Chen and Jiarui Chen and Jiaxin Fang and Kexu Cheng and Hanqing Wang and Xiangnan Wu and Jingwen Wu and Haojing Chen and Haodong Chen and Disen Lan and Yuanlei Wang and Ye Huang and Zhenhao Zhang and Dengpeng Wu and Tinghe Zhang and Wulin Xie and Shu Wu and Yan Huang and Yanbiao Ma and Shaofeng Zhang and Yuchao Gu and Kevin Qinghong Lin and Fangqiang Ding and Linfeng Zhang and Wai Lam},\n  year = {2026},\n  url = {https://genrender-hub.github.io/},\n  note = {Project resource; verified available by 2026-11-26; first release date unverified},\n}"
     },
     {
       "id": "2611.36484",
@@ -139,6 +1047,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "observation"
@@ -158,11 +1067,218 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2611_36484,\n  title = {{MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds}},\n  author = {Yonghao Yu and Ruihan Yu and Sho Kuno and Muyao Niu and Yu-Ju Tsai and Zheng-Hui Huang and Fengbo Lan and Guixu Lin and Runyi Li and Chuanhao Li and Ming-Hsuan Yang and Kaipeng Zhang and Zhixiang Wang},\n  year = {2026},\n  eprint = {2611.36484},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.36484},\n}"
+    },
+    {
+      "id": "2611.36445",
+      "citation_key": "cwm_2611_36445",
+      "title": "Apollo World: Building Driveable Worlds at Scale",
+      "alias": "Apollo World",
+      "authors": [
+        "Chao Ban",
+        "Yangyang Chang",
+        "Kai Cheng",
+        "Yu Guo",
+        "Baicheng Li",
+        "Jixuan Li",
+        "Nengjia Li",
+        "Shuyuan Li",
+        "Shurui Liu",
+        "Ruilin Lu",
+        "Zhongchang Luo",
+        "Linwei Song",
+        "Mai Su",
+        "Hao Sun",
+        "Rihui Sun",
+        "Xiaolin Sun",
+        "Yufan Sun",
+        "Aoze Wang",
+        "Xingshuo Wang",
+        "Dong Wu",
+        "Huaxing Yang",
+        "Jing Yang",
+        "Weifeng Yao",
+        "Jin Yu",
+        "Jingni Yuan",
+        "Qishi Zhang",
+        "Baozhu Zhao",
+        "Mingze Zhao",
+        "Liang Wang",
+        "Ze Yang"
+      ],
+      "year": 2026,
+      "date_sort": "2026-11-26",
+      "date_display": "2026-11-26",
+      "source_url": "https://arxiv.org/abs/2611.36445",
+      "arxiv_id": "2611.36445",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "comparator",
+      "code_roles": [],
+      "tags": [
+        "semantic-control",
+        "rendering-interface"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Separates goal-conditioned traffic-agent evolution from causal multi-view camera and LiDAR generation, using structured scene conditions for driving world simulation.",
+      "summary_zh": "将目标条件交通 agent 演化与因果多视角相机、LiDAR 生成分离，以结构化场景条件支持驾驶世界仿真。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "04",
+        "05"
+      ],
+      "repo_subsecs": [
+        "4.3",
+        "5.1"
+      ],
+      "repo_roles": {
+        "04": "primary",
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 1",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2611_36445,\n  title = {{Apollo World: Building Driveable Worlds at Scale}},\n  author = {Chao Ban and Yangyang Chang and Kai Cheng and Yu Guo and Baicheng Li and Jixuan Li and Nengjia Li and Shuyuan Li and Shurui Liu and Ruilin Lu and Zhongchang Luo and Linwei Song and Mai Su and Hao Sun and Rihui Sun and Xiaolin Sun and Yufan Sun and Aoze Wang and Xingshuo Wang and Dong Wu and Huaxing Yang and Jing Yang and Weifeng Yao and Jin Yu and Jingni Yuan and Qishi Zhang and Baozhu Zhao and Mingze Zhao and Liang Wang and Ze Yang},\n  year = {2026},\n  eprint = {2611.36445},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.36445},\n}"
+    },
+    {
+      "id": "2611.36334",
+      "citation_key": "cwm_2611_36334",
+      "title": "BoschDreams-7V: Controllable Surround-View Video World Model for Long-Horizon Autonomous Driving",
+      "alias": "BoschDreams-7V",
+      "authors": [
+        "Chaokang Jiang",
+        "Yucai Bai",
+        "Peng Zhou",
+        "Frank Zhang"
+      ],
+      "year": 2026,
+      "date_sort": "2026-11-26",
+      "date_display": "2026-11-26",
+      "source_url": "https://arxiv.org/abs/2611.36334",
+      "arxiv_id": "2611.36334",
+      "doi": null,
+      "source_type": "preprint",
+      "section": "code_as_world",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "enabling",
+      "code_roles": [
+        "transition",
+        "observation"
+      ],
+      "tags": [
+        "programmatic-dynamics",
+        "rendering-interface",
+        "streaming-generation"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "An explicit traffic simulator projects HD maps and 3D boxes to seven cameras, while a causal diffusion renderer synthesizes surround video through staged distillation.",
+      "summary_zh": "由显式交通仿真器向七个相机投影 HD map 与三维包围框，因果扩散渲染器经分阶段蒸馏生成环视视频。",
+      "evidence_notes": "Abstract-level evidence only. The 480p one-step and 720p four-step results are separate operating points, not interchangeable speed/quality claims.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "04",
+        "05"
+      ],
+      "repo_subsecs": [
+        "4.1",
+        "5.1",
+        "5.2"
+      ],
+      "repo_roles": {
+        "04": "primary",
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2611_36334,\n  title = {{BoschDreams-7V: Controllable Surround-View Video World Model for Long-Horizon Autonomous Driving}},\n  author = {Chaokang Jiang and Yucai Bai and Peng Zhou and Frank Zhang},\n  year = {2026},\n  eprint = {2611.36334},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.36334},\n}"
+    },
+    {
+      "id": "2611.35702",
+      "citation_key": "cwm_2611_35702",
+      "title": "From Watching to Playing: Auto-Playing Video Games with a Self-Constructed Code World Model",
+      "alias": "PlaySmith",
+      "authors": [
+        "Yao Tong",
+        "Jiaxin Qi",
+        "Yan Cui",
+        "Yuhua Zheng",
+        "Jianqiang Huang"
+      ],
+      "year": 2026,
+      "date_sort": "2026-11-26",
+      "date_display": "2026-11-26",
+      "source_url": "https://arxiv.org/abs/2611.35702",
+      "arxiv_id": "2611.35702",
+      "doi": null,
+      "source_type": "preprint",
+      "section": "worldcoder",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "core",
+      "code_roles": [
+        "transition"
+      ],
+      "tags": [
+        "world-model-foundations",
+        "programmatic-dynamics"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Builds persistent visual observers, executable predictors and rollout-based controllers from interaction with browser games; its dynamics contribution is distinct from generative rendering.",
+      "summary_zh": "从浏览器游戏交互构建持久视觉观察器、可执行预测器与 rollout 控制器；其动力学贡献与生成式渲染分别讨论。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "02",
+        "04"
+      ],
+      "repo_subsecs": [
+        "2.1",
+        "4.1"
+      ],
+      "repo_roles": {
+        "02": "comparison",
+        "04": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2611_35702,\n  title = {{From Watching to Playing: Auto-Playing Video Games with a Self-Constructed Code World Model}},\n  author = {Yao Tong and Jiaxin Qi and Yan Cui and Yuhua Zheng and Jianqiang Huang},\n  year = {2026},\n  eprint = {2611.35702},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.35702},\n}"
     },
     {
       "id": "2611.34849",
@@ -194,6 +1310,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "vibeworlding",
+      "eval_tier": null,
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -210,7 +1327,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.2"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -245,6 +1373,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "observation"
@@ -263,7 +1392,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "05",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -292,6 +1426,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": "B4",
       "scope": "core",
       "code_roles": [
         "transition",
@@ -311,7 +1446,21 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "05",
+        "07"
+      ],
+      "repo_subsecs": [
+        "5.2",
+        "7.1"
+      ],
+      "repo_roles": {
+        "05": "primary",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "05",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -347,6 +1496,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -365,7 +1515,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "02"
+      ],
+      "repo_subsecs": [
+        "2.1"
+      ],
+      "repo_roles": {
+        "02": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -390,6 +1551,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "observation"
@@ -408,7 +1570,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "03"
+      ],
+      "repo_subsecs": [
+        "3.1"
+      ],
+      "repo_roles": {
+        "03": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -436,6 +1609,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "vibeworlding",
+      "eval_tier": "B1",
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -452,7 +1626,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -486,6 +1671,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -505,7 +1691,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -534,6 +1725,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -553,7 +1745,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -579,6 +1776,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "adjacent",
       "code_roles": [],
       "tags": [
@@ -588,13 +1786,24 @@ window.CWM_DATA = {
       ],
       "review_depth": "abstract",
       "review_badge": "A",
-      "summary_en": "Trains an end-to-end desktop world model with surprise-gated slot memory and residual latent rendering to predict post-action screens and recall off-screen files.",
-      "summary_zh": "将桌面环境建模为带惊奇门控槽位记忆与残差潜渲染的端到端交互式世界模型，从键鼠动作预测下一屏并保持屏外文件内容。",
+      "summary_en": "Interactive Neural Computers studies persistent modular memory in a neural desktop/GUI simulator, including memory transplantation; it is a scope comparator for spatial worlds.",
+      "summary_zh": "INC 研究神经桌面／GUI 仿真中的持久模块化记忆及记忆移植，作为空间世界的范围对照。",
       "evidence_notes": "Placed in Other · GUI as a neural-memory desktop simulator counterpart to renderable-code GUI world models.",
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [
+        "02"
+      ],
+      "repo_subsecs": [
+        "2.1"
+      ],
+      "repo_roles": {
+        "02": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -623,6 +1832,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": "B2",
       "scope": "core",
       "code_roles": [
         "transition",
@@ -642,7 +1852,24 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "04",
+        "05",
+        "07"
+      ],
+      "repo_subsecs": [
+        "4.4",
+        "5.3",
+        "7.1"
+      ],
+      "repo_roles": {
+        "04": "primary",
+        "05": "primary",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -667,6 +1894,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -686,7 +1914,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -717,6 +1950,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -734,7 +1968,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -775,6 +2014,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "observation"
@@ -793,7 +2033,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "05",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -826,6 +2071,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "observation"
@@ -844,7 +2090,25 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "03",
+        "05",
+        "06"
+      ],
+      "repo_subsecs": [
+        "3.3",
+        "5.1",
+        "5.2",
+        "6.1"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "05": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -870,6 +2134,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -889,7 +2154,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -921,6 +2191,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "video_wm",
+      "eval_tier": "B3",
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -937,11 +2208,139 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L4",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1",
+        "7.2"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2611_31803,\n  title = {{SceneMemBench: A Benchmark for Scene Memory in Interactive Video World Models}},\n  author = {Yuheng Si and Linye Lyu and Jiawei Zhou and Lingyi Du and Nanfei Ye and Aobo Liu and Yu Liu and Yu Li and Cheng Zhuo},\n  year = {2026},\n  eprint = {2611.31803},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.31803},\n}"
+    },
+    {
+      "id": "2611.30898",
+      "citation_key": "cwm_2611_30898",
+      "title": "World Models as Native Latent Action Models",
+      "alias": "NativeLAM / PAWlicy",
+      "authors": [
+        "Qinyue Li",
+        "Weijie Qiao",
+        "Qingyi Tao",
+        "Zerui Gong",
+        "Zhe Yang",
+        "Quanzhou Li",
+        "Taolin Zhang",
+        "Jinglin He",
+        "Zhonghua Wu",
+        "Chen Change Loy"
+      ],
+      "year": 2026,
+      "date_sort": "2026-11-23",
+      "date_display": "2026-11-23",
+      "source_url": "https://arxiv.org/abs/2611.30898",
+      "arxiv_id": "2611.30898",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "comparator",
+      "code_roles": [],
+      "tags": [
+        "learned-dynamics"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Learns inverse and forward latent-action dynamics within a video diffusion backbone for action representation and policy transfer; retained as a robotics comparison.",
+      "summary_zh": "在视频扩散骨干中学习潜在动作的逆向与前向动力学，用于动作表征和策略迁移，作为机器人方向的对照。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "04"
+      ],
+      "repo_subsecs": [
+        "4.2"
+      ],
+      "repo_roles": {
+        "04": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 3",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2611_30898,\n  title = {{World Models as Native Latent Action Models}},\n  author = {Qinyue Li and Weijie Qiao and Qingyi Tao and Zerui Gong and Zhe Yang and Quanzhou Li and Taolin Zhang and Jinglin He and Zhonghua Wu and Chen Change Loy},\n  year = {2026},\n  eprint = {2611.30898},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.30898},\n}"
+    },
+    {
+      "id": "2611.30573",
+      "citation_key": "cwm_2611_30573",
+      "title": "Write, Evolve, Read: Streaming Cameras into a Persistent World State for 4D Occupancy Forecasting",
+      "alias": "PersistWorld",
+      "authors": [
+        "ZiAn Wang",
+        "Tianyi Wang",
+        "Zhihao Chen",
+        "Manni Cui",
+        "Junkai Chen",
+        "ZhiJin Chen",
+        "Ruiqi Liu",
+        "Junfei Wu",
+        "Huanyu Zhang",
+        "Shu Wu"
+      ],
+      "year": 2026,
+      "date_sort": "2026-11-23",
+      "date_display": "2026-11-23",
+      "source_url": "https://arxiv.org/abs/2611.30573",
+      "arxiv_id": "2611.30573",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "comparator",
+      "code_roles": [],
+      "tags": [
+        "persistent-memory"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Maintains scene-anchored 3D occupancy memory through write, evolve and read operations for driving-scene forecasting; distinct from the PERSIST video-generation paper.",
+      "summary_zh": "以写入、演化和读取维护场景锚定的三维占据记忆，用于驾驶场景预测；与 PERSIST 视频生成论文分别收录。",
+      "evidence_notes": "Different title and arXiv identifier from PERSIST (2603.03482); no duplicate merge.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03"
+      ],
+      "repo_subsecs": [
+        "3.3"
+      ],
+      "repo_roles": {
+        "03": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 1",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2611_30573,\n  title = {{Write, Evolve, Read: Streaming Cameras into a Persistent World State for 4D Occupancy Forecasting}},\n  author = {ZiAn Wang and Tianyi Wang and Zhihao Chen and Manni Cui and Junkai Chen and ZhiJin Chen and Ruiqi Liu and Junfei Wu and Huanyu Zhang and Shu Wu},\n  year = {2026},\n  eprint = {2611.30573},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.30573},\n}"
     },
     {
       "id": "2611.30226",
@@ -970,6 +2369,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "vibeworlding",
+      "eval_tier": null,
       "scope": "benchmark",
       "code_roles": [
         "transition",
@@ -987,11 +2387,76 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2611_30226,\n  title = {{VeriWorld: A Verifiable Visual SWE-Bench for Spatial Reasoning in 3D Environments}},\n  author = {Yan Zheng and ShengYun Peng and Xuyao Liang and Xiaoyan Cong and Nuo Chen and Bangya Liu and Zihan Wang and Wenyan Cong and Zhiwen Fan and Zhangyang Wang},\n  year = {2026},\n  eprint = {2611.30226},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.30226},\n}"
+    },
+    {
+      "id": "2611.30042",
+      "citation_key": "cwm_2611_30042",
+      "title": "SWAM: State-aware World Action Model for Multi-Agent 3D Environments",
+      "alias": "SWAM",
+      "authors": [
+        "Jenna Kang",
+        "Bingxuan Li",
+        "Colin Groth",
+        "Anatolii Evdokimov",
+        "Sai Zhang",
+        "Qi Sun"
+      ],
+      "year": 2026,
+      "date_sort": "2026-11-23",
+      "date_display": "2026-11-23",
+      "source_url": "https://arxiv.org/abs/2611.30042",
+      "arxiv_id": "2611.30042",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "comparator",
+      "code_roles": [],
+      "tags": [
+        "persistent-memory",
+        "learned-dynamics",
+        "state-authority"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Maintains multi-agent 3D state independently of generated RGB, combining motion priors with learned scene-conditioned corrections before visual synthesis.",
+      "summary_zh": "独立于生成 RGB 维护多 agent 三维状态，以运动先验和学习到的场景修正驱动状态演化，再合成观测。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "04"
+      ],
+      "repo_subsecs": [
+        "3.3",
+        "4.2",
+        "4.4"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 3",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2611_30042,\n  title = {{SWAM: State-aware World Action Model for Multi-Agent 3D Environments}},\n  author = {Jenna Kang and Bingxuan Li and Colin Groth and Anatolii Evdokimov and Sai Zhang and Qi Sun},\n  year = {2026},\n  eprint = {2611.30042},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.30042},\n}"
     },
     {
       "id": "2611.29238",
@@ -1018,6 +2483,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -1037,7 +2503,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -1071,6 +2542,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "video_wm",
+      "eval_tier": "B3",
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -1087,7 +2559,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L4",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -1114,6 +2597,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": "B3",
       "scope": "core",
       "code_roles": [
         "transition",
@@ -1133,7 +2617,27 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "03",
+        "05",
+        "06",
+        "07"
+      ],
+      "repo_subsecs": [
+        "3.3",
+        "5.1",
+        "6.1",
+        "7.1"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "05": "primary",
+        "06": "primary",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -1160,6 +2664,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "observation"
@@ -1178,7 +2683,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -1207,6 +2717,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "vibeworlding",
+      "eval_tier": null,
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -1223,7 +2734,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -1251,6 +2767,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "video_wm",
+      "eval_tier": "B3",
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -1267,7 +2784,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L4",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -1320,6 +2848,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -1338,10 +2867,27 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
-      "feedback_regime": "I · Action-Mediated Proxy Stream",
-      "feedback_note_en": "Executable game rule engine maintains world state and emits synchronized proxy chunks rendered causally by a block-causal DiT (L2).",
-      "feedback_note_zh": "可执行游戏规则引擎维护权威状态并生成同步代理分块，由分块因果 DiT 流式渲染画面（L2）。",
+      "repo_secs": [
+        "02",
+        "05",
+        "06"
+      ],
+      "repo_subsecs": [
+        "2.3",
+        "5.2",
+        "6.3"
+      ],
+      "repo_roles": {
+        "02": "primary",
+        "05": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
       "bibtex": "@misc{zhang2026zing,\n  title = {{Zing-1.0: A Playable World System Built on Controllable Rendering}},\n  author = {Wenbo Zhang and Guoli Zhang and Xuewen Yu and Xueliang Yang and Jiangqiao Yan and Teng Xia and Xinmiao Wu and Zeyang Tian and Haoze Sun and Jinghui Niu and Hongli Ning and Zhiyuan Liu and Xinna Liu and Weimin Liu and Jialin Liu and Tianpeng Li and Kejun Li and Jun Li and Jiawen Li and Yirong He and Haoyuan Guo and Bosheng Gong and Junhao Gao and Xiaoxiao Fu and Xuezhi Chen and Shengdong Chen and Mingyang Chen and Diying Chen and Yinglun Chai and Yiwen Cai},\n  year = {2026},\n  eprint = {2611.27336},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.27336},\n}"
     },
     {
@@ -1375,8 +2921,8 @@ window.CWM_DATA = {
         "Jiaheng Liu"
       ],
       "year": 2026,
-      "date_sort": "2026-11-20",
-      "date_display": "2026-11-20",
+      "date_sort": "2026-11-19",
+      "date_display": "2026-11-19",
       "source_url": "https://arxiv.org/abs/2611.26595",
       "arxiv_id": "2611.26595",
       "doi": null,
@@ -1384,6 +2930,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "adjacent",
       "code_roles": [
         "observation"
@@ -1394,13 +2941,24 @@ window.CWM_DATA = {
       ],
       "review_depth": "targeted_fulltext",
       "review_badge": "FT",
-      "summary_en": "Empirical study cited in §5.2 comparing coarse versus medium programmatic proxy granularity and prompt grounding in code-to-video synthesis.",
-      "summary_zh": "综述 §5.2 代理粒度实证对照：系统比较粗粒度与中等粒度程序代理及文本接地方式对生成质量与泄漏的影响。",
+      "summary_en": "Coda-DaVinci studies proxy granularity, physics and prompting, then uses a task-adaptive multi-agent harness to select generation routes and refine executable scene proxies.",
+      "summary_zh": "Coda-DaVinci 研究 proxy 粒度、物理和提示，并以任务自适应多 agent 框架选择生成路线、构建和修复场景 proxy。",
       "evidence_notes": "Cited in the Survey manuscript (§2–§7) as an L0–L4 paradigm anchor or observation-interface comparator.",
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "05"
+      ],
+      "repo_subsecs": [
+        "5.3"
+      ],
+      "repo_roles": {
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "05",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -1433,6 +2991,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [],
       "tags": [
@@ -1448,11 +3007,141 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
-      "feedback_regime": "I · Dynamic-Context Proxy Stream",
-      "feedback_note_en": "Game engine evolves world state while ContextRenderer compresses visual history to follow dynamic proxy updates (L2).",
-      "feedback_note_zh": "游戏引擎推进权威状态，ContextRenderer 压缩视觉历史以持续跟随动态代理变化（L2）。",
+      "repo_secs": [
+        "05"
+      ],
+      "repo_subsecs": [
+        "5.1",
+        "5.3"
+      ],
+      "repo_roles": {
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "05",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2611_25838,\n  title = {{ContextRenderer: Dynamic-Context Video Generation for Interactive Game Worlds}},\n  author = {Runze Wang and Fei Zha and Bing He and Ke Xu and Zhongyuan Wu and Yuxuan Xie and Wenzheng Wu and Zhongyuan Liu and Youcheng Cai and Ligang Liu},\n  year = {2026},\n  eprint = {2611.25838},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.25838},\n}"
+    },
+    {
+      "id": "2611.25500",
+      "citation_key": "cwm_2611_25500",
+      "title": "PRIO: Pre-trained Representation for Interactive Objects in 4D Worlds",
+      "alias": "PRIO",
+      "authors": [
+        "Shixun Huang",
+        "Lifu Wei",
+        "Yue Chang",
+        "Chen Geng",
+        "Heng Zhang",
+        "Jinhyung Ahn",
+        "Caoliwen Wang",
+        "Siyuan Chen",
+        "Donglai Xiang",
+        "Jiajun Wu",
+        "Peter Yichen Chen"
+      ],
+      "year": 2026,
+      "date_sort": "2026-11-19",
+      "date_display": "2026-11-19",
+      "source_url": "https://arxiv.org/abs/2611.25500",
+      "arxiv_id": "2611.25500",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "enabling",
+      "code_roles": [],
+      "tags": [
+        "3d-world-representation",
+        "learned-dynamics"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Predicts an object configuration-space representation from static geometry, then uses it for physics-based interactive dynamics rather than invoking a neural predictor at every simulation step.",
+      "summary_zh": "从静态几何预测物体配置空间表示，再用于物理交互动力学，无需在每个仿真步重新调用神经预测器。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "04"
+      ],
+      "repo_subsecs": [
+        "3.2",
+        "4.2"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 3",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2611_25500,\n  title = {{PRIO: Pre-trained Representation for Interactive Objects in 4D Worlds}},\n  author = {Shixun Huang and Lifu Wei and Yue Chang and Chen Geng and Heng Zhang and Jinhyung Ahn and Caoliwen Wang and Siyuan Chen and Donglai Xiang and Jiajun Wu and Peter Yichen Chen},\n  year = {2026},\n  eprint = {2611.25500},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.25500},\n}"
+    },
+    {
+      "id": "deepmind2026genie4",
+      "citation_key": "deepmind2026genie4",
+      "title": "Genie 4 is now available",
+      "alias": "Genie 4",
+      "authors": [
+        "Diego Rivas",
+        "Pavan Kumar"
+      ],
+      "year": 2026,
+      "date_sort": "2026-11-18",
+      "date_display": "2026-11-18",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/",
+      "arxiv_id": null,
+      "doi": null,
+      "source_type": "project",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "comparator",
+      "code_roles": [],
+      "tags": [
+        "unlabeled-reference",
+        "real-time-world",
+        "multimodal"
+      ],
+      "review_depth": "targeted_fulltext",
+      "review_badge": "FT",
+      "summary_en": "Official product announcement for interactive world generation with live text steering and native audio; internal state and dynamics architecture are not disclosed.",
+      "summary_zh": "支持实时文本操控与原生音频的交互世界产品发布；内部状态与动力学架构尚未公开。",
+      "evidence_notes": "Official product announcement; internal state implementation is not fully disclosed. The date is the cited announcement date.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "02",
+        "06"
+      ],
+      "repo_subsecs": [
+        "2.2",
+        "6.3"
+      ],
+      "repo_roles": {
+        "02": "comparison",
+        "06": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 1",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{deepmind2026genie4,\n  title = {{Genie 4 is now available}},\n  author = {Diego Rivas and Pavan Kumar},\n  year = {2026},\n  url = {https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/},\n  note = {Project resource; date follows the cited author announcement},\n}"
     },
     {
       "id": "2611.24869",
@@ -1480,6 +3169,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": "B3",
       "scope": "core",
       "code_roles": [
         "transition",
@@ -1498,10 +3188,35 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L3",
-      "feedback_regime": "III · State Writeback",
-      "feedback_note_en": "Executable 3D rule graph coordinates configurable rules and entity states in a closed loop with video generation and perceptual feedback (L3).",
-      "feedback_note_zh": "可执行三维规则图在闭环中协调自定义规则、持久实体状态、视频生成与感知反馈（L3 共享动力学）。",
+      "repo_secs": [
+        "03",
+        "04",
+        "06",
+        "07"
+      ],
+      "repo_subsecs": [
+        "3.1",
+        "3.3",
+        "4.1",
+        "4.3",
+        "4.4",
+        "6.1",
+        "6.2",
+        "6.3",
+        "7.1"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "primary",
+        "06": "primary",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
+      "feedback_regime": "3D Rule Graph + Binding Update",
+      "feedback_note_en": "Executable 3D rule graph coordinates configurable rules, entity states, video generation, and instance bindings.",
+      "feedback_note_zh": "可执行三维规则图协调可配置规则、实体状态、视频生成与实例感知绑定。",
       "bibtex": "@misc{cwm_2611_24869,\n  title = {{WorldRuler: Interactive World Modeling under Configurable Rules}},\n  author = {Mingliang Zhai and Chuanhao Li and Jiaming Tan and Zhen Li and Yuwei Wu and Yunde Jia and Zian Meng and Yuanyang Yin and Kaipeng Zhang},\n  year = {2026},\n  eprint = {2611.24869},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.24869},\n}"
     },
     {
@@ -1524,6 +3239,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "observation"
@@ -1542,7 +3258,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -1572,6 +3293,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -1590,7 +3312,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -1625,6 +3352,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "video_wm",
+      "eval_tier": "B3",
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -1639,11 +3367,85 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L4",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1",
+        "7.2"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2611_24408,\n  title = {{StrideWorld: Benchmarking Scene Rigidity and Action Consistency in Interactive Video World Model}},\n  author = {Chuang Wang and Rui Nie and Jie Song and Junyuan Gao and Jiahe Song and Haitao Zhou and Boyu Zhu and Xing Li and Jiang Wu and Conghui He and Qian Yu and Weijia Li},\n  year = {2026},\n  eprint = {2611.24408},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.24408},\n}"
+    },
+    {
+      "id": "2611.24193",
+      "citation_key": "cwm_2611_24193",
+      "title": "WM^MLLM: Turning MLLMs into World Models",
+      "alias": "WM^MLLM",
+      "authors": [
+        "Baiang Li",
+        "Enze Xie",
+        "Jincheng Yu",
+        "Jin Wang",
+        "Haozhe Liu",
+        "Yitong Li",
+        "Juanxi Tian",
+        "Felix Heide"
+      ],
+      "year": 2026,
+      "date_sort": "2026-11-18",
+      "date_display": "2026-11-18",
+      "source_url": "https://arxiv.org/abs/2611.24193",
+      "arxiv_id": "2611.24193",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "comparator",
+      "code_roles": [],
+      "tags": [
+        "semantic-control",
+        "state-writeback",
+        "world-editing"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Uses MLLMs to maintain and revise panoramic world state, with image generation proposing local edits and verification controlling their acceptance.",
+      "summary_zh": "由 MLLM 维护并修订全景世界状态，图像生成提出局部编辑，验证过程控制编辑是否被接受。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "04",
+        "06"
+      ],
+      "repo_subsecs": [
+        "4.3",
+        "6.1",
+        "6.2"
+      ],
+      "repo_roles": {
+        "04": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 1",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2611_24193,\n  title = {{WM^MLLM: Turning MLLMs into World Models}},\n  author = {Baiang Li and Enze Xie and Jincheng Yu and Jin Wang and Haozhe Liu and Yitong Li and Juanxi Tian and Felix Heide},\n  year = {2026},\n  eprint = {2611.24193},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.24193},\n}"
     },
     {
       "id": "2611.24073",
@@ -1667,6 +3469,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "vibeworlding",
+      "eval_tier": "B1",
       "scope": "benchmark",
       "code_roles": [
         "transition",
@@ -1685,7 +3488,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -1719,6 +3533,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [],
       "tags": [
@@ -1727,16 +3542,29 @@ window.CWM_DATA = {
       ],
       "review_depth": "targeted_fulltext",
       "review_badge": "FT",
-      "summary_en": "Pairs bidirectional creation and four-step causal streaming via ProForcing over multi-granularity structural proxies, an appearance reference and language, while the upstream engine supplies state and motion.",
-      "summary_zh": "Invoker-Render（Code World Model 2.0）通过 ProForcing 在多粒度结构代理、外观参考与文本条件下统一双向创作与四步因果流式渲染，由上游引擎锁定状态与运动。",
+      "summary_en": "CWM 2.0 develops Invoker-Render and ProForcing for bidirectional and four-step streaming code-conditioned rendering; its main contribution should be separated from upstream program authoring.",
+      "summary_zh": "CWM 2.0 以 Invoker-Render、ProForcing 改进代码条件下的双向与四步流式渲染；主要贡献应与上游程序构建区分。",
       "evidence_notes": "Upgraded from project record invoker-render to arXiv:2611.22925; official repository at https://github.com/inclusionAI/CodeWorldModel.",
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
-      "feedback_regime": "I · Multi-Scale Structural Proxy",
-      "feedback_note_en": "Upstream engine fixes camera and entity motion in a structural proxy streamed by Invoker-Render (L2).",
-      "feedback_note_zh": "上游引擎在结构化 proxy 中锁定相机与实体运动，由 Invoker-Render 流式渲染外观（L2）。",
+      "repo_secs": [
+        "05"
+      ],
+      "repo_subsecs": [
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "repo_roles": {
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "05",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
       "bibtex": "@misc{wang2026cwm2,\n  title = {{Code World Model 2.0: Towards Infinite Controllable Video Generation}},\n  author = {Ruoyu Wang and Hao Zhong and Yanming Yang and Jiahao Tian and Lin Liu and Biao Gong and Guoshan Lu and Yiding Tian and Chunhua Shen and Zhenzhong Lan and Chi Zhang},\n  year = {2026},\n  eprint = {2611.22925},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.22925},\n}"
     },
     {
@@ -1768,6 +3596,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "survey",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "survey",
       "code_roles": [],
       "tags": [
@@ -1784,7 +3613,12 @@ window.CWM_DATA = {
       "comparison_en": "It surveys coding agents that write and test programs for physical robots, labs, and controllers broadly—covering policies, rewards, tasks, and simulators under a physical-CI testing lens. Our survey focuses specifically on world models whose executable code carries persistent world state, transition rules, or 3D structure across L0–L4 transition authority and rendering contracts.",
       "comparison_zh": "该综述从“物理世界即测试集”的广义视角梳理面向机器人、实验室与控制器的编程智能体（涵盖策略、奖励、任务与仿真测试）；本综述则聚焦于以可执行代码承载持久世界状态、转移规则或 3D 结构的世界模型及其 L0–L4 决定权与渲染契约。",
       "related_ids": [],
-      "paradigm": "Survey",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "02",
+      "stage": "Survey",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -1814,6 +3648,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "video_wm",
+      "eval_tier": "B3",
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -1830,7 +3665,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L4",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -1866,6 +3712,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "video_wm",
+      "eval_tier": "B3",
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -1880,7 +3727,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L4",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -1911,6 +3769,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -1928,10 +3787,32 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L0",
-      "feedback_regime": "I · Engine-Authoritative Rendering",
-      "feedback_note_en": "Pairs a hand-authored game engine with a video model; the engine computes interaction outcomes before rendering without pixel writeback (L0).",
-      "feedback_note_zh": "手写游戏引擎与视频渲染模型配对，交互结果由引擎在渲染前权威计算且不回写像素（L0 引擎权威）。",
+      "repo_secs": [
+        "02",
+        "04",
+        "05",
+        "06"
+      ],
+      "repo_subsecs": [
+        "2.2",
+        "4.1",
+        "4.4",
+        "5.1",
+        "5.3",
+        "6.3"
+      ],
+      "repo_roles": {
+        "02": "primary",
+        "04": "primary",
+        "05": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
+      "feedback_regime": "Engine-Authoritative Rendering",
+      "feedback_note_en": "Game engine computes event timing, outcomes, and camera state before generative video rendering.",
+      "feedback_note_zh": "游戏引擎权威计算事件时机、结果与相机状态，再驱动生成式视频渲染。",
       "bibtex": "@misc{cwm_2611_19247,\n  title = {{GameWM: Toward Next-Generation Video Games with Interaction-Centric World Models}},\n  author = {Bing He and Runze Wang and Fei Zha and Zhongyuan Wu and Ke Xu and Tao Zhuang and Yuxuan Xie and Zhongyuan Liu},\n  year = {2026},\n  eprint = {2611.19247},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.19247},\n}"
     },
     {
@@ -1957,6 +3838,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -1975,7 +3857,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "04"
+      ],
+      "repo_subsecs": [
+        "4.1"
+      ],
+      "repo_roles": {
+        "04": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -2004,6 +3897,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "observation"
@@ -2020,7 +3914,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -2056,6 +3955,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "vibeworlding",
+      "eval_tier": null,
       "scope": "benchmark",
       "code_roles": [
         "transition",
@@ -2073,7 +3973,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -2098,6 +4003,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [],
       "tags": [
@@ -2107,16 +4013,33 @@ window.CWM_DATA = {
       ],
       "review_depth": "targeted_fulltext",
       "review_badge": "FT",
-      "summary_en": "Implements causal four-step chunked streaming video generation over depth and semantic proxies exported from Code World Model and CARLA driving state.",
-      "summary_zh": "在 Code World Model 与 CARLA 导出的深度和语义代理上实现四步因果分块流式视频渲染。",
+      "summary_en": "A causal streaming CWM implementation: a 0.71-second video chunk takes 5.1 seconds on one H200 in the reported setup. Streaming here does not imply real-time interaction.",
+      "summary_zh": "CWM 的因果流式实现：报告配置中单 H200 用 5.1 秒生成 0.71 秒视频块，尚非实时交互。",
       "evidence_notes": "Project repository and Hugging Face checkpoints verified available by 2026-11-12; extends Code World Model proxies to causal chunk streaming.",
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
-      "feedback_regime": "I · Causal Chunk Proxy Stream",
-      "feedback_note_en": "CARLA / CWM code state emits depth and semantic proxies rendered causally in four-step streaming chunks (L2).",
-      "feedback_note_zh": "CARLA / CWM 代码状态导出深度与语义代理，以四步因果分块方式流式渲染视频（L2）。",
+      "repo_secs": [
+        "02",
+        "05",
+        "06"
+      ],
+      "repo_subsecs": [
+        "2.3",
+        "5.2",
+        "6.3"
+      ],
+      "repo_roles": {
+        "02": "comparison",
+        "05": "comparison",
+        "06": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
       "bibtex": "@misc{liao2026streamingcwm,\n  title = {{Streaming Code World Model}},\n  author = {Tingting Liao and Guangyi Liu},\n  year = {2026},\n  url = {https://github.com/TingtingLiao/streaming-code-world-model},\n  note = {Project resource; verified available by 2026-11-12; first release date unverified},\n}"
     },
     {
@@ -2137,6 +4060,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -2156,7 +4080,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "04"
+      ],
+      "repo_subsecs": [
+        "4.1"
+      ],
+      "repo_roles": {
+        "04": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -2189,6 +4124,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "code_as_world",
+      "eval_tier": "B2",
       "scope": "benchmark",
       "code_roles": [
         "observation"
@@ -2205,7 +4141,21 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "05",
+        "07"
+      ],
+      "repo_subsecs": [
+        "5.3",
+        "7.1"
+      ],
+      "repo_roles": {
+        "05": "comparison",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -2237,7 +4187,6 @@ window.CWM_DATA = {
         "Xuanyu Zheng",
         "Bin Wen",
         "Tingting Gao",
-        "Wentao Zhang",
         "Jiale Cao"
       ],
       "year": 2026,
@@ -2250,6 +4199,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "vibeworlding",
+      "eval_tier": "B2",
       "scope": "benchmark",
       "code_roles": [
         "observation"
@@ -2266,11 +4216,22 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
-      "bibtex": "@misc{cwm_2611_15789,\n  title = {{VibePrevisBench: Evaluating Agentic Coding for 4D Scene Generation in Blender}},\n  author = {Yuzhe Chen and Muxi Diao and Lele Yang and Wenbin Xu and Xuyang Liu and Qile Su and Changyi Liu and Jiankang Chen and Kaiyu Jiang and Haoyu Zhang and Hongyi Fu and Jianxiong Wang and Tianke Zhang and Haonan Fan and Yingxin Li and Bingyi Li and Xu Wang and Xuanyu Zheng and Bin Wen and Tingting Gao and Wentao Zhang and Jiale Cao},\n  year = {2026},\n  eprint = {2611.15789},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.15789},\n}"
+      "bibtex": "@misc{cwm_2611_15789,\n  title = {{VibePrevisBench: Evaluating Agentic Coding for 4D Scene Generation in Blender}},\n  author = {Yuzhe Chen and Muxi Diao and Lele Yang and Wenbin Xu and Xuyang Liu and Qile Su and Changyi Liu and Jiankang Chen and Kaiyu Jiang and Haoyu Zhang and Hongyi Fu and Jianxiong Wang and Tianke Zhang and Haonan Fan and Yingxin Li and Bingyi Li and Xu Wang and Xuanyu Zheng and Bin Wen and Tingting Gao and Jiale Cao},\n  year = {2026},\n  eprint = {2611.15789},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.15789},\n}"
     },
     {
       "id": "2611.15602",
@@ -2299,6 +4260,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "observation"
@@ -2316,7 +4278,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "05"
+      ],
+      "repo_subsecs": [
+        "5.1"
+      ],
+      "repo_roles": {
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "05",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -2344,6 +4317,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "worldcoder",
+      "eval_tier": null,
       "scope": "benchmark",
       "code_roles": [
         "transition"
@@ -2360,7 +4334,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -2389,6 +4368,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -2407,7 +4387,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "05",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -2416,7 +4401,7 @@ window.CWM_DATA = {
     {
       "id": "2611.12324",
       "citation_key": "cwm_2611_12324",
-      "title": "How Many Exposures Does a World Model Need? Learning Unseen Game Mechanics at Test Time",
+      "title": "How Many Exposures Does a World Model Need? Learning Mechanics in Unseen Games at Test Time",
       "alias": "MechEval",
       "authors": [
         "Ku Onoda",
@@ -2434,6 +4419,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "worldcoder",
+      "eval_tier": null,
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -2450,11 +4436,16 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
-      "bibtex": "@misc{cwm_2611_12324,\n  title = {{How Many Exposures Does a World Model Need? Learning Unseen Game Mechanics at Test Time}},\n  author = {Ku Onoda and Haruto Kawano and Shota Takashiro and Kohei Hayashi},\n  year = {2026},\n  eprint = {2611.12324},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.12324},\n}"
+      "bibtex": "@misc{cwm_2611_12324,\n  title = {{How Many Exposures Does a World Model Need? Learning Mechanics in Unseen Games at Test Time}},\n  author = {Ku Onoda and Haruto Kawano and Shota Takashiro and Kohei Hayashi},\n  year = {2026},\n  eprint = {2611.12324},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.12324},\n}"
     },
     {
       "id": "2611.11344",
@@ -2478,6 +4469,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -2496,7 +4488,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -2535,6 +4532,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "video_wm",
+      "eval_tier": null,
       "scope": "resource",
       "code_roles": [],
       "tags": [
@@ -2551,7 +4549,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L4",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -2583,6 +4586,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -2601,7 +4605,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "06"
+      ],
+      "repo_subsecs": [
+        "6.2"
+      ],
+      "repo_roles": {
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "06",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -2634,6 +4649,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -2653,7 +4669,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "04"
+      ],
+      "repo_subsecs": [
+        "4.1"
+      ],
+      "repo_roles": {
+        "04": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -2689,6 +4716,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "vibeworlding",
+      "eval_tier": "B1",
       "scope": "benchmark",
       "code_roles": [
         "transition",
@@ -2706,7 +4734,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -2735,6 +4774,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "comparator",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -2744,13 +4784,39 @@ window.CWM_DATA = {
       ],
       "review_depth": "targeted_fulltext",
       "review_badge": "FT",
-      "summary_en": "L4 explicit-state neural world model: learns to update a 3D occupancy grid and tracked entities with a neural network in real time while ray-casting depth/semantic maps to a diffusion renderer.",
+      "summary_en": "Explicit-state neural world model: learns to update a 3D occupancy grid and tracked entities with a neural network in real time while ray-casting depth/semantic maps to a diffusion renderer.",
       "summary_zh": "L4 显式三维状态神经世界模型：用神经网络实时更新三维占据网格与实体状态，并投射深度/语义图驱动扩散渲染器（显式状态 ≠ 执行代码）。",
       "evidence_notes": "Cited in the Survey manuscript (§2–§7) as an L0–L4 paradigm anchor or observation-interface comparator.",
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L4",
+      "repo_secs": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "06"
+      ],
+      "repo_subsecs": [
+        "2.2",
+        "3.2",
+        "3.3",
+        "4.2",
+        "4.4",
+        "5.1",
+        "6.2",
+        "6.3"
+      ],
+      "repo_roles": {
+        "02": "primary",
+        "03": "primary",
+        "04": "primary",
+        "05": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 3",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -2781,6 +4847,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "adjacent",
       "code_roles": [],
       "tags": [
@@ -2796,7 +4863,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -2876,6 +4948,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "resource",
       "code_roles": [
         "transition",
@@ -2893,7 +4966,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -2920,6 +4998,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "transition"
@@ -2936,11 +5015,82 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2611_02807,\n  title = {{Creating Hybrid Interactive Narrative Systems with LLM: From Formal Description to Evaluation}},\n  author = {Jules Clerc and Domitile Lourdeaux and Mohamed Sallak and Marc Ravaine},\n  year = {2026},\n  eprint = {2611.02807},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.02807},\n}"
+    },
+    {
+      "id": "2611.02341",
+      "citation_key": "cwm_2611_02341",
+      "title": "AgiWorld: An Agentic Video World Model for Building Persistent Worlds",
+      "alias": "AgiWorld",
+      "authors": [
+        "Shaoheng Fang",
+        "Yiqun Mei",
+        "Hanwen Jiang",
+        "Xin Sun",
+        "Haitian Zheng",
+        "Hao Tan",
+        "Kalyan Sunkavalli",
+        "Georgios Pavlakos",
+        "Qixing Huang",
+        "Yiwei Hu"
+      ],
+      "year": 2026,
+      "date_sort": "2026-11-02",
+      "date_display": "2026-11-02",
+      "source_url": "https://arxiv.org/abs/2611.02341",
+      "arxiv_id": "2611.02341",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "comparator",
+      "code_roles": [],
+      "tags": [
+        "persistent-memory",
+        "semantic-control",
+        "state-writeback"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Combines agent-level planning with spatial memory and generated video chunks, using geometric alignment and occlusion-aware history retrieval for world interaction.",
+      "summary_zh": "将 agent 规划、空间记忆与视频片段生成结合，以几何对齐和遮挡感知历史检索支持世界交互。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "04",
+        "06"
+      ],
+      "repo_subsecs": [
+        "3.3",
+        "4.3",
+        "6.1"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 1",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2611_02341,\n  title = {{AgiWorld: An Agentic Video World Model for Building Persistent Worlds}},\n  author = {Shaoheng Fang and Yiqun Mei and Hanwen Jiang and Xin Sun and Haitian Zheng and Hao Tan and Kalyan Sunkavalli and Georgios Pavlakos and Qixing Huang and Yiwei Hu},\n  year = {2026},\n  eprint = {2611.02341},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.02341},\n}"
     },
     {
       "id": "2610.40798",
@@ -2963,6 +5113,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -2979,7 +5130,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -3010,6 +5166,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -3029,7 +5186,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -3060,6 +5222,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -3079,7 +5242,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "05",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -3104,6 +5272,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "observation"
@@ -3122,7 +5291,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -3149,6 +5323,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -3167,7 +5342,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -3181,6 +5361,8 @@ window.CWM_DATA = {
       "authors": [
         "Yuzhe Wu",
         "Zijun Lin",
+        "Cheston Tan",
+        "Bihan Wen",
         "Yeying Jin"
       ],
       "year": 2026,
@@ -3193,6 +5375,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "adjacent",
       "code_roles": [
         "observation"
@@ -3211,11 +5394,16 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "05",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
-      "bibtex": "@misc{cwm_2610_40339,\n  title = {{Wizard: Manipulate Any World in Real Time via Agentic Control}},\n  author = {Yuzhe Wu and Zijun Lin and Yeying Jin},\n  year = {2026},\n  eprint = {2610.40339},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.40339},\n}"
+      "bibtex": "@misc{cwm_2610_40339,\n  title = {{Wizard: Manipulate Any World in Real Time via Agentic Control}},\n  author = {Yuzhe Wu and Zijun Lin and Cheston Tan and Bihan Wen and Yeying Jin},\n  year = {2026},\n  eprint = {2610.40339},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.40339},\n}"
     },
     {
       "id": "2610.40191",
@@ -3255,6 +5443,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "survey",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "survey",
       "code_roles": [
         "transition",
@@ -3274,7 +5463,12 @@ window.CWM_DATA = {
       "comparison_en": "It surveys agent harnesses built around video generation models, covering video production, interactive world modeling and recursive self-improvement, so the video model is the centre and code is one harness component. Here code is the world substrate: it carries state and rules, a whitebox world, or the full 3D world, and a video model is only one possible renderer.",
       "comparison_zh": "该综述以视频生成模型为中心，梳理围绕它构建的 agent harness（视频制作、交互式世界建模、递归自我改进），代码只是 harness 的组件之一。本综述以代码为世界的载体：代码承担状态与规则、白模世界或完整 3D 世界，视频模型只是可选的渲染器之一。",
       "related_ids": [],
-      "paradigm": "Survey",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "02",
+      "stage": "Survey",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -3308,6 +5502,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "video_wm",
+      "eval_tier": "B3",
       "scope": "benchmark",
       "code_roles": [
         "observation"
@@ -3326,7 +5521,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L4",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -3355,6 +5561,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -3374,7 +5581,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -3408,6 +5620,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "vibeworlding",
+      "eval_tier": "B1",
       "scope": "benchmark",
       "code_roles": [
         "observation"
@@ -3426,7 +5639,21 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "06",
+        "07"
+      ],
+      "repo_subsecs": [
+        "6.2",
+        "7.1"
+      ],
+      "repo_roles": {
+        "06": "comparison",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -3453,6 +5680,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "observation"
@@ -3471,7 +5699,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -3504,6 +5737,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [],
       "tags": [
@@ -3519,7 +5753,25 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "02",
+        "05",
+        "06"
+      ],
+      "repo_subsecs": [
+        "2.3",
+        "5.1",
+        "5.2",
+        "6.3"
+      ],
+      "repo_roles": {
+        "02": "primary",
+        "05": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -3549,6 +5801,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": "B3",
       "scope": "core",
       "code_roles": [
         "transition",
@@ -3568,10 +5821,32 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
-      "feedback_regime": "I · Async Engine + State Renderer",
-      "feedback_note_en": "Coding agent builds an asynchronous Box World Engine exposing persistent variables to a video state renderer (L2).",
-      "feedback_note_zh": "编码智能体构建异步 Box World 引擎维护持久属性，状态渲染器将其转为交互视频（L2）。",
+      "repo_secs": [
+        "03",
+        "04",
+        "05",
+        "07"
+      ],
+      "repo_subsecs": [
+        "3.1",
+        "3.3",
+        "4.1",
+        "4.4",
+        "5.1",
+        "7.1"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "primary",
+        "05": "primary",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2610_36371,\n  title = {{BoxWorld: Let World Engines Control and Video Generators Render}},\n  author = {Zike Wu and Ahmed Hatem and Chintan Trivedi and Wallace Michel Pinto Lira and Xuebin Qin and Lele Wang and Renjie Liao},\n  year = {2026},\n  eprint = {2610.36371},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.36371},\n}"
     },
     {
@@ -3614,6 +5889,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "vibeworlding",
+      "eval_tier": "B1",
       "scope": "benchmark",
       "code_roles": [
         "transition",
@@ -3633,7 +5909,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -3680,6 +5967,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "code_as_world",
+      "eval_tier": null,
       "scope": "benchmark",
       "code_roles": [
         "transition",
@@ -3697,7 +5985,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -3726,6 +6019,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "transition"
@@ -3744,7 +6038,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -3770,6 +6069,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "adjacent",
       "code_roles": [
         "observation"
@@ -3788,7 +6088,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -3827,6 +6132,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "video_wm",
+      "eval_tier": "B3",
       "scope": "benchmark",
       "code_roles": [
         "transition",
@@ -3846,7 +6152,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L4",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -3871,6 +6188,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "adjacent",
       "code_roles": [
         "transition"
@@ -3889,67 +6207,16 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2610_33845,\n  title = {{Build, Don't Play: Self-Improving LLM Research Agents Develop a Hearthstone Battlegrounds AI That Rivals Top Players}},\n  author = {Changlian Ma and Limin Wang},\n  year = {2026},\n  eprint = {2610.33845},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.33845},\n}"
-    },
-    {
-      "id": "mundo",
-      "citation_key": "cwm_mundo",
-      "title": "Mundo: Customized World Model",
-      "alias": "Mundo",
-      "authors": [
-        "Yihang Luo",
-        "Zunnan Xu",
-        "Shangchen Zhou",
-        "Yushi Lan",
-        "Kang Liao",
-        "Zerui Gong",
-        "Xiaoming Wu",
-        "Qingyi Tao",
-        "Zhonghua Wu",
-        "Bixuan Jin",
-        "Fei Wang",
-        "Zhi Hou",
-        "Xiaogang Wang",
-        "Xingang Pan",
-        "Chen Change Loy"
-      ],
-      "year": 2026,
-      "date_sort": "2026-10-23",
-      "date_display": "2026-10-23",
-      "source_url": "https://mundo-world-model.github.io/",
-      "arxiv_id": null,
-      "doi": null,
-      "source_type": "project",
-      "section": "code_as_world",
-      "unassigned_group": null,
-      "benchmark_target": null,
-      "scope": "core",
-      "code_roles": [
-        "transition",
-        "observation"
-      ],
-      "tags": [
-        "scene-reconstruction",
-        "physical-simulation",
-        "neural-rendering"
-      ],
-      "review_depth": "targeted_fulltext",
-      "review_badge": "FT",
-      "summary_en": "Images are reconstructed into an editable 3D proxy. A scene program specifies objects and physical parameters; scripts and usually MuJoCo evolve state. Proxy frames condition a video renderer together with context views.",
-      "summary_zh": "从图像重建可编辑的三维代理场景；场景程序指定对象和物理参数，脚本及通常采用的 MuJoCo 推进状态，代理帧与参考视图共同控制视频渲染。",
-      "evidence_notes": "The scene program specifies state and simulation rules; executable scripts/physics advance it. Video is the observation, so O is absent. Authors report slow rendering, small-object interaction errors and no long-horizon memory mechanism. Demos do not establish general physical fidelity or downstream robot-training gains. Author blog explicitly gives Published October 23, 2026. This establishes the dated announcement, not an audited first code or model release.",
-      "comparison_en": null,
-      "comparison_zh": null,
-      "related_ids": [],
-      "paradigm": "L2",
-      "feedback_regime": null,
-      "feedback_note_en": null,
-      "feedback_note_zh": null,
-      "bibtex": "@misc{cwm_mundo,\n  title = {{Mundo: Customized World Model}},\n  author = {Yihang Luo and Zunnan Xu and Shangchen Zhou and Yushi Lan and Kang Liao and Zerui Gong and Xiaoming Wu and Qingyi Tao and Zhonghua Wu and Bixuan Jin and Fei Wang and Zhi Hou and Xiaogang Wang and Xingang Pan and Chen Change Loy},\n  year = {2026},\n  url = {https://mundo-world-model.github.io/},\n  note = {Project resource; date follows the cited author announcement},\n}"
     },
     {
       "id": "2610.32978",
@@ -3971,6 +6238,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "adjacent",
       "code_roles": [
         "observation"
@@ -3989,7 +6257,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -4025,6 +6298,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -4044,7 +6318,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -4079,6 +6358,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "observation"
@@ -4097,7 +6377,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -4125,6 +6410,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": "B2",
       "scope": "adjacent",
       "code_roles": [
         "observation"
@@ -4143,100 +6429,25 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "05",
+        "07"
+      ],
+      "repo_subsecs": [
+        "5.1",
+        "7.1"
+      ],
+      "repo_roles": {
+        "05": "primary",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "05",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2610_31466,\n  title = {{AnyGameRenderer: Entity-Consistent Generative Rendering Across Games and an Entity-Level Benchmark}},\n  author = {Ruicong Liu and Liangyang Ouyang and Fengbo Lan and Zhixiang Wang and Kaipeng Zhang},\n  year = {2026},\n  eprint = {2610.31466},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.31466},\n}"
-    },
-    {
-      "id": "2610.25414",
-      "citation_key": "jeong2026unistate",
-      "title": "UniState: Unifying Memory and Intervention for Controllable World Simulation",
-      "alias": "UniState",
-      "authors": [
-        "Jaeseok Jeong",
-        "Kyungmook Choi",
-        "Sohyun Chung",
-        "Youngsik Yun",
-        "Youngjung Uh"
-      ],
-      "year": 2026,
-      "date_sort": "2026-10-22",
-      "date_display": "2026-10-22",
-      "source_url": "https://arxiv.org/abs/2610.25414",
-      "arxiv_id": "2610.25414",
-      "doi": null,
-      "source_type": "paper",
-      "section": "code_as_world",
-      "unassigned_group": null,
-      "benchmark_target": null,
-      "scope": "core",
-      "code_roles": [
-        "transition",
-        "observation"
-      ],
-      "tags": [
-        "l3-writeback",
-        "3d-memory",
-        "intervention"
-      ],
-      "review_depth": "targeted_fulltext",
-      "review_badge": "FT",
-      "summary_en": "L3 shared-dynamics system: combines prescribed 6-DoF object-motion interventions with video-generated physical responses whose updated geometry and latents write back into persistent 3D memory.",
-      "summary_zh": "L3 共享动力学代表：将显式指定的 6-DoF 物体运动干预与视频模型生成的物理响应结合，并将生成后的几何与潜特征写回持久三维记忆。",
-      "evidence_notes": "Cited in the Survey manuscript (§2–§7) as an L0–L4 paradigm anchor or observation-interface comparator.",
-      "comparison_en": null,
-      "comparison_zh": null,
-      "related_ids": [],
-      "paradigm": "L3",
-      "feedback_regime": "III · State Writeback",
-      "feedback_note_en": "User prescribes 6-DoF edits while the video model generates physical responses whose 3D geometry and latents register back into persistent memory (L3 candidate).",
-      "feedback_note_zh": "用户施加 6-DoF 干预后由视频模型生成物理响应，并将受影响区域的 3D 几何与潜变量写回持久记忆（L3 候选项）。",
-      "bibtex": "@misc{jeong2026unistate,\n  title = {{UniState: Unifying Memory and Intervention for Controllable World Simulation}},\n  author = {Jaeseok Jeong and Kyungmook Choi and Sohyun Chung and Youngsik Yun and Youngjung Uh},\n  year = {2026},\n  eprint = {2610.25414},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.25414},\n}"
-    },
-    {
-      "id": "2610.25276",
-      "citation_key": "lan2026holo4d",
-      "title": "Holo4D: Holistic 4D Reconstruction as Geometric Control for Video Diffusion",
-      "alias": "Holo4D",
-      "authors": [
-        "Yushi Lan",
-        "Zeren Jiang",
-        "Koichi Namekata",
-        "Xingang Pan",
-        "Chuanxia Zheng",
-        "Andrea Vedaldi"
-      ],
-      "year": 2026,
-      "date_sort": "2026-10-22",
-      "date_display": "2026-10-22",
-      "source_url": "https://arxiv.org/abs/2610.25276",
-      "arxiv_id": "2610.25276",
-      "doi": null,
-      "source_type": "paper",
-      "section": null,
-      "unassigned_group": "comparator",
-      "benchmark_target": null,
-      "scope": "comparator",
-      "code_roles": [],
-      "tags": [
-        "4d-reconstruction",
-        "geometric-control"
-      ],
-      "review_depth": "targeted_fulltext",
-      "review_badge": "FT",
-      "summary_en": "Uses holistic 4D scene reconstruction as dense geometric conditioning for controllable video diffusion (§5.1).",
-      "summary_zh": "以整体四维几何重建作为密集结构条件控制视频扩散生成（综述 §5.1）。",
-      "evidence_notes": "Cited in the Survey manuscript (§2–§7) as an L0–L4 paradigm anchor or observation-interface comparator.",
-      "comparison_en": null,
-      "comparison_zh": null,
-      "related_ids": [],
-      "paradigm": "Context",
-      "feedback_regime": null,
-      "feedback_note_en": null,
-      "feedback_note_zh": null,
-      "bibtex": "@misc{lan2026holo4d,\n  title = {{Holo4D: Holistic 4D Reconstruction as Geometric Control for Video Diffusion}},\n  author = {Yushi Lan and Zeren Jiang and Koichi Namekata and Xingang Pan and Chuanxia Zheng and Andrea Vedaldi},\n  year = {2026},\n  eprint = {2610.25276},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.25276},\n}"
     },
     {
       "id": "2610.29435",
@@ -4257,6 +6468,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "video_wm",
+      "eval_tier": null,
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -4272,11 +6484,79 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L4",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.2"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2610_29435,\n  title = {{Events, Not Pixels: Where World Models Get the Return Wrong}},\n  author = {Haoyue Liu and Xiaoying Tang},\n  year = {2026},\n  eprint = {2610.29435},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.29435},\n}"
+    },
+    {
+      "id": "2610.29200",
+      "citation_key": "cwm_2610_29200",
+      "title": "NeuralSRender: G-Buffer Guided Video Diffusion for Sim-to-Real Rendering",
+      "alias": "NeuralSRender",
+      "authors": [
+        "Yipeng Lu",
+        "Youqi Liao",
+        "Zhenyu Wang",
+        "Yuning Peng",
+        "Zhen Dong"
+      ],
+      "year": 2026,
+      "date_sort": "2026-10-21",
+      "date_display": "2026-10-21",
+      "source_url": "https://arxiv.org/abs/2610.29200",
+      "arxiv_id": "2610.29200",
+      "doi": null,
+      "source_type": "preprint",
+      "section": "code_as_world",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "enabling",
+      "code_roles": [
+        "observation"
+      ],
+      "tags": [
+        "rendering-interface",
+        "streaming-generation"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Conditions video diffusion on G-buffers and adapts synthetic supervision to real imagery in two training stages for controllable sim-to-real rendering.",
+      "summary_zh": "以 G-buffer 条件控制视频扩散，并通过两阶段训练从合成监督适配真实影像，用于可控 sim-to-real 渲染。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "05"
+      ],
+      "repo_subsecs": [
+        "5.1",
+        "5.2"
+      ],
+      "repo_roles": {
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "05",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2610_29200,\n  title = {{NeuralSRender: G-Buffer Guided Video Diffusion for Sim-to-Real Rendering}},\n  author = {Yipeng Lu and Youqi Liao and Zhenyu Wang and Yuning Peng and Zhen Dong},\n  year = {2026},\n  eprint = {2610.29200},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.29200},\n}"
     },
     {
       "id": "2610.28827",
@@ -4309,6 +6589,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "observation"
@@ -4326,11 +6607,84 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "03",
+        "04",
+        "06"
+      ],
+      "repo_subsecs": [
+        "3.3",
+        "4.3",
+        "6.2"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2610_28827,\n  title = {{WorldStream: Streaming Interactive 3D Worlds with Hierarchical Planning and Persistent State}},\n  author = {Xiaoxiao Ma and Weiyang Jin and Yanwen Ma and Haoran Li and Zhixiang Wei and Songchun Zhang and Yaowei Li and Junhao Zhuang and Zeyue Xue and Yuming Li and Zheming Fu and Haoyang Huang and Nan Duan and Feng Zhao},\n  year = {2026},\n  eprint = {2610.28827},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.28827},\n}"
+    },
+    {
+      "id": "2610.28631",
+      "citation_key": "cwm_2610_28631",
+      "title": "AEON: Unifying Video and 3D World Models",
+      "alias": "AEON",
+      "authors": [
+        "Weiqi Zhang",
+        "Wenyuan Zhang",
+        "Yu-Shen Liu",
+        "Junsheng Zhou"
+      ],
+      "year": 2026,
+      "date_sort": "2026-10-20",
+      "date_display": "2026-10-20",
+      "source_url": "https://arxiv.org/abs/2610.28631",
+      "arxiv_id": "2610.28631",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "enabling",
+      "code_roles": [],
+      "tags": [
+        "3d-world-representation",
+        "learned-dynamics"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Decodes generative video latents into renderable 4D Gaussian representations through a reconstruction decoder and domain adapter; explicit geometry alone does not establish a physical transition law.",
+      "summary_zh": "通过重建解码器和域适配器，将生成式视频潜变量解码为可渲染的 4D Gaussian 表示；显式几何本身不证明物理转移规律。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "04"
+      ],
+      "repo_subsecs": [
+        "3.2",
+        "4.2"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 3",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2610_28631,\n  title = {{AEON: Unifying Video and 3D World Models}},\n  author = {Weiqi Zhang and Wenyuan Zhang and Yu-Shen Liu and Junsheng Zhou},\n  year = {2026},\n  eprint = {2610.28631},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.28631},\n}"
     },
     {
       "id": "2610.28630",
@@ -4358,6 +6712,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "observation"
@@ -4375,7 +6730,19 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "05"
+      ],
+      "repo_subsecs": [
+        "5.1",
+        "5.2"
+      ],
+      "repo_roles": {
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "05",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -4405,6 +6772,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "adjacent",
       "code_roles": [
         "observation"
@@ -4422,7 +6790,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -4450,6 +6823,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "code_as_world",
+      "eval_tier": null,
       "scope": "benchmark",
       "code_roles": [
         "observation"
@@ -4467,7 +6841,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -4508,6 +6887,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -4526,10 +6906,37 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
-      "feedback_regime": null,
-      "feedback_note_en": null,
-      "feedback_note_zh": null,
+      "repo_secs": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "06"
+      ],
+      "repo_subsecs": [
+        "2.3",
+        "3.1",
+        "3.3",
+        "4.1",
+        "4.3",
+        "4.4",
+        "5.1",
+        "5.2",
+        "6.3"
+      ],
+      "repo_roles": {
+        "02": "primary",
+        "03": "primary",
+        "04": "primary",
+        "05": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
+      "feedback_regime": "Engine-to-Autoregressive Stream",
+      "feedback_note_en": "Engine holds game entities and rules while coding agent modifies scenes; low-poly proxy drives autoregressive video.",
+      "feedback_note_zh": "引擎持有实体与交互规则并由 coding agent 改写场景，低模 proxy 驱动实时自回归视频。",
       "bibtex": "@misc{cwm_2610_27999,\n  title = {{Matrix-Game 4.0: Harnessing Video Models for Real-Time Playable Game Worlds}},\n  author = {Jihai Zhang and Runjia Qian and Kaiqin Kong and Biao Jiang and Puyi Wang and Siru Chen and Tianle Li and Guanjie Chen and Junyi Wu and Chubin Chen and Yuanhang Li and Kaichen Huang and Haobo Zhang and Yangguang Li and Wei Yu and Guibin Chen and Yu Cheng and Yahui Zhou},\n  year = {2026},\n  eprint = {2610.27999},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.27999},\n}"
     },
     {
@@ -4541,6 +6948,7 @@ window.CWM_DATA = {
         "Eachen Soong",
         "Zijian Niu",
         "Haoran Xu",
+        "Haoan Yu",
         "Yihong Dong",
         "Yunbo Wang",
         "Xiaokang Yang"
@@ -4555,6 +6963,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "observation"
@@ -4572,11 +6981,22 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "03"
+      ],
+      "repo_subsecs": [
+        "3.1"
+      ],
+      "repo_roles": {
+        "03": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
-      "bibtex": "@misc{cwm_2610_27690,\n  title = {{NeoWorld-3: From Pixels to Code-Defined Physical Worlds}},\n  author = {Eachen Soong and Zijian Niu and Haoran Xu and Yihong Dong and Yunbo Wang and Xiaokang Yang},\n  year = {2026},\n  eprint = {2610.27690},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.27690},\n}"
+      "bibtex": "@misc{cwm_2610_27690,\n  title = {{NeoWorld-3: From Pixels to Code-Defined Physical Worlds}},\n  author = {Eachen Soong and Zijian Niu and Haoran Xu and Haoan Yu and Yihong Dong and Yunbo Wang and Xiaokang Yang},\n  year = {2026},\n  eprint = {2610.27690},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.27690},\n}"
     },
     {
       "id": "2610.26853",
@@ -4601,6 +7021,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "observation"
@@ -4619,7 +7040,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -4654,6 +7080,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -4672,7 +7099,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -4703,6 +7135,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": "B3",
       "scope": "core",
       "code_roles": [
         "transition",
@@ -4721,11 +7154,159 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
-      "feedback_regime": "I · Rule-Checked Visual Anchor",
-      "feedback_note_en": "Typed runtime executes rules authoritatively (L2) before a frozen video renderer; visual feedback serves as checked frame anchoring.",
-      "feedback_note_zh": "类型化运行时权威执行状态规则（L2），冻结视频模型负责渲染并通过规则兼容性检查锚定外观。",
+      "repo_secs": [
+        "02",
+        "03",
+        "04",
+        "06",
+        "07"
+      ],
+      "repo_subsecs": [
+        "2.2",
+        "3.1",
+        "3.3",
+        "4.1",
+        "4.4",
+        "6.1",
+        "7.1"
+      ],
+      "repo_roles": {
+        "02": "primary",
+        "03": "primary",
+        "04": "primary",
+        "06": "primary",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
+      "feedback_regime": "Rule-Checked Visual Anchor",
+      "feedback_note_en": "Typed runtime executes rules authoritatively before frozen video rendering; accepts rule-compatible updates only.",
+      "feedback_note_zh": "类型化运行时先权威执行规则再生成视频，仅接受与已确定规则结果兼容的观察更新。",
       "bibtex": "@misc{cwm_2610_26811,\n  title = {{State World Models: Execute the Rules, Generate the Pixels}},\n  author = {Chan Yan Ki and Yanran Zhang and Wenzhao Zheng and Xiaofeng Wang and Zheng Zhu and Lei Chen and Jie Zhou and Jiwen Lu},\n  year = {2026},\n  eprint = {2610.26811},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.26811},\n}"
+    },
+    {
+      "id": "2610.25414",
+      "citation_key": "jeong2026unistate",
+      "title": "UniState: Unifying Memory and Intervention for Controllable World Simulation",
+      "alias": "UniState",
+      "authors": [
+        "Jaeseok Jeong",
+        "Kyungmook Choi",
+        "Sohyun Chung",
+        "Youngsik Yun",
+        "Youngjung Uh"
+      ],
+      "year": 2026,
+      "date_sort": "2026-10-18",
+      "date_display": "2026-10-18",
+      "source_url": "https://arxiv.org/abs/2610.25414",
+      "arxiv_id": "2610.25414",
+      "doi": null,
+      "source_type": "paper",
+      "section": "code_as_world",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "core",
+      "code_roles": [
+        "transition",
+        "observation"
+      ],
+      "tags": [
+        "l3-writeback",
+        "3d-memory",
+        "intervention"
+      ],
+      "review_depth": "targeted_fulltext",
+      "review_badge": "FT",
+      "summary_en": "Shared-dynamics system: combines prescribed 6-DoF object-motion interventions with video-generated physical responses whose updated geometry and latents write back into persistent 3D memory.",
+      "summary_zh": "L3 共享动力学代表：将显式指定的 6-DoF 物体运动干预与视频模型生成的物理响应结合，并将生成后的几何与潜特征写回持久三维记忆。",
+      "evidence_notes": "Cited in the Survey manuscript (§2–§7) as an L0–L4 paradigm anchor or observation-interface comparator.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "04",
+        "06"
+      ],
+      "repo_subsecs": [
+        "3.2",
+        "3.3",
+        "4.4",
+        "6.1"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 3",
+      "feedback_regime": "3D Geometry Writeback",
+      "feedback_note_en": "User prescribes 6-DoF edits while physical responses register 3D geometry and latents back into memory.",
+      "feedback_note_zh": "6-DoF 编辑触发物理响应，并将受影响区域的 3D 几何与潜变量写回持久记忆。",
+      "bibtex": "@misc{jeong2026unistate,\n  title = {{UniState: Unifying Memory and Intervention for Controllable World Simulation}},\n  author = {Jaeseok Jeong and Kyungmook Choi and Sohyun Chung and Youngsik Yun and Youngjung Uh},\n  year = {2026},\n  eprint = {2610.25414},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.25414},\n}"
+    },
+    {
+      "id": "2610.25276",
+      "citation_key": "lan2026holo4d",
+      "title": "Holo4D: Holistic 4D Reconstruction as Geometric Control for Video Diffusion",
+      "alias": "Holo4D",
+      "authors": [
+        "Yushi Lan",
+        "Zeren Jiang",
+        "Koichi Namekata",
+        "Xingang Pan",
+        "Chuanxia Zheng",
+        "Andrea Vedaldi"
+      ],
+      "year": 2026,
+      "date_sort": "2026-10-18",
+      "date_display": "2026-10-18",
+      "source_url": "https://arxiv.org/abs/2610.25276",
+      "arxiv_id": "2610.25276",
+      "doi": null,
+      "source_type": "paper",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "comparator",
+      "code_roles": [],
+      "tags": [
+        "4d-reconstruction",
+        "geometric-control"
+      ],
+      "review_depth": "targeted_fulltext",
+      "review_badge": "FT",
+      "summary_en": "Uses holistic 4D scene reconstruction as dense geometric conditioning for controllable video diffusion (§5.1).",
+      "summary_zh": "以整体四维几何重建作为密集结构条件控制视频扩散生成（综述 §5.1）。",
+      "evidence_notes": "Cited in the Survey manuscript (§2–§7) as an L0–L4 paradigm anchor or observation-interface comparator.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "05"
+      ],
+      "repo_subsecs": [
+        "3.2",
+        "5.1"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 3",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{lan2026holo4d,\n  title = {{Holo4D: Holistic 4D Reconstruction as Geometric Control for Video Diffusion}},\n  author = {Yushi Lan and Zeren Jiang and Koichi Namekata and Xingang Pan and Chuanxia Zheng and Andrea Vedaldi},\n  year = {2026},\n  eprint = {2610.25276},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.25276},\n}"
     },
     {
       "id": "2610.25019",
@@ -4746,6 +7327,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -4763,7 +7345,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -4790,6 +7377,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -4805,7 +7393,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -4819,9 +7412,15 @@ window.CWM_DATA = {
       "authors": [
         "Jiaru Bai",
         "Yuchi Zhao",
-        "Han Hao",
-        "Miroslav Bogdanovic",
         "Yang Cao",
+        "Han Hao",
+        "Elia Savino",
+        "Miroslav Bogdanovic",
+        "Geyuan Xie",
+        "Xiaoman Guo",
+        "Derk H. W. ten Klooster",
+        "Simone Pilon",
+        "Timothy Noël",
         "Varinia Bernales",
         "Alán Aspuru-Guzik"
       ],
@@ -4835,6 +7434,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "adjacent",
       "code_roles": [
         "observation"
@@ -4852,11 +7452,16 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
-      "bibtex": "@misc{cwm_2610_23826,\n  title = {{Self-Building Labs}},\n  author = {Jiaru Bai and Yuchi Zhao and Han Hao and Miroslav Bogdanovic and Yang Cao and Varinia Bernales and Alán Aspuru-Guzik},\n  year = {2026},\n  eprint = {2610.23826},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.23826},\n}"
+      "bibtex": "@misc{cwm_2610_23826,\n  title = {{Self-Building Labs}},\n  author = {Jiaru Bai and Yuchi Zhao and Yang Cao and Han Hao and Elia Savino and Miroslav Bogdanovic and Geyuan Xie and Xiaoman Guo and Derk H. W. ten Klooster and Simone Pilon and Timothy Noël and Varinia Bernales and Alán Aspuru-Guzik},\n  year = {2026},\n  eprint = {2610.23826},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.23826},\n}"
     },
     {
       "id": "2610.23542",
@@ -4880,6 +7485,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "video_wm",
+      "eval_tier": "B3",
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -4894,7 +7500,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L4",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -4921,6 +7538,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "worldcoder",
+      "eval_tier": null,
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -4935,7 +7553,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -4977,6 +7600,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "resource",
       "code_roles": [
         "observation"
@@ -4994,7 +7618,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -5020,6 +7649,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -5038,7 +7668,27 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "03",
+        "04",
+        "06"
+      ],
+      "repo_subsecs": [
+        "3.1",
+        "4.1",
+        "4.3",
+        "6.1",
+        "6.2",
+        "6.3"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -5076,6 +7726,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "vibeworlding",
+      "eval_tier": "B1",
       "scope": "benchmark",
       "code_roles": [
         "observation"
@@ -5093,7 +7744,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -5126,6 +7788,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "adjacent",
       "code_roles": [],
       "tags": [
@@ -5141,7 +7804,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "06"
+      ],
+      "repo_subsecs": [
+        "6.1"
+      ],
+      "repo_roles": {
+        "06": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "06",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -5169,6 +7843,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "adjacent",
       "code_roles": [
         "transition"
@@ -5186,7 +7861,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -5228,6 +7908,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "transition",
@@ -5247,7 +7928,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "05",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -5271,6 +7957,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -5288,7 +7975,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -5316,6 +8008,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -5334,7 +8027,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "04"
+      ],
+      "repo_subsecs": [
+        "4.3"
+      ],
+      "repo_roles": {
+        "04": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -5369,6 +8073,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "resource",
       "code_roles": [
         "observation"
@@ -5386,7 +8091,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -5425,6 +8135,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "video_wm",
+      "eval_tier": "B4",
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -5439,7 +8150,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L4",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -5473,6 +8195,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "observation"
@@ -5490,7 +8213,21 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "03",
+        "06"
+      ],
+      "repo_subsecs": [
+        "3.1",
+        "6.2"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -5519,6 +8256,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -5539,7 +8277,18 @@ window.CWM_DATA = {
       "related_ids": [
         "2602.11757"
       ],
-      "paradigm": "L2",
+      "repo_secs": [
+        "04"
+      ],
+      "repo_subsecs": [
+        "4.1"
+      ],
+      "repo_roles": {
+        "04": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -5569,6 +8318,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "adjacent",
       "code_roles": [
         "observation"
@@ -5586,7 +8336,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "04"
+      ],
+      "repo_subsecs": [
+        "4.2"
+      ],
+      "repo_roles": {
+        "04": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -5616,6 +8377,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "resource",
       "code_roles": [
         "transition",
@@ -5634,7 +8396,24 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "02",
+        "05",
+        "06"
+      ],
+      "repo_subsecs": [
+        "2.3",
+        "5.2",
+        "6.3"
+      ],
+      "repo_roles": {
+        "02": "primary",
+        "05": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -5655,7 +8434,8 @@ window.CWM_DATA = {
         "Xiaoxiao Ma",
         "Yiting Lu",
         "Lin Chen",
-        "Zehui Che",
+        "Zehui Chen",
+        "Jie Huang",
         "Feng Zhao"
       ],
       "year": 2026,
@@ -5668,6 +8448,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "vibeworlding",
+      "eval_tier": "B1",
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -5683,11 +8464,22 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
-      "bibtex": "@misc{cwm_2610_15166,\n  title = {{ExeWorldBench: Benchmarking Code-Based Executable 3D World Modeling}},\n  author = {Xinge Peng and Zhen Fang and Ruibing Wang and Yongxuan Lv and Haodong Li and Guohui Zhang and Xiaoxiao Ma and Yiting Lu and Lin Chen and Zehui Che and Feng Zhao},\n  year = {2026},\n  eprint = {2610.15166},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.15166},\n}"
+      "bibtex": "@misc{cwm_2610_15166,\n  title = {{ExeWorldBench: Benchmarking Code-Based Executable 3D World Modeling}},\n  author = {Xinge Peng and Zhen Fang and Ruibing Wang and Yongxuan Lv and Haodong Li and Guohui Zhang and Xiaoxiao Ma and Yiting Lu and Lin Chen and Zehui Chen and Jie Huang and Feng Zhao},\n  year = {2026},\n  eprint = {2610.15166},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.15166},\n}"
     },
     {
       "id": "2610.14228",
@@ -5711,6 +8503,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "adjacent",
       "code_roles": [],
       "tags": [
@@ -5725,7 +8518,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -5752,6 +8550,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -5769,7 +8568,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -5807,6 +8611,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": "B4",
       "scope": "core",
       "code_roles": [
         "transition",
@@ -5825,10 +8630,28 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
-      "feedback_regime": "I · Action-Mediated Loop",
-      "feedback_note_en": "Simulator owns state and exports depth/normals to a 36.5 fps renderer; rendering errors cannot accumulate in state (L2).",
-      "feedback_note_zh": "仿真器持有权威状态并导出深度/法线驱动实时渲染器，渲染误差不会反向污染状态（L2）。",
+      "repo_secs": [
+        "03",
+        "04",
+        "07"
+      ],
+      "repo_subsecs": [
+        "3.1",
+        "4.1",
+        "4.3",
+        "7.1"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "primary",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2610_12374,\n  title = {{AgentGarten: Code Worlds for Evolving Agents}},\n  author = {Jiawei Chi and Shangchen Miao and Zhiyuan Shi and Kailu Wu and Hanyang Wang and Weiliang Chen and Qiyu Dai and Chengyang Li and Jinshan Ren and Jun Gao and Mingsheng Long and Yueqi Duan and Jiangran Lyu and Jialong Wu and Fangfu Liu},\n  year = {2026},\n  eprint = {2610.12374},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.12374},\n}"
     },
     {
@@ -5854,6 +8677,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -5868,7 +8692,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -5899,6 +8728,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -5916,7 +8746,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -5946,6 +8781,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "observation"
@@ -5963,7 +8799,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -5988,6 +8829,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "adjacent",
       "code_roles": [
         "transition"
@@ -6004,7 +8846,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -6028,6 +8875,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "vibeworlding",
+      "eval_tier": "B1",
       "scope": "benchmark",
       "code_roles": [
         "transition",
@@ -6045,11 +8893,78 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1",
+        "7.2"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2610_10622,\n  title = {{WorldBench: Evaluating LLMs on Three.js Voxel World Generation}},\n  author = {Krish Bakshi},\n  year = {2026},\n  eprint = {2610.10622},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.10622},\n}"
+    },
+    {
+      "id": "2610.08780",
+      "citation_key": "cwm_2610_08780",
+      "title": "DepthWorld: 3D World Model for Robot Manipulation",
+      "alias": "DepthWorld",
+      "authors": [
+        "Jai Bardhan",
+        "Josef Sivic",
+        "Vladimir Petrik"
+      ],
+      "year": 2026,
+      "date_sort": "2026-10-06",
+      "date_display": "2026-10-06",
+      "source_url": "https://arxiv.org/abs/2610.08780",
+      "arxiv_id": "2610.08780",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "comparator",
+      "code_roles": [],
+      "tags": [
+        "3d-world-representation",
+        "learned-dynamics"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Generates multi-view RGB and depth for robot manipulation using a video-diffusion backbone and calibrated 3D reconstruction; geometry prediction is not an executable contact model.",
+      "summary_zh": "以视频扩散骨干生成机器人操作的多视角 RGB 与深度，并校准三维重建；几何预测不等于可执行接触模型。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "04"
+      ],
+      "repo_subsecs": [
+        "3.2",
+        "4.2"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 3",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2610_08780,\n  title = {{DepthWorld: 3D World Model for Robot Manipulation}},\n  author = {Jai Bardhan and Josef Sivic and Vladimir Petrik},\n  year = {2026},\n  eprint = {2610.08780},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.08780},\n}"
     },
     {
       "id": "2610.08684",
@@ -6073,6 +8988,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "code_as_world",
+      "eval_tier": "B2",
       "scope": "benchmark",
       "code_roles": [
         "observation"
@@ -6089,11 +9005,91 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "05",
+        "07"
+      ],
+      "repo_subsecs": [
+        "5.3",
+        "7.1"
+      ],
+      "repo_roles": {
+        "05": "comparison",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2610_08684,\n  title = {{RenderBench: Benchmarking Render-to-Real Video Transfer with Reconstructed Digital Twins}},\n  author = {Dicong Qiu and Zhiyuan Xu and Yaosheng Liu and Feng Han and Bo Ye},\n  year = {2026},\n  eprint = {2610.08684},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.08684},\n}"
+    },
+    {
+      "id": "2610.07031",
+      "citation_key": "cwm_2610_07031",
+      "title": "Artemis: Geometry-Grounded Multi-Agent Driving World Models with Shared 3D State and Progressive Memory Update",
+      "alias": "Artemis",
+      "authors": [
+        "Sitian Shen",
+        "Jiuming Liu",
+        "Mengmeng Liu",
+        "Yian Wang",
+        "Michael Ying Yang",
+        "Francesco Nex",
+        "Hao Cheng",
+        "Daniele De Martini",
+        "Ayush Tewari",
+        "Per Ola Kristensson"
+      ],
+      "year": 2026,
+      "date_sort": "2026-10-04",
+      "date_display": "2026-10-04",
+      "source_url": "https://arxiv.org/abs/2610.07031",
+      "arxiv_id": "2610.07031",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "comparator",
+      "code_roles": [],
+      "tags": [
+        "persistent-memory",
+        "rendering-interface",
+        "state-writeback"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Shares an explicit reconstructed 3D map across driving agents, conditions video with geometric control maps, and progressively updates memory from selected rollout keyframes.",
+      "summary_zh": "驾驶 agent 共享显式重建三维地图，以几何控制图约束视频，并从选定的 rollout 关键帧逐步更新记忆。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "05",
+        "06"
+      ],
+      "repo_subsecs": [
+        "3.3",
+        "5.1",
+        "6.1"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "05": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 1",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2610_07031,\n  title = {{Artemis: Geometry-Grounded Multi-Agent Driving World Models with Shared 3D State and Progressive Memory Update}},\n  author = {Sitian Shen and Jiuming Liu and Mengmeng Liu and Yian Wang and Michael Ying Yang and Francesco Nex and Hao Cheng and Daniele De Martini and Ayush Tewari and Per Ola Kristensson},\n  year = {2026},\n  eprint = {2610.07031},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.07031},\n}"
     },
     {
       "id": "2610.05033",
@@ -6117,6 +9113,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -6135,7 +9132,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -6171,6 +9173,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "vibeworlding",
+      "eval_tier": "B1",
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -6185,7 +9188,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -6215,6 +9229,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "vibeworlding",
+      "eval_tier": "B1",
       "scope": "benchmark",
       "code_roles": [
         "transition",
@@ -6233,50 +9248,94 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2610_04253,\n  title = {{Spec2Game: Can LLMs Generate Complete Playable Games from Detailed Specifications?}},\n  author = {Yixue Cai and Yuzhe Zhao and Hanxiang Chao and Qingsen Ma and Ziheng Xiong and Jinhu Qi and Irwin King},\n  year = {2026},\n  eprint = {2610.04253},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.04253},\n}"
     },
     {
-      "id": "deepmind2026genie4",
-      "citation_key": "deepmind2026genie4",
-      "title": "Genie 4: Interactive Multimodal World Simulation in Project Genie",
-      "alias": "Genie 4",
+      "id": "2610.02331",
+      "citation_key": "cwm_2610_02331",
+      "title": "World Editing: Intervening on Executable Worlds at Increasing Depth",
+      "alias": "World Editing / IGMWorld",
       "authors": [
-        "Google DeepMind"
+        "Max Ku",
+        "Nok-Kan Law",
+        "Yu-Chien Tang",
+        "Shih-Ying Yeh",
+        "Ping Nie",
+        "Andy Zheng",
+        "Tat Hei Lai",
+        "Fei-Yueh Chen",
+        "Nikko Yu",
+        "Wei-Chieh Sun",
+        "Suzy Huang",
+        "Chiao-Wei Hsu",
+        "Chih-Chuan Huang",
+        "Chak-Wing Mak",
+        "Ho Yin Sam Ng",
+        "Edisy Kin Wai Chan",
+        "Min-Hung Chen",
+        "Ho Kei Cheng"
       ],
       "year": 2026,
       "date_sort": "2026-10-01",
       "date_display": "2026-10-01",
-      "source_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/",
-      "arxiv_id": null,
+      "source_url": "https://arxiv.org/abs/2610.02331",
+      "arxiv_id": "2610.02331",
       "doi": null,
-      "source_type": "paper",
-      "section": null,
-      "unassigned_group": "comparator",
+      "source_type": "preprint",
+      "section": "worldcoder",
+      "unassigned_group": null,
       "benchmark_target": null,
-      "scope": "comparator",
-      "code_roles": [],
+      "eval_tier": "B1",
+      "scope": "core",
+      "code_roles": [
+        "transition"
+      ],
       "tags": [
-        "unlabeled-reference",
-        "real-time-world",
-        "multimodal"
+        "world-editing",
+        "evaluation"
       ],
       "review_depth": "targeted_fulltext",
       "review_badge": "FT",
-      "summary_en": "Combines Gemini-based live reasoning and mid-session text steering with real-time 24 FPS video and audio world simulation; kept unlabeled in L0–L4 because internal state representation is undisclosed.",
-      "summary_zh": "结合 Gemini 实时推理、会话中文本调控与 24 FPS 音视频交互世界生成；因内部状态表征未公开，按综述 §3.2 严谨原则作为无标签外部对照。",
-      "evidence_notes": "Cited in the Survey manuscript (§2–§7) as an L0–L4 paradigm anchor or observation-interface comparator.",
+      "summary_en": "Edits executable worlds at appearance, entity and rule levels, with IGMWorld/IGMBench testing whether interventions achieve requested behavior and preserve unrelated behavior.",
+      "summary_zh": "在外观、实体和规则层面编辑可执行世界，以 IGMWorld / IGMBench 检查目标行为及无关行为的保持性。",
+      "evidence_notes": "Targeted review: intervention levels and IGMBench evaluation. Task completion, criterion satisfaction and targeted regression checks are different measures; regression coverage is not exhaustive.",
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Unlabeled",
+      "repo_secs": [
+        "06",
+        "07"
+      ],
+      "repo_subsecs": [
+        "6.2",
+        "7.1"
+      ],
+      "repo_roles": {
+        "06": "primary",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "06",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
-      "bibtex": "@misc{deepmind2026genie4,\n  title = {{Genie 4: Interactive Multimodal World Simulation in Project Genie}},\n  author = {Google DeepMind},\n  year = {2026},\n  url = {https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/},\n}"
+      "bibtex": "@misc{cwm_2610_02331,\n  title = {{World Editing: Intervening on Executable Worlds at Increasing Depth}},\n  author = {Max Ku and Nok-Kan Law and Yu-Chien Tang and Shih-Ying Yeh and Ping Nie and Andy Zheng and Tat Hei Lai and Fei-Yueh Chen and Nikko Yu and Wei-Chieh Sun and Suzy Huang and Chiao-Wei Hsu and Chih-Chuan Huang and Chak-Wing Mak and Ho Yin Sam Ng and Edisy Kin Wai Chan and Min-Hung Chen and Ho Kei Cheng},\n  year = {2026},\n  eprint = {2610.02331},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.02331},\n}"
     },
     {
       "id": "2610.02205",
@@ -6304,6 +9363,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "code_as_world",
+      "eval_tier": "B2",
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -6318,7 +9378,21 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "05",
+        "07"
+      ],
+      "repo_subsecs": [
+        "5.3",
+        "7.1"
+      ],
+      "repo_roles": {
+        "05": "comparison",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -6352,6 +9426,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": "B3",
       "scope": "core",
       "code_roles": [
         "transition",
@@ -6370,10 +9445,37 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L3",
-      "feedback_regime": "III · State Writeback",
+      "repo_secs": [
+        "03",
+        "04",
+        "05",
+        "06",
+        "07"
+      ],
+      "repo_subsecs": [
+        "3.1",
+        "3.3",
+        "4.1",
+        "4.3",
+        "4.4",
+        "5.1",
+        "6.1",
+        "6.2",
+        "7.1"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "primary",
+        "05": "primary",
+        "06": "primary",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
+      "feedback_regime": "Gated Entity Registration",
       "feedback_note_en": "Observations register newly appearing objects back into persistent agent-managed world state.",
-      "feedback_note_zh": "生成视频中新出现的实体会被写回编码智能体维护的持久世界状态表（L3 共享动力学）。",
+      "feedback_note_zh": "生成视频中新出现的实体经门控注册写回持久世界状态表（Sec 6 闭环反馈）。",
       "bibtex": "@misc{cwm_2610_01614,\n  title = {{Oneira: From Open-Ended Generation to Open-World Interaction in Video World Models}},\n  author = {Xindi Yang and Baolu Li and Liam Lee and Zhenfei Yin and Songxin Zhang and Zhuoyang Song and Xu Jia and Jianfei Cai and Tien-Tsin Wong and Bingyi Jing and Mengyue Yang},\n  year = {2026},\n  eprint = {2610.01614},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.01614},\n}"
     },
     {
@@ -6414,6 +9516,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -6429,7 +9532,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -6453,6 +9561,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -6470,7 +9579,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -6504,6 +9618,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -6521,7 +9636,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -6553,6 +9673,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "vibeworlding",
+      "eval_tier": "B1",
       "scope": "benchmark",
       "code_roles": [
         "observation"
@@ -6569,7 +9690,21 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "06",
+        "07"
+      ],
+      "repo_subsecs": [
+        "6.2",
+        "7.1"
+      ],
+      "repo_roles": {
+        "06": "comparison",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -6602,6 +9737,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "observation"
@@ -6618,7 +9754,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -6654,6 +9795,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "survey",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "survey",
       "code_roles": [],
       "tags": [
@@ -6668,7 +9810,12 @@ window.CWM_DATA = {
       "comparison_en": "It studies self-evolving physical coding agents that pair Code as Policy with Code as World for robotic execution. Our survey systematically develops Code as World itself across state induction, generative proxy rendering and 3D world construction.",
       "comparison_zh": "该文从自进化具身编码智能体视角结合 Code as Policy 与 Code as World；本综述专门系统展开 Code as World 在状态动力学、代理生成渲染与三维世界构建上的完整谱系。",
       "related_ids": [],
-      "paradigm": "Survey",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "02",
+      "stage": "Survey",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -6707,6 +9854,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -6724,7 +9872,19 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "04"
+      ],
+      "repo_subsecs": [
+        "4.1",
+        "4.2"
+      ],
+      "repo_roles": {
+        "04": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -6753,6 +9913,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "code_as_world",
+      "eval_tier": "B2",
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -6767,7 +9928,22 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "05",
+        "07"
+      ],
+      "repo_subsecs": [
+        "5.2",
+        "5.3",
+        "7.1"
+      ],
+      "repo_roles": {
+        "05": "primary",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "05",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -6798,6 +9974,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -6810,22 +9987,33 @@ window.CWM_DATA = {
       ],
       "review_depth": "abstract",
       "review_badge": "A",
-      "summary_en": "Decouples expandable world-state maintenance from video synthesis via agent-guided scene organization, deterministic geometry compilation and read-only depth queries across revisits.",
-      "summary_zh": "WorldWeave 通过智能体引导的场景组织与确定性几何编译维护可扩展持久三维结构，并以只读深度查询驱动跨重访一致的视频生成。",
+      "summary_en": "WorldWeave maintains a persistent geometric prior for video generation. Its current scope is static geometry; dynamic interactions remain future work.",
+      "summary_zh": "WorldWeave 为视频生成维护持久几何先验；当前聚焦静态几何，动态交互仍属未来工作。",
       "evidence_notes": "Explicitly prevents generated frames from writing back into persistent geometric world state.",
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
-      "feedback_regime": "I · Read-Only Geometric Memory",
-      "feedback_note_en": "Agent-compiled expandable 3D geometry answers read-only depth queries for video synthesis without writeback (L2).",
-      "feedback_note_zh": "智能体编译可扩展持久三维几何，以只读深度查询驱动视频生成且禁止渲染反向写回（L2）。",
+      "repo_secs": [
+        "03"
+      ],
+      "repo_subsecs": [
+        "3.3"
+      ],
+      "repo_roles": {
+        "03": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2609_34221,\n  title = {{WorldWeave: Growing Persistent Geometric Worlds for Video Generation}},\n  author = {Yifan Huang and Lifan Jiang and Qingyue Hao and Cheng Chen and Boxi Wu and Xiaoxue Ren and Xiaofei He and Dehai Zhao},\n  year = {2026},\n  eprint = {2609.34221},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2609.34221},\n}"
     },
     {
       "id": "2609.32679",
       "citation_key": "cwm_2609_32679",
-      "title": "The GUI Is Not the State: Diagnosing State Aliasing in GUI World Models",
+      "title": "The GUI Is Not the State: Benchmarking Hidden-State Dependence in GUI World Models",
       "alias": "StateAliasBench",
       "authors": [
         "Dongsheng Liu",
@@ -6836,8 +10024,8 @@ window.CWM_DATA = {
         "Zeren Zhang",
         "Ziwei Chen",
         "Huaibo Huang",
-        "Jie Cao",
-        "Ran He"
+        "Junxian Duan",
+        "Jie Cao"
       ],
       "year": 2026,
       "date_sort": "2026-09-26",
@@ -6849,6 +10037,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -6864,11 +10053,23 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1",
+        "7.2"
+      ],
+      "repo_roles": {
+        "07": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
-      "bibtex": "@misc{cwm_2609_32679,\n  title = {{The GUI Is Not the State: Diagnosing State Aliasing in GUI World Models}},\n  author = {Dongsheng Liu and Chao Jin and Wenkui Yang and Hejin Wang and Junwei Yang and Zeren Zhang and Ziwei Chen and Huaibo Huang and Jie Cao and Ran He},\n  year = {2026},\n  eprint = {2609.32679},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2609.32679},\n}"
+      "bibtex": "@misc{cwm_2609_32679,\n  title = {{The GUI Is Not the State: Benchmarking Hidden-State Dependence in GUI World Models}},\n  author = {Dongsheng Liu and Chao Jin and Wenkui Yang and Hejin Wang and Junwei Yang and Zeren Zhang and Ziwei Chen and Huaibo Huang and Junxian Duan and Jie Cao},\n  year = {2026},\n  eprint = {2609.32679},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2609.32679},\n}"
     },
     {
       "id": "2609.26458",
@@ -6897,6 +10098,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -6915,10 +10117,25 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
-      "feedback_regime": "III · Appearance Feedback",
-      "feedback_note_en": "Three.js whitebox owns structure and dynamics (L2), while rendered surface colors feed back into visual memory.",
-      "feedback_note_zh": "Three.js 白模掌握几何与状态演化（L2），扩散渲染的表面颜色回写至外观记忆。",
+      "repo_secs": [
+        "03",
+        "04"
+      ],
+      "repo_subsecs": [
+        "3.1",
+        "4.1",
+        "4.3"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
+      "feedback_regime": "Appearance Memory Feedback",
+      "feedback_note_en": "Three.js whitebox owns structure and dynamics while rendered surface colors update appearance memory.",
+      "feedback_note_zh": "Three.js 白模掌握几何与状态演化，扩散渲染的表面颜色回写至外观记忆。",
       "bibtex": "@misc{cwm_2609_26458,\n  title = {{Code Plans, Diffusion Renders: Open-Ended Generative World Modeling}},\n  author = {Zixun Fang and Yawen Shao and Kai Zhu and Jie Xiao and Shihan Chen and Yu Liu and Xueyang Fu and Yang Cao and Wei Zhai and Zheng-Jun Zha},\n  year = {2026},\n  eprint = {2609.26458},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2609.26458},\n}"
     },
     {
@@ -6943,6 +10160,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -6961,7 +10179,29 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "03",
+        "04",
+        "05",
+        "06"
+      ],
+      "repo_subsecs": [
+        "3.1",
+        "4.3",
+        "4.4",
+        "5.1",
+        "6.1",
+        "6.3"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "primary",
+        "05": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -6996,6 +10236,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "worldcoder",
+      "eval_tier": "B1",
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -7011,7 +10252,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -7044,6 +10296,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "survey",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "survey",
       "code_roles": [],
       "tags": [
@@ -7057,7 +10310,12 @@ window.CWM_DATA = {
       "comparison_en": "It covers games broadly, including learned game-world models and AI-assisted development. Here games are one domain among several, and the focus is on game rules and worlds written as executable code.",
       "comparison_zh": "该综述覆盖游戏领域的方方面面，包括学习型游戏世界模型与 AI 辅助开发。本综述中游戏只是若干领域之一，重点是以可执行代码写成的游戏规则与世界。",
       "related_ids": [],
-      "paradigm": "Survey",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "02",
+      "stage": "Survey",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -7083,6 +10341,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "observation"
@@ -7099,7 +10358,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -7133,6 +10397,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": "B3",
       "scope": "core",
       "code_roles": [
         "transition",
@@ -7151,10 +10416,36 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
-      "feedback_regime": "I · One-Way 3D OBB Projection",
-      "feedback_note_en": "Engine owns persistent 3D OBBs and nonvisual facts; video generator completes motion and appearance (L2).",
-      "feedback_note_zh": "引擎持有持久 3D 包围盒与非视觉事实，投影后交由视频模型补全运动与外观（L2）。",
+      "repo_secs": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "07"
+      ],
+      "repo_subsecs": [
+        "2.2",
+        "3.1",
+        "3.3",
+        "4.1",
+        "4.4",
+        "5.1",
+        "5.3",
+        "7.1"
+      ],
+      "repo_roles": {
+        "02": "primary",
+        "03": "primary",
+        "04": "primary",
+        "05": "primary",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
+      "feedback_regime": "3D OBB + Appearance Memory",
+      "feedback_note_en": "Lightweight engine checks actions over 3D OBBs and rules; rendering memory updates stay separate from world rules.",
+      "feedback_note_zh": "轻量引擎在 3D OBB 与规则上检查并提交动作后果；渲染记忆更新与世界规则分开记录。",
       "bibtex": "@misc{cwm_2609_10540,\n  title = {{Programmable World Model}},\n  author = {Zheng-Hui Huang and Guixu Lin and Jiacheng Lin and Yi-Chuan Huang and Ruihan Yu and Muyao Niu and Siqi Yang and Yu-Lun Liu and Yung-Yu Chuang and Kaipeng Zhang and Zhixiang Wang},\n  year = {2026},\n  eprint = {2609.10540},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2609.10540},\n}"
     },
     {
@@ -7178,6 +10469,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "video_wm",
+      "eval_tier": "B3",
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -7192,7 +10484,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L4",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -7225,6 +10528,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "adjacent",
       "code_roles": [
         "transition",
@@ -7243,7 +10547,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -7272,6 +10581,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "survey",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "survey",
       "code_roles": [],
       "tags": [
@@ -7286,7 +10596,12 @@ window.CWM_DATA = {
       "comparison_en": "It maps evaluation benchmarks for predictive embodied world models versus direct VLA policies. Here robotics is one validation domain, and the focus is on executable world programs, persistent state and counterfactual verifiability.",
       "comparison_zh": "该综述聚焦具身预测世界模型与直接 VLA 策略的评测对比；本综述将机器人视为验证载体之一，重点考察可执行世界程序、持久状态与反事实可验证性。",
       "related_ids": [],
-      "paradigm": "Survey",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "02",
+      "stage": "Survey",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -7317,6 +10632,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -7332,7 +10648,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -7364,6 +10685,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "observation"
@@ -7381,7 +10703,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -7421,6 +10748,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -7438,7 +10766,21 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "04",
+        "06"
+      ],
+      "repo_subsecs": [
+        "4.1",
+        "6.1"
+      ],
+      "repo_roles": {
+        "04": "primary",
+        "06": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -7470,6 +10812,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -7488,7 +10831,25 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "04",
+        "05",
+        "06"
+      ],
+      "repo_subsecs": [
+        "4.1",
+        "5.1",
+        "5.2",
+        "6.3"
+      ],
+      "repo_roles": {
+        "04": "primary",
+        "05": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -7514,6 +10875,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -7532,10 +10894,33 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
-      "feedback_regime": "I · One-Way Proxy Rendering",
-      "feedback_note_en": "Coding world brain maintains state and emits spatiotemporal proxies to a video engine (L2).",
-      "feedback_note_zh": "编码智能体维护持久状态并导出时空 proxy 驱动视频渲染引擎（单向状态权威 L2）。",
+      "repo_secs": [
+        "02",
+        "03",
+        "04",
+        "05"
+      ],
+      "repo_subsecs": [
+        "2.2",
+        "2.3",
+        "3.1",
+        "3.3",
+        "4.1",
+        "4.3",
+        "5.1"
+      ],
+      "repo_roles": {
+        "02": "primary",
+        "03": "primary",
+        "04": "primary",
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
+      "feedback_regime": "One-Way Proxy Stream",
+      "feedback_note_en": "Coding agent maintains executable state separated from visual state, compiling coarse proxy video + text.",
+      "feedback_note_zh": "编码智能体分开维护可执行状态与视觉状态，编译为粗 proxy 视频与文本条件。",
       "bibtex": "@misc{cwm_2608_25927,\n  title = {{Code World Model: Coding Agent as World Brain}},\n  author = {Yiwen Chen and Guosheng Lin and Chi Zhang},\n  year = {2026},\n  eprint = {2608.25927},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2608.25927},\n}"
     },
     {
@@ -7561,6 +10946,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "survey",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "survey",
       "code_roles": [],
       "tags": [
@@ -7574,7 +10960,12 @@ window.CWM_DATA = {
       "comparison_en": "It asks how far latent, video and joint-embedding world models are from simulators. Code world models take the opposite route: they start from an executable simulator-like substrate with explicit state, and this survey studies how that substrate is induced, built and rendered.",
       "comparison_zh": "该综述考察潜变量、视频和联合嵌入世界模型距离模拟器还有多远。代码世界模型走的是相反路线：从带显式状态的可执行基底出发；本综述研究这一基底如何被归纳、构建和渲染。",
       "related_ids": [],
-      "paradigm": "Survey",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "02",
+      "stage": "Survey",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -7603,6 +10994,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "observation"
@@ -7620,7 +11012,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -7647,6 +11044,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -7664,7 +11062,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -7695,6 +11098,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "observation"
@@ -7713,11 +11117,77 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{vibeworlding_2608_15265,\n  title = {{VibeWorlding: Can Multimodal Agents Construct 3D Open Worlds End-to-End?}},\n  author = {Yansong Ning and Jingwen Ye and Zhongkai Wu and Yang Sun and Yiqin Zhu and Xingyi Li and Weidong Zhang and Hao Liu},\n  year = {2026},\n  eprint = {2608.15265},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2608.15265},\n}"
+    },
+    {
+      "id": "2608.14530",
+      "citation_key": "cwm_2608_14530",
+      "title": "Marionette: Predicting World States, Rendering Geometry, Painting Appearance",
+      "alias": "Marionette",
+      "authors": [
+        "Zian Meng",
+        "Zhen Li",
+        "Chuanhao Li",
+        "Qiang Li",
+        "Kaipeng Zhang"
+      ],
+      "year": 2026,
+      "date_sort": "2026-08-14",
+      "date_display": "2026-08-14",
+      "source_url": "https://arxiv.org/abs/2608.14530",
+      "arxiv_id": "2608.14530",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "enabling",
+      "code_roles": [],
+      "tags": [
+        "3d-world-representation",
+        "learned-dynamics",
+        "rendering-interface"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Predicts articulated 3D world states, converts them to geometry with a parameter-free graphics bridge, and delegates appearance to a video renderer.",
+      "summary_zh": "预测关节化三维世界状态，经无参数图形桥转换为几何，再交由视频渲染器生成外观。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "04",
+        "05"
+      ],
+      "repo_subsecs": [
+        "3.2",
+        "4.2",
+        "5.1"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "primary",
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 3",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2608_14530,\n  title = {{Marionette: Predicting World States, Rendering Geometry, Painting Appearance}},\n  author = {Zian Meng and Zhen Li and Chuanhao Li and Qiang Li and Kaipeng Zhang},\n  year = {2026},\n  eprint = {2608.14530},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2608.14530},\n}"
     },
     {
       "id": "2608.14490",
@@ -7742,6 +11212,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -7759,11 +11230,87 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "02",
+        "04"
+      ],
+      "repo_subsecs": [
+        "2.1",
+        "4.1"
+      ],
+      "repo_roles": {
+        "02": "comparison",
+        "04": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2608_14490,\n  title = {{Twin: Playing an Unknown Game with a Test-Time Digital Twin}},\n  author = {Alexy Skoutnev and Kirill Acharya and Gaston Longhitano and Madeleine Udell and Kevin Ellis and Iddo Drori},\n  year = {2026},\n  eprint = {2608.14490},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2608.14490},\n}"
+    },
+    {
+      "id": "2608.11876",
+      "citation_key": "cwm_2608_11876",
+      "title": "D3D-GEN: Robot-Aware Domain-Grounded Interactive 3D World Generation for Social Robotics",
+      "alias": "D3D-GEN",
+      "authors": [
+        "Anh Duc Do",
+        "Volodymyr Shcherbyna",
+        "Tai Duc Nguyen",
+        "Spaarsh Thakkar",
+        "Zhengcheng Shen",
+        "Teham Buiyan",
+        "Archan Misra",
+        "Linh Kästner"
+      ],
+      "year": 2026,
+      "date_sort": "2026-08-12",
+      "date_display": "2026-08-12",
+      "source_url": "https://arxiv.org/abs/2608.11876",
+      "arxiv_id": "2608.11876",
+      "doi": null,
+      "source_type": "preprint",
+      "section": "vibeworlding",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "enabling",
+      "code_roles": [
+        "observation"
+      ],
+      "tags": [
+        "executable-state",
+        "programmatic-dynamics"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Uses domain-grounded retrieval, scene planning and robot-aware construction to produce interactive 3D environments for social-robotics simulators.",
+      "summary_zh": "结合领域知识检索、场景规划与机器人约束，构建面向社交机器人仿真的可交互三维环境。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "04"
+      ],
+      "repo_subsecs": [
+        "3.1",
+        "4.1"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2608_11876,\n  title = {{D3D-GEN: Robot-Aware Domain-Grounded Interactive 3D World Generation for Social Robotics}},\n  author = {Anh Duc Do and Volodymyr Shcherbyna and Tai Duc Nguyen and Spaarsh Thakkar and Zhengcheng Shen and Teham Buiyan and Archan Misra and Linh Kästner},\n  year = {2026},\n  eprint = {2608.11876},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2608.11876},\n}"
     },
     {
       "id": "2608.06257",
@@ -7791,6 +11338,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "comparator",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -7800,13 +11348,31 @@ window.CWM_DATA = {
       ],
       "review_depth": "targeted_fulltext",
       "review_badge": "FT",
-      "summary_en": "L4 multiplayer neural world model maintaining an authoritative shared typed state updated by a learned neural logic engine and decoded independently per player camera.",
-      "summary_zh": "L4 多人共享状态神经世界模型：由学习型神经逻辑网络更新权威共享类型化状态，并按各玩家视角前馈解码画面。",
+      "summary_en": "MASS separates a learned authoritative typed-state updater from view rendering. Its matched comparison uses multiplayer Snake, with additional cross-game and scaling studies.",
+      "summary_zh": "MASS 将学习的权威 typed-state 更新器与视图渲染分离；主对比为多人 Snake，另有跨游戏和扩展性实验。",
       "evidence_notes": "Cited in the Survey manuscript (§2–§7) as an L0–L4 paradigm anchor or observation-interface comparator.",
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L4",
+      "repo_secs": [
+        "02",
+        "03",
+        "04"
+      ],
+      "repo_subsecs": [
+        "2.2",
+        "3.3",
+        "4.2",
+        "4.4"
+      ],
+      "repo_roles": {
+        "02": "comparison",
+        "03": "comparison",
+        "04": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 3",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -7838,6 +11404,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "observation"
@@ -7855,7 +11422,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -7882,6 +11454,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "observation"
@@ -7899,7 +11472,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -7925,6 +11503,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -7942,53 +11521,16 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2607_28287,\n  title = {{Tycho: Active Abstraction with Programmatic World Models for ARC-AGI-3}},\n  author = {Jens Lehmann and Andrei Aioanei and Sahar Vahdati},\n  year = {2026},\n  eprint = {2607.28287},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2607.28287},\n}"
-    },
-    {
-      "id": "2607.25236",
-      "citation_key": "cwm_2607_25236",
-      "title": "VisualPatchWorld: Code World Models as Latent Structured Representations for Planning",
-      "alias": null,
-      "authors": [
-        "Jiaxin Bai",
-        "Jiaxuan Xiong"
-      ],
-      "year": 2026,
-      "date_sort": "2026-07-28",
-      "date_display": "2026-07-28",
-      "source_url": "https://arxiv.org/abs/2607.25236",
-      "arxiv_id": "2607.25236",
-      "doi": null,
-      "source_type": "paper",
-      "section": "worldcoder",
-      "unassigned_group": null,
-      "benchmark_target": null,
-      "scope": "core",
-      "code_roles": [
-        "transition"
-      ],
-      "tags": [
-        "trajectory-induction",
-        "visual-state-estimation",
-        "model-predictive-control"
-      ],
-      "review_depth": "targeted_fulltext",
-      "review_badge": "FT",
-      "summary_en": "VisualPatchWorld fits dynamics from structured state-action traces and uses visual scene graphs for replanning.",
-      "summary_zh": "VisualPatchWorld 从结构化状态—动作轨迹拟合动力学，并利用视觉场景图重新规划。",
-      "evidence_notes": "Dynamics induction uses structured traces. Visual planning and oracle-state induction conditions should be compared separately.",
-      "comparison_en": null,
-      "comparison_zh": null,
-      "related_ids": [],
-      "paradigm": "L2",
-      "feedback_regime": null,
-      "feedback_note_en": null,
-      "feedback_note_zh": null,
-      "bibtex": "@misc{cwm_2607_25236,\n  title = {{VisualPatchWorld: Code World Models as Latent Structured Representations for Planning}},\n  author = {Jiaxin Bai and Jiaxuan Xiong},\n  year = {2026},\n  eprint = {2607.25236},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2607.25236},\n}"
     },
     {
       "id": "2607.27380",
@@ -8026,8 +11568,8 @@ window.CWM_DATA = {
         "Pheng-Ann Heng"
       ],
       "year": 2026,
-      "date_sort": "2026-07-27",
-      "date_display": "2026-07-27",
+      "date_sort": "2026-07-29",
+      "date_display": "2026-07-29",
       "source_url": "https://arxiv.org/abs/2607.27380",
       "arxiv_id": "2607.27380",
       "doi": null,
@@ -8035,6 +11577,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "adjacent",
       "code_roles": [
         "transition",
@@ -8053,7 +11596,22 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "04",
+        "05"
+      ],
+      "repo_subsecs": [
+        "4.1",
+        "5.1",
+        "5.2"
+      ],
+      "repo_roles": {
+        "04": "primary",
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -8072,8 +11630,8 @@ window.CWM_DATA = {
         "Yeying Jin"
       ],
       "year": 2026,
-      "date_sort": "2026-07-26",
-      "date_display": "2026-07-26",
+      "date_sort": "2026-07-29",
+      "date_display": "2026-07-29",
       "source_url": "https://arxiv.org/abs/2607.26754",
       "arxiv_id": "2607.26754",
       "doi": null,
@@ -8081,6 +11639,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "comparator",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -8096,11 +11655,71 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L4",
+      "repo_secs": [
+        "04"
+      ],
+      "repo_subsecs": [
+        "4.2",
+        "4.4"
+      ],
+      "repo_roles": {
+        "04": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 3",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2607_26754,\n  title = {{StatePlay: State-Aware Game World Models for Mechanics-Consistent Generation}},\n  author = {Zijun Lin and Zeqing Wang and Cheston Tan and Bihan Wen and Yeying Jin},\n  year = {2026},\n  eprint = {2607.26754},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2607.26754},\n}"
+    },
+    {
+      "id": "2607.25236",
+      "citation_key": "cwm_2607_25236",
+      "title": "VisualPatchWorld: Code World Models as Latent Structured Representations for Planning",
+      "alias": null,
+      "authors": [
+        "Jiaxin Bai",
+        "Jiaxuan Xiong"
+      ],
+      "year": 2026,
+      "date_sort": "2026-07-28",
+      "date_display": "2026-07-28",
+      "source_url": "https://arxiv.org/abs/2607.25236",
+      "arxiv_id": "2607.25236",
+      "doi": null,
+      "source_type": "paper",
+      "section": "worldcoder",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "core",
+      "code_roles": [
+        "transition"
+      ],
+      "tags": [
+        "trajectory-induction",
+        "visual-state-estimation",
+        "model-predictive-control"
+      ],
+      "review_depth": "targeted_fulltext",
+      "review_badge": "FT",
+      "summary_en": "VisualPatchWorld fits dynamics from structured state-action traces and uses visual scene graphs for replanning.",
+      "summary_zh": "VisualPatchWorld 从结构化状态—动作轨迹拟合动力学，并利用视觉场景图重新规划。",
+      "evidence_notes": "Dynamics induction uses structured traces. Visual planning and oracle-state induction conditions should be compared separately.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2607_25236,\n  title = {{VisualPatchWorld: Code World Models as Latent Structured Representations for Planning}},\n  author = {Jiaxin Bai and Jiaxuan Xiong},\n  year = {2026},\n  eprint = {2607.25236},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2607.25236},\n}"
     },
     {
       "id": "2607.18703",
@@ -8125,6 +11744,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [],
       "tags": [
@@ -8140,10 +11760,21 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
-      "feedback_regime": "I · Real-Time G-Buffer Stream",
-      "feedback_note_en": "Physics engine owns world dynamics and exports structured G-buffers to a 30+ FPS few-step streaming renderer (L2).",
-      "feedback_note_zh": "物理引擎持有动力学并导出 G-buffer，交由逾 30 FPS 的少步因果流式渲染器生成画面（L2）。",
+      "repo_secs": [
+        "05"
+      ],
+      "repo_subsecs": [
+        "5.2"
+      ],
+      "repo_roles": {
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "05",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2607_18703,\n  title = {{Generative World Renderer at the Speed of Play}},\n  author = {Guixu Lin and Zheng-Hui Huang and Siqi Yang and Ming-Hsuan Yang and Kaipeng Zhang and Zhixiang Wang},\n  year = {2026},\n  eprint = {2607.18703},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2607.18703},\n}"
     },
     {
@@ -8164,6 +11795,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "adjacent",
       "code_roles": [
         "transition"
@@ -8181,7 +11813,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -8210,6 +11847,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [
         "observation"
@@ -8226,7 +11864,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -8250,6 +11893,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -8265,7 +11909,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -8289,6 +11938,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -8305,7 +11955,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.2"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -8335,6 +11996,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "survey",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "survey",
       "code_roles": [],
       "tags": [
@@ -8349,11 +12011,98 @@ window.CWM_DATA = {
       "comparison_en": "It argues that video world models should recover the explicit state loop of game engines. Code-as-World methods keep that loop in executable code and use video models only to render it; this survey compares how much of the loop code owns.",
       "comparison_zh": "该综述主张视频世界模型应恢复游戏引擎中的显式状态循环。Code-as-World 方法把这一循环保留在可执行代码中，视频模型只负责渲染；本综述比较的是代码承担了这一循环的多少部分。",
       "related_ids": [],
-      "paradigm": "Survey",
+      "repo_secs": [
+        "02"
+      ],
+      "repo_subsecs": [
+        "2.1"
+      ],
+      "repo_roles": {
+        "02": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Survey",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2607_14076,\n  title = {{From Pixels to States: Rethinking Interactive World Models as Game Engines}},\n  author = {Zhen Li and Zian Meng and Shuwei Shi and Mingliang Zhai and Jiaming Tan and Chuanhao Li and Kaipeng Zhang},\n  year = {2026},\n  eprint = {2607.14076},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2607.14076},\n}"
+    },
+    {
+      "id": "2607.07534",
+      "citation_key": "cwm_2607_07534",
+      "title": "Infinite Worlds with Versatile Interactions",
+      "alias": "LingBot-World 2.0 / Infinity",
+      "authors": [
+        "Zelin Gao",
+        "Qiuyu Wang",
+        "Jiapeng Zhu",
+        "Jingye Chen",
+        "Zichen Liu",
+        "Qingyan Bai",
+        "Jiahao Wang",
+        "Yufeng Yuan",
+        "Hanlin Wang",
+        "Yichong Lu",
+        "Ka Leong Cheng",
+        "Haojie Zhang",
+        "Jian Gao",
+        "Tianrui Feng",
+        "Yuzheng Liu",
+        "Yao Yao",
+        "Yinghao Xu",
+        "Xing Zhu",
+        "Yujun Shen",
+        "Hao Ouyang"
+      ],
+      "year": 2026,
+      "date_sort": "2026-07-08",
+      "date_display": "2026-07-08",
+      "source_url": "https://arxiv.org/abs/2607.07534",
+      "arxiv_id": "2607.07534",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "comparator",
+      "code_roles": [],
+      "tags": [
+        "world-model-foundations",
+        "streaming-generation",
+        "runtime-control"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Combines causal video world modeling with interactive controls and an agent harness for longer world exploration; the video generator remains distinct from an executable scene program.",
+      "summary_zh": "结合因果视频世界建模、交互控制与 agent 调度，支持持续探索；其视频生成机制与可执行场景程序需分别讨论。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "02",
+        "05",
+        "06"
+      ],
+      "repo_subsecs": [
+        "2.1",
+        "5.2",
+        "6.3"
+      ],
+      "repo_roles": {
+        "02": "primary",
+        "05": "primary",
+        "06": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 1",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2607_07534,\n  title = {{Infinite Worlds with Versatile Interactions}},\n  author = {Zelin Gao and Qiuyu Wang and Jiapeng Zhu and Jingye Chen and Zichen Liu and Qingyan Bai and Jiahao Wang and Yufeng Yuan and Hanlin Wang and Yichong Lu and Ka Leong Cheng and Haojie Zhang and Jian Gao and Tianrui Feng and Yuzheng Liu and Yao Yao and Yinghao Xu and Xing Zhu and Yujun Shen and Hao Ouyang},\n  year = {2026},\n  eprint = {2607.07534},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2607.07534},\n}"
     },
     {
       "id": "2609.09163",
@@ -8383,6 +12132,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -8400,7 +12150,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -8429,6 +12184,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -8447,7 +12203,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -8473,6 +12234,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -8490,7 +12252,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -8515,6 +12282,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "worldcoder",
+      "eval_tier": null,
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -8530,11 +12298,87 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.2"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2606_31689,\n  title = {{ScratchWorld: Evaluating If World Models Compute Executable Consequences}},\n  author = {Yufeng Lin and Jialu Zhang},\n  year = {2026},\n  eprint = {2606.31689},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2606.31689},\n}"
+    },
+    {
+      "id": "2606.31672",
+      "citation_key": "cwm_2606_31672",
+      "title": "WorldRoamBench: An Open-World Benchmark for Long-Horizon Stability of Interactive World Models",
+      "alias": "WorldRoamBench",
+      "authors": [
+        "Ting-Bing Xu",
+        "Jiacheng Sui",
+        "Zhe Gao",
+        "Kewei Shi",
+        "Wenjin Yang",
+        "Zhicheng Liu",
+        "Zhaoxu Sun",
+        "Mingchao Sun",
+        "Hongyu Pan",
+        "Fan Jiang",
+        "Mu Xu",
+        "Qi Fan",
+        "Yang Gao",
+        "Yong Li",
+        "Baoquan Chen"
+      ],
+      "year": 2026,
+      "date_sort": "2026-06-30",
+      "date_display": "2026-06-30",
+      "source_url": "https://arxiv.org/abs/2606.31672",
+      "arxiv_id": "2606.31672",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "benchmark",
+      "benchmark_target": "video_wm",
+      "eval_tier": "B3",
+      "scope": "benchmark",
+      "code_roles": [],
+      "tags": [
+        "evaluation-protocol",
+        "evaluation"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Evaluates long-horizon interactive world models across action, vision, physics and memory, with protocols that address action/trajectory confounds.",
+      "summary_zh": "从动作、视觉、物理和记忆评测长时交互世界模型，并在协议中处理动作与轨迹混杂。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1",
+        "7.2"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2606_31672,\n  title = {{WorldRoamBench: An Open-World Benchmark for Long-Horizon Stability of Interactive World Models}},\n  author = {Ting-Bing Xu and Jiacheng Sui and Zhe Gao and Kewei Shi and Wenjin Yang and Zhicheng Liu and Zhaoxu Sun and Mingchao Sun and Hongyu Pan and Fan Jiang and Mu Xu and Qi Fan and Yang Gao and Yong Li and Baoquan Chen},\n  year = {2026},\n  eprint = {2606.31672},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2606.31672},\n}"
     },
     {
       "id": "2606.20545",
@@ -8564,6 +12408,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "video_wm",
+      "eval_tier": "B3",
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -8578,11 +12423,88 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L4",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2606_20545,\n  title = {{Current World Models Lack a Persistent State Core}},\n  author = {Jinpeng Lu and Dexu Zhu and Haoyuan Shi and Linghan Cai and Guo Tang and Yinda Chen and Jie Cao and Duyu Tang and Yi Zhang and Yong Dai and Xiaozhu Ju},\n  year = {2026},\n  eprint = {2606.20545},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2606.20545},\n}"
+    },
+    {
+      "id": "2606.17730",
+      "citation_key": "cwm_2606_17730",
+      "title": "ActWorld: From Explorable to Interactive World Model via Action-Aware Memory",
+      "alias": "ActWorld",
+      "authors": [
+        "Zhexiao Xiong",
+        "Yizhi Song",
+        "Hao Kang",
+        "Qing Yan",
+        "Liming Jiang",
+        "Jenson Yang",
+        "Zhoujie Fu",
+        "Stathi Fotiadis",
+        "Angtian Wang",
+        "Zichuan Liu",
+        "Bo Liu",
+        "Yiding Yang",
+        "Xin Lu",
+        "Nathan Jacobs"
+      ],
+      "year": 2026,
+      "date_sort": "2026-06-16",
+      "date_display": "2026-06-16",
+      "source_url": "https://arxiv.org/abs/2606.17730",
+      "arxiv_id": "2606.17730",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "comparator",
+      "code_roles": [],
+      "tags": [
+        "persistent-memory",
+        "learned-dynamics"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Uses action-aware memory to extend visually explorable world models toward interaction while retaining learned video-state evolution.",
+      "summary_zh": "通过动作感知记忆，将视觉可探索世界扩展到交互，状态演化仍由学习型视频模型承担。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "04"
+      ],
+      "repo_subsecs": [
+        "3.3",
+        "4.2"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 3",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2606_17730,\n  title = {{ActWorld: From Explorable to Interactive World Model via Action-Aware Memory}},\n  author = {Zhexiao Xiong and Yizhi Song and Hao Kang and Qing Yan and Liming Jiang and Jenson Yang and Zhoujie Fu and Stathi Fotiadis and Angtian Wang and Zichuan Liu and Bo Liu and Yiding Yang and Xin Lu and Nathan Jacobs},\n  year = {2026},\n  eprint = {2606.17730},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2606.17730},\n}"
     },
     {
       "id": "2606.16070",
@@ -8606,6 +12528,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -8623,7 +12546,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -8652,6 +12580,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -8670,7 +12599,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -8708,6 +12642,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "survey",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "survey",
       "code_roles": [],
       "tags": [
@@ -8721,7 +12656,12 @@ window.CWM_DATA = {
       "comparison_en": "It treats environments as training infrastructure for agents. Here an environment matters only when its code acts as a world model, predicting or simulating how the world evolves; benchmarks and synthetic task environments are secondary.",
       "comparison_zh": "该综述把环境视为 agent 的训练基础设施。本综述只关注其代码充当世界模型、预测或模拟世界演化的情形，基准和合成任务环境居于次要位置。",
       "related_ids": [],
-      "paradigm": "Survey",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "02",
+      "stage": "Survey",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -8731,7 +12671,7 @@ window.CWM_DATA = {
       "id": "2606.09828",
       "citation_key": "wang2026lsmworld",
       "title": "Latent Spatial Memory for Video World Models",
-      "alias": "LSM-World",
+      "alias": "Mirage",
       "authors": [
         "Weijie Wang",
         "Haoyu Zhao",
@@ -8745,8 +12685,8 @@ window.CWM_DATA = {
         "Bohan Zhuang"
       ],
       "year": 2026,
-      "date_sort": "2026-06-09",
-      "date_display": "2026-06-09",
+      "date_sort": "2026-06-08",
+      "date_display": "2026-06-08",
       "source_url": "https://arxiv.org/abs/2606.09828",
       "arxiv_id": "2606.09828",
       "doi": null,
@@ -8754,6 +12694,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "comparator",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -8768,7 +12709,19 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L4",
+      "repo_secs": [
+        "03"
+      ],
+      "repo_subsecs": [
+        "3.2",
+        "3.3"
+      ],
+      "repo_roles": {
+        "03": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 3",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -8807,6 +12760,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "survey",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "survey",
       "code_roles": [],
       "tags": [
@@ -8820,7 +12774,12 @@ window.CWM_DATA = {
       "comparison_en": "It covers textual environments and treats code-as-world-model as one construction paradigm. Here code-as-world is the subject itself, extended from text and symbolic states to whitebox worlds with generative rendering and full 3D worlds.",
       "comparison_zh": "该综述聚焦文本环境，把\"代码作为世界模型\"视为一种构建范式。本综述以代码世界本身为主题，并从文本与符号状态扩展到白模加生成式渲染以及完整 3D 世界。",
       "related_ids": [],
-      "paradigm": "Survey",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "02",
+      "stage": "Survey",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -8854,6 +12813,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "vibeworlding",
+      "eval_tier": "B1",
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -8868,7 +12828,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -8901,6 +12872,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "survey",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "survey",
       "code_roles": [],
       "tags": [
@@ -8915,7 +12887,12 @@ window.CWM_DATA = {
       "comparison_en": "It centers on action-conditioned video and 3D generative world models. Here executable code is the world substrate, and video generators appear as optional state-conditioned renderers.",
       "comparison_zh": "该综述以动作条件视频与三维生成式世界模型为中心；本综述以可执行代码为世界基底，视频生成模型仅作为可选的条件渲染器出现。",
       "related_ids": [],
-      "paradigm": "Survey",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "02",
+      "stage": "Survey",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -8954,6 +12931,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -8971,7 +12949,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -9020,6 +13003,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "survey",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "survey",
       "code_roles": [],
       "tags": [
@@ -9033,11 +13017,75 @@ window.CWM_DATA = {
       "comparison_en": "It surveys broad learned world models along architecture, method family, reasoning strategy and domain. Our survey focuses specifically on world models where executable code carries world state, rules or 3D structure.",
       "comparison_zh": "该综述按架构、方法族、推理策略与应用领域梳理广义学习型世界模型；本综述专门聚焦以可执行代码承载状态、规则或三维结构的世界模型。",
       "related_ids": [],
-      "paradigm": "Survey",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "02",
+      "stage": "Survey",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2606_00133,\n  title = {{World Models: A Comprehensive Survey of Architectures, Methodologies, Reasoning Paradigms, and Applications}},\n  author = {Arif Hassan Zidan and Yi Pan and Hanqi Jiang and Ruiyu Yan and Wei Ruan and Zihao Wu and Lifeng Chen and Weihang You and Xinliang Li and Bowen Chen and Huawen Hu and Peilong Wang and Sizhuang Liu and Jing Zhang and Siyuan Li and Zhengliang Liu and Yu Bao and Lin Zhao and Lichao Sun and Dajiang Zhu and Xiang Li and Jinglei Lv and Quanzheng Li and Wei Liu and Tianming Liu and Wei Zhang},\n  year = {2026},\n  eprint = {2606.00133},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2606.00133},\n}"
+    },
+    {
+      "id": "2605.25874",
+      "citation_key": "cwm_2605_25874",
+      "title": "WBench: A Comprehensive Multi-turn Benchmark for Interactive Video World Model Evaluation",
+      "alias": "WBench",
+      "authors": [
+        "Kaining Ying",
+        "Hengrui Hu",
+        "Siyu Ren",
+        "Jiamu Li",
+        "Fengjiao Chen",
+        "Ziwen Wang",
+        "Xuezhi Cao",
+        "Xunliang Cai",
+        "Henghui Ding"
+      ],
+      "year": 2026,
+      "date_sort": "2026-05-25",
+      "date_display": "2026-05-25",
+      "source_url": "https://arxiv.org/abs/2605.25874",
+      "arxiv_id": "2605.25874",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "benchmark",
+      "benchmark_target": "video_wm",
+      "eval_tier": "B3",
+      "scope": "benchmark",
+      "code_roles": [],
+      "tags": [
+        "evaluation-protocol",
+        "evaluation"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Evaluates multi-turn interactive video world models across complementary dimensions with case-level and turn-level measurements.",
+      "summary_zh": "以 case 级和 turn 级测量，从多个互补维度评估多轮交互视频世界模型。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1",
+        "7.2"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2605_25874,\n  title = {{WBench: A Comprehensive Multi-turn Benchmark for Interactive Video World Model Evaluation}},\n  author = {Kaining Ying and Hengrui Hu and Siyu Ren and Jiamu Li and Fengjiao Chen and Ziwen Wang and Xuezhi Cao and Xunliang Cai and Henghui Ding},\n  year = {2026},\n  eprint = {2605.25874},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2605.25874},\n}"
     },
     {
       "id": "2605.24375",
@@ -9061,6 +13109,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -9077,7 +13126,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -9107,6 +13161,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "resource",
       "code_roles": [],
       "tags": [
@@ -9122,7 +13177,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -9152,6 +13212,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -9170,7 +13231,21 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "03",
+        "06"
+      ],
+      "repo_subsecs": [
+        "3.1",
+        "6.2"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -9201,6 +13276,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "observation"
@@ -9218,7 +13294,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -9245,6 +13326,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -9262,7 +13344,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -9289,6 +13376,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "observation"
@@ -9306,7 +13394,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -9335,6 +13428,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -9353,7 +13447,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "04"
+      ],
+      "repo_subsecs": [
+        "4.1"
+      ],
+      "repo_roles": {
+        "04": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -9386,6 +13491,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -9402,7 +13508,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -9438,6 +13549,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -9453,7 +13565,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -9484,6 +13601,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -9502,7 +13620,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -9526,6 +13649,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -9543,7 +13667,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -9616,6 +13745,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "survey",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "survey",
       "code_roles": [],
       "tags": [
@@ -9629,11 +13759,115 @@ window.CWM_DATA = {
       "comparison_en": "It organizes world models by capability level and law regime across 400+ works, with code-based models as one implementation among many. Here the organizing question is what executable code carries in the world, and only methods where code is the world substrate are included.",
       "comparison_zh": "该综述按能力层级与规律类型梳理 400 余项工作，代码化模型只是众多实现方式之一。本综述的组织问题是代码在世界中承担什么，只收录以代码为世界载体的方法。",
       "related_ids": [],
-      "paradigm": "Survey",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "02",
+      "stage": "Survey",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2604_22748,\n  title = {{Agentic World Modeling: Foundations, Capabilities, Laws, and Beyond}},\n  author = {Meng Chu and Xuan Billy Zhang and Kevin Qinghong Lin and Lingdong Kong and Jize Zhang and Teng Tu and Weijian Ma and Ziqi Huang and Senqiao Yang and Wei Huang and Yeying Jin and Zhefan Rao and Jinhui Ye and Xinyu Lin and Xichen Zhang and Qisheng Hu and Shuai Yang and Leyang Shen and Wei Chow and Yifei Dong and Fengyi Wu and Quanyu Long and Bin Xia and Shaozuo Yu and Mingkang Zhu and Wenhu Zhang and Jiehui Huang and Haokun Gui and Runyi Li and Chenyu Tang and Dong Huang and Xuhang Chen and Rui Liu and Chengzu Li and Shiyi Du and Xu Huang and Haoxuan Che and Long Chen and Qifeng Chen and Wenya Wang and Wenxuan Zhang and Xiaojuan Qi and Yang Deng and Yanwei Li and Mike Zheng Shou and Zhi-Qi Cheng and See-Kiong Ng and Ziwei Liu and Philip Torr and Jiaya Jia},\n  year = {2026},\n  eprint = {2604.22748},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2604.22748},\n}"
+    },
+    {
+      "id": "2604.14268",
+      "citation_key": "cwm_2604_14268",
+      "title": "HY-World 2.0: A Multi-Modal World Model for Reconstructing, Generating, and Simulating 3D Worlds",
+      "alias": "HY-World 2.0",
+      "authors": [
+        "Team HY-World",
+        "Chenjie Cao",
+        "Xuhui Zuo",
+        "Zhenwei Wang",
+        "Yisu Zhang",
+        "Junta Wu",
+        "Zhenyang Liu",
+        "Yuning Gong",
+        "Yang Liu",
+        "Bo Yuan",
+        "Chao Zhang",
+        "Coopers Li",
+        "Dongyuan Guo",
+        "Fan Yang",
+        "Haiyu Zhang",
+        "Hang Cao",
+        "Jianchen Zhu",
+        "Jiaxin Lin",
+        "Jie Xiao",
+        "Jihong Zhang",
+        "Junlin Yu",
+        "Lei Wang",
+        "Lifu Wang",
+        "Lilin Wang",
+        "Linus",
+        "Minghui Chen",
+        "Peng He",
+        "Penghao Zhao",
+        "Qi Chen",
+        "Rui Chen",
+        "Rui Shao",
+        "Sicong Liu",
+        "Wangchen Qin",
+        "Xiaochuan Niu",
+        "Xiang Yuan",
+        "Yi Sun",
+        "Yifei Tang",
+        "Yifu Sun",
+        "Yihang Lian",
+        "Yonghao Tan",
+        "Yuhong Liu",
+        "Yuyang Yin",
+        "Zhiyuan Min",
+        "Tengfei Wang",
+        "Chunchao Guo"
+      ],
+      "year": 2026,
+      "date_sort": "2026-04-15",
+      "date_display": "2026-04-15",
+      "source_url": "https://arxiv.org/abs/2604.14268",
+      "arxiv_id": "2604.14268",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "enabling",
+      "code_roles": [],
+      "tags": [
+        "3d-world-representation",
+        "world-editing"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Combines panorama generation, trajectory planning, memory-based view expansion and 3D composition; reconstructs multi-view inputs and supports interactive 3DGS rendering through WorldLens.",
+      "summary_zh": "结合全景生成、轨迹规划、记忆视图扩展与三维合成；支持多视角重建及 WorldLens 的交互式 3DGS 渲染。",
+      "evidence_notes": "Full abstract and primary metadata checked; 3DGS generation, reconstruction and rendering support do not establish general learned continuous physics.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [
+        "2507.21809"
+      ],
+      "repo_secs": [
+        "03",
+        "06"
+      ],
+      "repo_subsecs": [
+        "3.2",
+        "6.2"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 3",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2604_14268,\n  title = {{HY-World 2.0: A Multi-Modal World Model for Reconstructing, Generating, and Simulating 3D Worlds}},\n  author = {Team HY-World and Chenjie Cao and Xuhui Zuo and Zhenwei Wang and Yisu Zhang and Junta Wu and Zhenyang Liu and Yuning Gong and Yang Liu and Bo Yuan and Chao Zhang and Coopers Li and Dongyuan Guo and Fan Yang and Haiyu Zhang and Hang Cao and Jianchen Zhu and Jiaxin Lin and Jie Xiao and Jihong Zhang and Junlin Yu and Lei Wang and Lifu Wang and Lilin Wang and Linus and Minghui Chen and Peng He and Penghao Zhao and Qi Chen and Rui Chen and Rui Shao and Sicong Liu and Wangchen Qin and Xiaochuan Niu and Xiang Yuan and Yi Sun and Yifei Tang and Yifu Sun and Yihang Lian and Yonghao Tan and Yuhong Liu and Yuyang Yin and Zhiyuan Min and Tengfei Wang and Chunchao Guo},\n  year = {2026},\n  eprint = {2604.14268},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2604.14268},\n}"
     },
     {
       "id": "2604.02580",
@@ -9654,6 +13888,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "vibeworlding",
+      "eval_tier": "B1",
       "scope": "benchmark",
       "code_roles": [
         "observation"
@@ -9670,7 +13905,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -9690,8 +13936,8 @@ window.CWM_DATA = {
         "Nataniel Ruiz"
       ],
       "year": 2026,
-      "date_sort": "2026-03-06",
-      "date_display": "2026-03-06",
+      "date_sort": "2026-03-03",
+      "date_display": "2026-03-03",
       "source_url": "https://arxiv.org/abs/2603.06679",
       "arxiv_id": "2603.06679",
       "doi": null,
@@ -9699,6 +13945,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "comparator",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -9714,7 +13961,22 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L4",
+      "repo_secs": [
+        "04",
+        "06"
+      ],
+      "repo_subsecs": [
+        "4.2",
+        "4.4",
+        "6.2"
+      ],
+      "repo_roles": {
+        "04": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 3",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -9736,8 +13998,8 @@ window.CWM_DATA = {
         "Jiang Bian"
       ],
       "year": 2026,
-      "date_sort": "2026-03-04",
-      "date_display": "2026-03-04",
+      "date_sort": "2026-03-03",
+      "date_display": "2026-03-03",
       "source_url": "https://arxiv.org/abs/2603.03482",
       "arxiv_id": "2603.03482",
       "doi": null,
@@ -9745,6 +14007,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "comparator",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -9754,13 +14017,35 @@ window.CWM_DATA = {
       ],
       "review_depth": "targeted_fulltext",
       "review_badge": "FT",
-      "summary_en": "L4 persistent-3D neural world model predicting voxel world-frame updates conditioned on actions and past pixel latents beyond short frame histories.",
-      "summary_zh": "L4 持久三维神经世界模型，结合历史像素潜变量与动作预测体素世界状态更新，缓解纯帧历史遗忘。",
+      "summary_en": "Persistent-3D neural world model predicting voxel world-frame updates conditioned on actions and past pixel latents beyond short frame histories.",
+      "summary_zh": "持久三维神经世界模型，结合历史像素潜变量与动作预测体素世界状态更新，缓解纯帧历史遗忘。",
       "evidence_notes": "Cited in the Survey manuscript (§2–§7) as an L0–L4 paradigm anchor or observation-interface comparator.",
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L4",
+      "repo_secs": [
+        "03",
+        "04",
+        "05",
+        "06"
+      ],
+      "repo_subsecs": [
+        "3.2",
+        "3.3",
+        "4.2",
+        "4.4",
+        "5.1",
+        "6.2"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "primary",
+        "05": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 3",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -9801,6 +14086,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -9815,7 +14101,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -9844,6 +14135,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "adjacent",
       "code_roles": [],
       "tags": [
@@ -9859,7 +14151,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -9892,6 +14189,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -9906,7 +14204,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -9933,6 +14236,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -9953,7 +14257,21 @@ window.CWM_DATA = {
       "related_ids": [
         "2610.17651"
       ],
-      "paradigm": "L2",
+      "repo_secs": [
+        "02",
+        "04"
+      ],
+      "repo_subsecs": [
+        "2.2",
+        "4.1"
+      ],
+      "repo_roles": {
+        "02": "primary",
+        "04": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -9981,6 +14299,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "adjacent",
       "code_roles": [
         "transition"
@@ -9997,7 +14316,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -10032,6 +14356,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "observation"
@@ -10049,7 +14374,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -10080,6 +14410,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "resource",
       "code_roles": [
         "transition"
@@ -10096,7 +14427,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -10128,6 +14464,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "observation"
@@ -10145,7 +14482,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [
+        "02"
+      ],
+      "repo_subsecs": [
+        "2.1"
+      ],
+      "repo_roles": {
+        "02": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -10177,6 +14525,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "observation"
@@ -10193,7 +14542,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -10221,6 +14575,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "observation"
@@ -10238,7 +14593,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -10266,6 +14626,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -10282,7 +14643,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -10310,6 +14676,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -10326,7 +14693,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -10339,19 +14711,20 @@ window.CWM_DATA = {
       "alias": "LaVR",
       "authors": [
         "Mingyang Xie",
-        "Naeemullah Khan",
-        "Tianyi Wang",
-        "Nitesh Dhingra",
+        "Numair Khan",
+        "Tianfu Wang",
+        "Naina Dhingra",
         "Seonghyeon Nam",
-        "Hongyi Yang",
+        "Haitao Yang",
         "Zhuo Hui",
-        "Christopher A. Metzler",
+        "Christopher Metzler",
         "Andrea Vedaldi",
-        "Hamed Pirsiavash"
+        "Hamed Pirsiavash",
+        "Lei Luo"
       ],
       "year": 2026,
-      "date_sort": "2026-01-15",
-      "date_display": "2026-01-15",
+      "date_sort": "2026-01-21",
+      "date_display": "2026-01-21",
       "source_url": "https://arxiv.org/abs/2601.14674",
       "arxiv_id": "2601.14674",
       "doi": null,
@@ -10359,6 +14732,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "comparator",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -10373,11 +14747,26 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Context",
+      "repo_secs": [
+        "03",
+        "05"
+      ],
+      "repo_subsecs": [
+        "3.2",
+        "5.1",
+        "5.3"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 3",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
-      "bibtex": "@misc{xie2026lavr,\n  title = {{LaVR: Scene Latent Conditioned Generative Video Trajectory Re-Rendering using Large 4D Reconstruction Models}},\n  author = {Mingyang Xie and Naeemullah Khan and Tianyi Wang and Nitesh Dhingra and Seonghyeon Nam and Hongyi Yang and Zhuo Hui and Christopher A. Metzler and Andrea Vedaldi and Hamed Pirsiavash},\n  year = {2026},\n  eprint = {2601.14674},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2601.14674},\n}"
+      "bibtex": "@misc{xie2026lavr,\n  title = {{LaVR: Scene Latent Conditioned Generative Video Trajectory Re-Rendering using Large 4D Reconstruction Models}},\n  author = {Mingyang Xie and Numair Khan and Tianfu Wang and Naina Dhingra and Seonghyeon Nam and Haitao Yang and Zhuo Hui and Christopher Metzler and Andrea Vedaldi and Hamed Pirsiavash and Lei Luo},\n  year = {2026},\n  eprint = {2601.14674},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2601.14674},\n}"
     },
     {
       "id": "2601.05138",
@@ -10402,6 +14791,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "comparator",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -10416,7 +14806,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Context",
+      "repo_secs": [
+        "05"
+      ],
+      "repo_subsecs": [
+        "5.1"
+      ],
+      "repo_roles": {
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "05",
+      "stage": "Stage 1",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -10446,6 +14847,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "resource",
       "code_roles": [
         "observation"
@@ -10462,7 +14864,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -10494,6 +14901,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [
         "observation"
@@ -10510,56 +14918,16 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2601_04035,\n  title = {{MobileDreamer: Generative Sketch World Model for GUI Agent}},\n  author = {Yilin Cao and Yufeng Zhong and Zhixiong Zeng and Siran Dai and Liming Zheng and Jing Huang and Haibo Qiu and Peng Shi and Wenji Mao},\n  year = {2026},\n  eprint = {2601.04035},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2601.04035},\n}"
-    },
-    {
-      "id": "2511.01266",
-      "citation_key": "shin2026motionstream",
-      "title": "MotionStream: Real-Time Video Generation with Interactive Motion Controls",
-      "alias": "MotionStream",
-      "authors": [
-        "Joonghyuk Shin",
-        "Zhengqi Li",
-        "Richard Zhang",
-        "Jun-Yan Zhu",
-        "Jaesik Park",
-        "Eli Shechtman",
-        "Xun Huang"
-      ],
-      "year": 2026,
-      "date_sort": "2026",
-      "date_display": "2026",
-      "source_url": "https://arxiv.org/abs/2511.01266",
-      "arxiv_id": "2511.01266",
-      "doi": null,
-      "source_type": "paper",
-      "section": null,
-      "unassigned_group": "comparator",
-      "benchmark_target": null,
-      "scope": "comparator",
-      "code_roles": [],
-      "tags": [
-        "streaming-video",
-        "motion-control",
-        "real-time"
-      ],
-      "review_depth": "targeted_fulltext",
-      "review_badge": "FT",
-      "summary_en": "Real-time causal streaming video generator conditioned on live interactive 2D motion trajectories (§5.1 temporal availability contrast).",
-      "summary_zh": "综述 §5.1 实时因果轨迹流式视频生成代表，展示在线流式条件注入与离线全序列草稿的时序差异。",
-      "evidence_notes": "Cited in the Survey manuscript (§2–§7) as an L0–L4 paradigm anchor or observation-interface comparator.",
-      "comparison_en": null,
-      "comparison_zh": null,
-      "related_ids": [],
-      "paradigm": "Context",
-      "feedback_regime": null,
-      "feedback_note_en": null,
-      "feedback_note_zh": null,
-      "bibtex": "@misc{shin2026motionstream,\n  title = {{MotionStream: Real-Time Video Generation with Interactive Motion Controls}},\n  author = {Joonghyuk Shin and Zhengqi Li and Richard Zhang and Jun-Yan Zhu and Jaesik Park and Eli Shechtman and Xun Huang},\n  year = {2026},\n  eprint = {2511.01266},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2511.01266},\n}"
     },
     {
       "id": "2512.23676",
@@ -10584,6 +14952,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition",
@@ -10602,7 +14971,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "02"
+      ],
+      "repo_subsecs": [
+        "2.1"
+      ],
+      "repo_roles": {
+        "02": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -10637,6 +15017,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -10654,7 +15035,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -10683,6 +15069,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "comparator",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -10698,7 +15085,22 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L4",
+      "repo_secs": [
+        "03",
+        "05"
+      ],
+      "repo_subsecs": [
+        "3.2",
+        "3.3",
+        "5.1"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 3",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -10727,6 +15129,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -10741,11 +15144,179 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2512_14014,\n  title = {{MobileWorldBench: Towards Semantic World Modeling For Mobile Agents}},\n  author = {Shufan Li and Konstantinos Kallidromitis and Akash Gokul and Yusuke Kato and Kazuki Kozuka and Aditya Grover},\n  year = {2025},\n  eprint = {2512.14014},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2512.14014},\n}"
+    },
+    {
+      "id": "marble",
+      "citation_key": "cwm_marble",
+      "title": "Marble: A Multimodal World Model",
+      "alias": "Marble",
+      "authors": [
+        "World Labs"
+      ],
+      "year": 2025,
+      "date_sort": "2025-11-12",
+      "date_display": "2025-11-12",
+      "source_url": "https://worldlabs.ai/blog/marble-world-model",
+      "arxiv_id": null,
+      "doi": null,
+      "source_type": "project",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "comparator",
+      "code_roles": [],
+      "tags": [
+        "3d-world-representation",
+        "world-editing"
+      ],
+      "review_depth": "targeted_fulltext",
+      "review_badge": "FT",
+      "summary_en": "Official release describes multimodal 3D world generation, editing and expansion, with exportable Gaussian splats and meshes; these assets do not imply an executable dynamics model.",
+      "summary_zh": "官方发布介绍多模态三维世界生成、编辑与扩展，可导出 Gaussian splats 和网格；这些资产本身不意味着可执行动力学。",
+      "evidence_notes": "Date and byline follow the cited official publication, not an inferred first model release. Product demonstrations and qualitative reports do not establish general physical correctness.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "06"
+      ],
+      "repo_subsecs": [
+        "3.2",
+        "6.2"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 3",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_marble,\n  title = {{Marble: A Multimodal World Model}},\n  author = {World Labs},\n  year = {2025},\n  url = {https://worldlabs.ai/blog/marble-world-model},\n  note = {Project resource; date follows the cited author announcement},\n}"
+    },
+    {
+      "id": "2511.01266",
+      "citation_key": "shin2026motionstream",
+      "title": "MotionStream: Real-Time Video Generation with Interactive Motion Controls",
+      "alias": "MotionStream",
+      "authors": [
+        "Joonghyuk Shin",
+        "Zhengqi Li",
+        "Richard Zhang",
+        "Jun-Yan Zhu",
+        "Jaesik Park",
+        "Eli Shechtman",
+        "Xun Huang"
+      ],
+      "year": 2025,
+      "date_sort": "2025-11-03",
+      "date_display": "2025-11-03",
+      "source_url": "https://arxiv.org/abs/2511.01266",
+      "arxiv_id": "2511.01266",
+      "doi": null,
+      "source_type": "paper",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "comparator",
+      "code_roles": [],
+      "tags": [
+        "streaming-video",
+        "motion-control",
+        "real-time"
+      ],
+      "review_depth": "targeted_fulltext",
+      "review_badge": "FT",
+      "summary_en": "Real-time causal streaming video generator conditioned on live interactive 2D motion trajectories (§5.1 temporal availability contrast).",
+      "summary_zh": "综述 §5.1 实时因果轨迹流式视频生成代表，展示在线流式条件注入与离线全序列草稿的时序差异。",
+      "evidence_notes": "Cited in the Survey manuscript (§2–§7) as an L0–L4 paradigm anchor or observation-interface comparator.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "05"
+      ],
+      "repo_subsecs": [
+        "5.2"
+      ],
+      "repo_roles": {
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "05",
+      "stage": "Stage 1",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{shin2026motionstream,\n  title = {{MotionStream: Real-Time Video Generation with Interactive Motion Controls}},\n  author = {Joonghyuk Shin and Zhengqi Li and Richard Zhang and Jun-Yan Zhu and Jaesik Park and Eli Shechtman and Xun Huang},\n  year = {2025},\n  eprint = {2511.01266},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2511.01266},\n}"
+    },
+    {
+      "id": "odyssey2",
+      "citation_key": "cwm_odyssey2",
+      "title": "Introducing Odyssey-2: A General-Purpose World Model",
+      "alias": "Odyssey-2",
+      "authors": [
+        "Oliver Cameron"
+      ],
+      "year": 2025,
+      "date_sort": "2025-10-27",
+      "date_display": "2025-10-27",
+      "source_url": "https://odyssey.systems/introducing-odyssey-2",
+      "arxiv_id": null,
+      "doi": null,
+      "source_type": "project",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "comparator",
+      "code_roles": [],
+      "tags": [
+        "world-model-foundations",
+        "runtime-control"
+      ],
+      "review_depth": "targeted_fulltext",
+      "review_badge": "FT",
+      "summary_en": "Official announcement of a causal autoregressive video world model steered by live text prompts; retained as an interactive-video comparator with undisclosed internal state.",
+      "summary_zh": "官方发布的因果自回归视频世界模型，可用实时文本操控；作为交互视频对照，内部状态实现未完整披露。",
+      "evidence_notes": "Date and byline follow the cited official publication, not an inferred first model release. Product demonstrations and qualitative reports do not establish general physical correctness.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "02",
+        "06"
+      ],
+      "repo_subsecs": [
+        "2.1",
+        "6.3"
+      ],
+      "repo_roles": {
+        "02": "primary",
+        "06": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 1",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_odyssey2,\n  title = {{Introducing Odyssey-2: A General-Purpose World Model}},\n  author = {Oliver Cameron},\n  year = {2025},\n  url = {https://odyssey.systems/introducing-odyssey-2},\n  note = {Project resource; date follows the cited author announcement},\n}"
     },
     {
       "id": "2510.19788",
@@ -10775,6 +15346,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "worldcoder",
+      "eval_tier": null,
       "scope": "benchmark",
       "code_roles": [
         "transition"
@@ -10791,7 +15363,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -10823,6 +15400,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "observation"
@@ -10841,7 +15419,12 @@ window.CWM_DATA = {
       "related_ids": [
         "2504.05482"
       ],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -10869,6 +15452,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -10886,7 +15470,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -10925,6 +15514,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -10942,7 +15532,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -10954,11 +15549,61 @@ window.CWM_DATA = {
       "title": "CWM: An Open-Weights LLM for Research on Code Generation with World Models",
       "alias": "Meta FAIR CWM",
       "authors": [
-        "Meta FAIR CodeGen Team"
+        "FAIR CodeGen team",
+        "Jade Copet",
+        "Quentin Carbonneaux",
+        "Gal Cohen",
+        "Jonas Gehring",
+        "Jacob Kahn",
+        "Jannik Kossen",
+        "Felix Kreuk",
+        "Emily McMilin",
+        "Michel Meyer",
+        "Yuxiang Wei",
+        "David Zhang",
+        "Kunhao Zheng",
+        "Jordi Armengol-Estapé",
+        "Pedram Bashiri",
+        "Maximilian Beck",
+        "Pierre Chambon",
+        "Abhishek Charnalia",
+        "Chris Cummins",
+        "Juliette Decugis",
+        "Zacharias V. Fisches",
+        "François Fleuret",
+        "Fabian Gloeckle",
+        "Alex Gu",
+        "Michael Hassid",
+        "Daniel Haziza",
+        "Badr Youbi Idrissi",
+        "Christian Keller",
+        "Rahul Kindi",
+        "Hugh Leather",
+        "Gallil Maimon",
+        "Aram Markosyan",
+        "Francisco Massa",
+        "Pierre-Emmanuel Mazaré",
+        "Vegard Mella",
+        "Naila Murray",
+        "Keyur Muzumdar",
+        "Peter O'Hearn",
+        "Matteo Pagliardini",
+        "Dmitrii Pedchenko",
+        "Tal Remez",
+        "Volker Seeker",
+        "Marco Selvi",
+        "Oren Sultan",
+        "Sida Wang",
+        "Luca Wehrstedt",
+        "Ori Yoran",
+        "Lingming Zhang",
+        "Taco Cohen",
+        "Yossi Adi",
+        "Gabriel Synnaeve"
       ],
       "year": 2025,
-      "date_sort": "2025-10-02",
-      "date_display": "2025-10-02",
+      "date_sort": "2025-09-30",
+      "date_display": "2025-09-30",
       "source_url": "https://arxiv.org/abs/2510.02387",
       "arxiv_id": "2510.02387",
       "doi": null,
@@ -10966,6 +15611,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "comparator",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -10981,11 +15627,22 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Unlabeled",
+      "repo_secs": [
+        "02"
+      ],
+      "repo_subsecs": [
+        "2.1"
+      ],
+      "repo_roles": {
+        "02": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 1",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
-      "bibtex": "@misc{meta2025cwmllm,\n  title = {{CWM: An Open-Weights LLM for Research on Code Generation with World Models}},\n  author = {{Meta FAIR CodeGen Team}},\n  year = {2025},\n  eprint = {2510.02387},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2510.02387},\n}"
+      "bibtex": "@misc{meta2025cwmllm,\n  title = {{CWM: An Open-Weights LLM for Research on Code Generation with World Models}},\n  author = {{FAIR CodeGen team} and Jade Copet and Quentin Carbonneaux and Gal Cohen and Jonas Gehring and Jacob Kahn and Jannik Kossen and Felix Kreuk and Emily McMilin and Michel Meyer and Yuxiang Wei and David Zhang and Kunhao Zheng and Jordi Armengol-Estapé and Pedram Bashiri and Maximilian Beck and Pierre Chambon and Abhishek Charnalia and Chris Cummins and Juliette Decugis and Zacharias V. Fisches and François Fleuret and Fabian Gloeckle and Alex Gu and Michael Hassid and Daniel Haziza and Badr Youbi Idrissi and Christian Keller and Rahul Kindi and Hugh Leather and Gallil Maimon and Aram Markosyan and Francisco Massa and Pierre-Emmanuel Mazaré and Vegard Mella and Naila Murray and Keyur Muzumdar and Peter O'Hearn and Matteo Pagliardini and Dmitrii Pedchenko and Tal Remez and Volker Seeker and Marco Selvi and Oren Sultan and Sida Wang and Luca Wehrstedt and Ori Yoran and Lingming Zhang and Taco Cohen and Yossi Adi and Gabriel Synnaeve},\n  year = {2025},\n  eprint = {2510.02387},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2510.02387},\n}"
     },
     {
       "id": "2508.11836",
@@ -11007,6 +15664,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -11023,11 +15681,174 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2508_11836,\n  title = {{Finite Automata Extraction: Low-data World Model Learning as Programs from Gameplay Video}},\n  author = {Dave Goel and Matthew Guzdial and Anurag Sarkar},\n  year = {2025},\n  eprint = {2508.11836},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2508.11836},\n}"
+    },
+    {
+      "id": "2507.21809",
+      "citation_key": "cwm_2507_21809",
+      "title": "HunyuanWorld 1.0: Generating Immersive, Explorable, and Interactive 3D Worlds from Words or Pixels",
+      "alias": "HunyuanWorld 1.0",
+      "authors": [
+        "HunyuanWorld Team",
+        "Zhenwei Wang",
+        "Yuhao Liu",
+        "Junta Wu",
+        "Zixiao Gu",
+        "Haoyuan Wang",
+        "Xuhui Zuo",
+        "Tianyu Huang",
+        "Wenhuan Li",
+        "Sheng Zhang",
+        "Yihang Lian",
+        "Yulin Tsai",
+        "Lifu Wang",
+        "Sicong Liu",
+        "Puhua Jiang",
+        "Xianghui Yang",
+        "Dongyuan Guo",
+        "Yixuan Tang",
+        "Xinyue Mao",
+        "Jiaao Yu",
+        "Junlin Yu",
+        "Jihong Zhang",
+        "Meng Chen",
+        "Liang Dong",
+        "Yiwen Jia",
+        "Chao Zhang",
+        "Yonghao Tan",
+        "Hao Zhang",
+        "Zheng Ye",
+        "Peng He",
+        "Runzhou Wu",
+        "Minghui Chen",
+        "Zhan Li",
+        "Wangchen Qin",
+        "Lei Wang",
+        "Yifu Sun",
+        "Lin Niu",
+        "Xiang Yuan",
+        "Xiaofeng Yang",
+        "Yingping He",
+        "Jie Xiao",
+        "Yangyu Tao",
+        "Jianchen Zhu",
+        "Jinbao Xue",
+        "Kai Liu",
+        "Chongqing Zhao",
+        "Xinming Wu",
+        "Tian Liu",
+        "Peng Chen",
+        "Di Wang",
+        "Yuhong Liu",
+        "Linus",
+        "Jie Jiang",
+        "Tengfei Wang",
+        "Chunchao Guo"
+      ],
+      "year": 2025,
+      "date_sort": "2025-07-29",
+      "date_display": "2025-07-29",
+      "source_url": "https://arxiv.org/abs/2507.21809",
+      "arxiv_id": "2507.21809",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "enabling",
+      "code_roles": [],
+      "tags": [
+        "3d-world-representation"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Generates explorable 3D worlds from text or images through panoramic scene generation and structured 3D reconstruction; distinct from the later HY-World 2.0 paper.",
+      "summary_zh": "通过全景场景生成与结构化三维重建，从文本或图像构建可探索世界；与后续 HY-World 2.0 分别收录。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [
+        "2604.14268"
+      ],
+      "repo_secs": [
+        "03"
+      ],
+      "repo_subsecs": [
+        "3.2"
+      ],
+      "repo_roles": {
+        "03": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 3",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2507_21809,\n  title = {{HunyuanWorld 1.0: Generating Immersive, Explorable, and Interactive 3D Worlds from Words or Pixels}},\n  author = {{HunyuanWorld Team} and Zhenwei Wang and Yuhao Liu and Junta Wu and Zixiao Gu and Haoyuan Wang and Xuhui Zuo and Tianyu Huang and Wenhuan Li and Sheng Zhang and Yihang Lian and Yulin Tsai and Lifu Wang and Sicong Liu and Puhua Jiang and Xianghui Yang and Dongyuan Guo and Yixuan Tang and Xinyue Mao and Jiaao Yu and Junlin Yu and Jihong Zhang and Meng Chen and Liang Dong and Yiwen Jia and Chao Zhang and Yonghao Tan and Hao Zhang and Zheng Ye and Peng He and Runzhou Wu and Minghui Chen and Zhan Li and Wangchen Qin and Lei Wang and Yifu Sun and Lin Niu and Xiang Yuan and Xiaofeng Yang and Yingping He and Jie Xiao and Yangyu Tao and Jianchen Zhu and Jinbao Xue and Kai Liu and Chongqing Zhao and Xinming Wu and Tian Liu and Peng Chen and Di Wang and Yuhong Liu and Linus and Jie Jiang and Tengfei Wang and Chunchao Guo},\n  year = {2025},\n  eprint = {2507.21809},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2507.21809},\n}"
+    },
+    {
+      "id": "2506.08009",
+      "citation_key": "cwm_2506_08009",
+      "title": "Self Forcing: Bridging the Train-Test Gap in Autoregressive Video Diffusion",
+      "alias": "Self Forcing",
+      "authors": [
+        "Xun Huang",
+        "Zhengqi Li",
+        "Guande He",
+        "Mingyuan Zhou",
+        "Eli Shechtman"
+      ],
+      "year": 2025,
+      "date_sort": "2025-06-09",
+      "date_display": "2025-06-09",
+      "source_url": "https://arxiv.org/abs/2506.08009",
+      "arxiv_id": "2506.08009",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "enabling",
+      "code_roles": [],
+      "tags": [
+        "streaming-generation"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Trains autoregressive video diffusion on its own generated history with KV-cached rollouts and video-level supervision to reduce the train–test context gap.",
+      "summary_zh": "在训练中以 KV cache 展开自身生成的历史，并施加视频级监督，减轻自回归视频扩散的训练与推理上下文差异。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "05"
+      ],
+      "repo_subsecs": [
+        "5.2"
+      ],
+      "repo_roles": {
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "05",
+      "stage": "Stage 1",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2506_08009,\n  title = {{Self Forcing: Bridging the Train-Test Gap in Autoregressive Video Diffusion}},\n  author = {Xun Huang and Zhengqi Li and Guande He and Mingyuan Zhou and Eli Shechtman},\n  year = {2025},\n  eprint = {2506.08009},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2506.08009},\n}"
     },
     {
       "id": "2505.22976",
@@ -11050,6 +15871,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "video_wm",
+      "eval_tier": "B3",
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -11065,7 +15887,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L4",
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -11094,6 +15927,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -11110,11 +15944,73 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "02",
+        "04"
+      ],
+      "repo_subsecs": [
+        "2.1",
+        "4.1"
+      ],
+      "repo_roles": {
+        "02": "comparison",
+        "04": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2505_10819,\n  title = {{PoE-World: Compositional World Modeling with Products of Programmatic Experts}},\n  author = {Wasu Top Piriyakulkij and Yichao Liang and Hao Tang and Adrian Weller and Marta Kryven and Kevin Ellis},\n  year = {2025},\n  eprint = {2505.10819},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2505.10819},\n}"
+    },
+    {
+      "id": "2505.05474",
+      "citation_key": "cwm_2505_05474",
+      "title": "3D Scene Generation: A Survey",
+      "alias": "3D Scene Generation Survey",
+      "authors": [
+        "Haozhe Xie",
+        "Beichen Wen",
+        "Zhaoxi Chen",
+        "Fangzhou Hong",
+        "Ziwei Liu"
+      ],
+      "year": 2025,
+      "date_sort": "2025-05-08",
+      "date_display": "2025-05-08",
+      "source_url": "https://arxiv.org/abs/2505.05474",
+      "arxiv_id": "2505.05474",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "survey",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "survey",
+      "code_roles": [],
+      "tags": [
+        "survey",
+        "scene-generation"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Reviews procedural, neural 3D, image-based and video-based scene generation, providing context for state substrates and world construction.",
+      "summary_zh": "综述程序式、神经三维、图像及视频驱动的场景生成，为状态载体与世界构建提供背景。",
+      "evidence_notes": "First preprint is 2025; the arXiv page reports a 2026 IJCV revision/acceptance. Catalogue year follows the first preprint, not the journal year.",
+      "comparison_en": "Scene-generation coverage complements the executable state, dynamics, rendering and feedback focus of this collection.",
+      "comparison_zh": "场景生成综述补充本库的状态、动力学、渲染与反馈视角。",
+      "related_ids": [],
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "02",
+      "stage": "Survey",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2505_05474,\n  title = {{3D Scene Generation: A Survey}},\n  author = {Haozhe Xie and Beichen Wen and Zhaoxi Chen and Fangzhou Hong and Ziwei Liu},\n  year = {2025},\n  eprint = {2505.05474},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2505.05474},\n}"
     },
     {
       "id": "2505.02216",
@@ -11140,6 +16036,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -11156,7 +16053,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -11186,6 +16088,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -11202,11 +16105,128 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2504_15785,\n  title = {{WALL-E 2.0: World Alignment by NeuroSymbolic Learning improves World Model-based LLM Agents}},\n  author = {Siyu Zhou and Tianyi Zhou and Yijun Yang and Guodong Long and Deheng Ye and Jing Jiang and Chengqi Zhang},\n  year = {2025},\n  eprint = {2504.15785},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2504.15785},\n}"
+    },
+    {
+      "id": "2504.12626",
+      "citation_key": "cwm_2504_12626",
+      "title": "Frame Context Packing and Drift Prevention in Next-Frame-Prediction Video Diffusion Models",
+      "alias": "FramePack",
+      "authors": [
+        "Lvmin Zhang",
+        "Shengqu Cai",
+        "Muyang Li",
+        "Gordon Wetzstein",
+        "Maneesh Agrawala"
+      ],
+      "year": 2025,
+      "date_sort": "2025-04-17",
+      "date_display": "2025-04-17",
+      "source_url": "https://arxiv.org/abs/2504.12626",
+      "arxiv_id": "2504.12626",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "enabling",
+      "code_roles": [],
+      "tags": [
+        "streaming-generation"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Packs long frame histories into a bounded context budget and studies drift prevention in next-frame video diffusion; a generation component rather than a complete executable world model.",
+      "summary_zh": "将长帧历史压缩到有界上下文预算，并研究逐帧视频扩散的漂移抑制，作为生成组件收录。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "05"
+      ],
+      "repo_subsecs": [
+        "5.2"
+      ],
+      "repo_roles": {
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "05",
+      "stage": "Stage 1",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2504_12626,\n  title = {{Frame Context Packing and Drift Prevention in Next-Frame-Prediction Video Diffusion Models}},\n  author = {Lvmin Zhang and Shengqu Cai and Muyang Li and Gordon Wetzstein and Maneesh Agrawala},\n  year = {2025},\n  eprint = {2504.12626},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2504.12626},\n}"
+    },
+    {
+      "id": "2504.12369",
+      "citation_key": "cwm_2504_12369",
+      "title": "WorldMem: Long-term Consistent World Simulation with Memory",
+      "alias": "WorldMem",
+      "authors": [
+        "Zeqi Xiao",
+        "Yushi Lan",
+        "Yifan Zhou",
+        "Wenqi Ouyang",
+        "Shuai Yang",
+        "Yanhong Zeng",
+        "Xingang Pan"
+      ],
+      "year": 2025,
+      "date_sort": "2025-04-16",
+      "date_display": "2025-04-16",
+      "source_url": "https://arxiv.org/abs/2504.12369",
+      "arxiv_id": "2504.12369",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "comparator",
+      "code_roles": [],
+      "tags": [
+        "persistent-memory",
+        "rendering-interface"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Retrieves memory frames using pose and timestamp states to improve revisits and long-term scene consistency; stored visual history is distinct from executable world rules.",
+      "summary_zh": "利用位姿和时间戳检索记忆帧，改善重访和长期场景一致性；视觉历史记忆与可执行世界规则分别讨论。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "05"
+      ],
+      "repo_subsecs": [
+        "3.3",
+        "5.1"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 1",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2504_12369,\n  title = {{WorldMem: Long-term Consistent World Simulation with Memory}},\n  author = {Zeqi Xiao and Yushi Lan and Yifan Zhou and Wenqi Ouyang and Shuai Yang and Yanhong Zeng and Xingang Pan},\n  year = {2025},\n  eprint = {2504.12369},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2504.12369},\n}"
     },
     {
       "id": "2504.13936",
@@ -11234,6 +16254,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "gui",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -11248,7 +16269,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "GUI",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -11279,6 +16305,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "observation"
@@ -11297,7 +16324,12 @@ window.CWM_DATA = {
       "related_ids": [
         "2510.16147"
       ],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -11327,6 +16359,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "adjacent",
       "code_roles": [
         "transition",
@@ -11344,7 +16377,21 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "04",
+        "05"
+      ],
+      "repo_subsecs": [
+        "4.1",
+        "5.1"
+      ],
+      "repo_roles": {
+        "04": "primary",
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -11371,6 +16418,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -11387,7 +16435,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -11413,6 +16466,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "survey",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "survey",
       "code_roles": [],
       "tags": [
@@ -11427,7 +16481,12 @@ window.CWM_DATA = {
       "comparison_en": "It covers one corner of the WorldCoder-type line: symbolic planning models written from language. Here such models sit alongside Python transition programs, physical residuals, generatively rendered code worlds and 3D world programs.",
       "comparison_zh": "该综述覆盖 WorldCoder-type 的一个分支：由语言写出的符号规划模型。本综述将其与 Python 转移程序、物理残差、生成式渲染的代码世界和 3D 世界程序放在同一框架下。",
       "related_ids": [],
-      "paradigm": "Survey",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "02",
+      "stage": "Survey",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -11460,6 +16519,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "comparator",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -11474,7 +16534,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Context",
+      "repo_secs": [
+        "05"
+      ],
+      "repo_subsecs": [
+        "5.1"
+      ],
+      "repo_roles": {
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "05",
+      "stage": "Stage 1",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -11510,6 +16581,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "video_wm",
+      "eval_tier": null,
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -11525,7 +16597,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L4",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "07",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -11558,6 +16635,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "benchmark",
       "benchmark_target": "worldcoder",
+      "eval_tier": null,
       "scope": "benchmark",
       "code_roles": [],
       "tags": [
@@ -11572,7 +16650,21 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Eval-L2",
+      "repo_secs": [
+        "02",
+        "07"
+      ],
+      "repo_subsecs": [
+        "2.1",
+        "7.1"
+      ],
+      "repo_roles": {
+        "02": "comparison",
+        "07": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Evaluation",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -11605,6 +16697,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "comparator",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -11619,7 +16712,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Context",
+      "repo_secs": [
+        "05"
+      ],
+      "repo_subsecs": [
+        "5.1"
+      ],
+      "repo_roles": {
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "05",
+      "stage": "Stage 1",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -11650,6 +16754,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -11667,7 +16772,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -11698,6 +16808,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "comparator",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -11712,7 +16823,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Context",
+      "repo_secs": [
+        "05"
+      ],
+      "repo_subsecs": [
+        "5.1"
+      ],
+      "repo_roles": {
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "05",
+      "stage": "Stage 1",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -11739,9 +16861,9 @@ window.CWM_DATA = {
         "Andrew Owens",
         "Deqing Sun"
       ],
-      "year": 2025,
-      "date_sort": "2025",
-      "date_display": "2025",
+      "year": 2024,
+      "date_sort": "2024-12-03",
+      "date_display": "2024-12-03",
       "source_url": "https://arxiv.org/abs/2412.02700",
       "arxiv_id": "2412.02700",
       "doi": null,
@@ -11749,6 +16871,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "comparator",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -11763,11 +16886,22 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "Context",
+      "repo_secs": [
+        "05"
+      ],
+      "repo_subsecs": [
+        "5.1"
+      ],
+      "repo_roles": {
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "05",
+      "stage": "Stage 1",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
-      "bibtex": "@misc{geng2025motionprompting,\n  title = {{Motion Prompting: Controlling Video Generation with Motion Trajectories}},\n  author = {Daniel Geng and Charles Herrmann and Junhwa Hur and Forrester Cole and Serena Zhang and Tobias Pfaff and Tatiana Lopez-Guevara and Carl Doersch and Yusuf Aytar and Michael Rubinstein and Chen Sun and Oliver Wang and Andrew Owens and Deqing Sun},\n  year = {2025},\n  eprint = {2412.02700},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2412.02700},\n}"
+      "bibtex": "@misc{geng2025motionprompting,\n  title = {{Motion Prompting: Controlling Video Generation with Motion Trajectories}},\n  author = {Daniel Geng and Charles Herrmann and Junhwa Hur and Forrester Cole and Serena Zhang and Tobias Pfaff and Tatiana Lopez-Guevara and Carl Doersch and Yusuf Aytar and Michael Rubinstein and Chen Sun and Oliver Wang and Andrew Owens and Deqing Sun},\n  year = {2024},\n  eprint = {2412.02700},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2412.02700},\n}"
     },
     {
       "id": "2411.06559",
@@ -11798,6 +16932,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "comparator",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -11807,13 +16942,24 @@ window.CWM_DATA = {
       ],
       "review_depth": "targeted_fulltext",
       "review_badge": "FT",
-      "summary_en": "Uses an LLM directly as an L1 world model to simulate natural-language web-page outcomes of candidate actions before committing irreversible steps.",
-      "summary_zh": "WebDreamer 直接让 LLM 作为 L1 世界模型预测候选网页动作的自然语言结果，在执行不可逆操作前进行基于模型的规划比较。",
+      "summary_en": "Uses an LLM directly as a prompted text world model to simulate natural-language web-page outcomes of candidate actions before committing irreversible steps.",
+      "summary_zh": "WebDreamer 直接让 LLM 作为 世界模型预测候选网页动作的自然语言结果，在执行不可逆操作前进行基于模型的规划比较。",
       "evidence_notes": "Survey §3 Table 1 L1 paradigm anchor: per-step LLM outcome simulation without an executable world program.",
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L1",
+      "repo_secs": [
+        "02"
+      ],
+      "repo_subsecs": [
+        "2.1"
+      ],
+      "repo_roles": {
+        "02": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 1",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -11840,6 +16986,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "historical",
       "code_roles": [
         "transition",
@@ -11857,7 +17004,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "05"
+      ],
+      "repo_subsecs": [
+        "5.3"
+      ],
+      "repo_roles": {
+        "05": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "05",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -11884,6 +17042,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "comparator",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -11893,13 +17052,24 @@ window.CWM_DATA = {
       ],
       "review_depth": "targeted_fulltext",
       "review_badge": "FT",
-      "summary_en": "L4 frame-space neural game engine simulating DOOM in real time via an action-conditioned diffusion model over recent frame history without explicit code state.",
+      "summary_en": "Frame-space neural game engine simulating DOOM in real time via an action-conditioned diffusion model over recent frame history without explicit code state.",
       "summary_zh": "L4 纯帧空间神经游戏引擎代表，基于近期帧历史与动作条件扩散模型实时模拟 DOOM，无显式代码状态。",
       "evidence_notes": "Cited in the Survey manuscript (§2–§7) as an L0–L4 paradigm anchor or observation-interface comparator.",
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L4",
+      "repo_secs": [
+        "02"
+      ],
+      "repo_subsecs": [
+        "2.2"
+      ],
+      "repo_roles": {
+        "02": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 1",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -11927,6 +17097,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "observation"
@@ -11943,7 +17114,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -11975,6 +17151,7 @@ window.CWM_DATA = {
       "section": "code_as_world",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "historical",
       "code_roles": [
         "transition",
@@ -11993,7 +17170,21 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "02",
+        "05"
+      ],
+      "repo_subsecs": [
+        "2.2",
+        "5.1"
+      ],
+      "repo_roles": {
+        "02": "primary",
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -12023,6 +17214,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "comparator",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -12032,13 +17224,24 @@ window.CWM_DATA = {
       ],
       "review_depth": "targeted_fulltext",
       "review_badge": "FT",
-      "summary_en": "L1 paradigm anchor: tests prompted LLMs directly predicting JSON state transitions across 32 text games, revealing arithmetic and multi-step constraint drift without code execution.",
+      "summary_en": "Prompted-LM comparator: tests prompted LLMs directly predicting JSON state transitions across 32 text games, revealing arithmetic and multi-step constraint drift without code execution.",
       "summary_zh": "L1 范式关键诊断：评测大模型在 32 个文本游戏中直接预测 JSON 状态转移，揭示缺少代码执行器时的计数与规则漂移。",
       "evidence_notes": "External paradigm anchor / comparator cited in the Survey manuscript outside the three code-world families.",
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L1",
+      "repo_secs": [
+        "02"
+      ],
+      "repo_subsecs": [
+        "2.1"
+      ],
+      "repo_roles": {
+        "02": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 1",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -12065,6 +17268,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -12083,7 +17287,21 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "02",
+        "04"
+      ],
+      "repo_subsecs": [
+        "2.1",
+        "4.1"
+      ],
+      "repo_roles": {
+        "02": "comparison",
+        "04": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -12114,6 +17332,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "observation"
@@ -12131,11 +17350,95 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "02"
+      ],
+      "repo_subsecs": [
+        "2.2"
+      ],
+      "repo_roles": {
+        "02": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2403_01248,\n  title = {{SceneCraft: An LLM Agent for Synthesizing 3D Scene as Blender Code}},\n  author = {Ziniu Hu and Ahmet Iscen and Aashi Jain and Thomas Kipf and Yisong Yue and David A. Ross and Cordelia Schmid and Alireza Fathi},\n  year = {2024},\n  eprint = {2403.01248},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2403.01248},\n}"
+    },
+    {
+      "id": "2402.15391",
+      "citation_key": "cwm_2402_15391",
+      "title": "Genie: Generative Interactive Environments",
+      "alias": "Genie",
+      "authors": [
+        "Jake Bruce",
+        "Michael Dennis",
+        "Ashley Edwards",
+        "Jack Parker-Holder",
+        "Yuge Shi",
+        "Edward Hughes",
+        "Matthew Lai",
+        "Aditi Mavalankar",
+        "Richie Steigerwald",
+        "Chris Apps",
+        "Yusuf Aytar",
+        "Sarah Bechtle",
+        "Feryal Behbahani",
+        "Stephanie Chan",
+        "Nicolas Heess",
+        "Lucy Gonzalez",
+        "Simon Osindero",
+        "Sherjil Ozair",
+        "Scott Reed",
+        "Jingwei Zhang",
+        "Konrad Zolna",
+        "Jeff Clune",
+        "Nando de Freitas",
+        "Satinder Singh",
+        "Tim Rocktäschel"
+      ],
+      "year": 2024,
+      "date_sort": "2024-02-23",
+      "date_display": "2024-02-23",
+      "source_url": "https://arxiv.org/abs/2402.15391",
+      "arxiv_id": "2402.15391",
+      "doi": null,
+      "source_type": "preprint",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "comparator",
+      "code_roles": [],
+      "tags": [
+        "world-model-foundations"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Learns a latent action space and action-conditioned video dynamics from unlabelled video, providing an early generative interactive-environment baseline.",
+      "summary_zh": "从无标签视频学习潜在动作空间和动作条件视频动力学，作为早期生成式交互环境的对照。",
+      "evidence_notes": "Primary metadata and full abstract reviewed. The summary records the mechanism, not independently reproduced performance or a verified complete Code WM architecture.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "02"
+      ],
+      "repo_subsecs": [
+        "2.1"
+      ],
+      "repo_roles": {
+        "02": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 1",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2402_15391,\n  title = {{Genie: Generative Interactive Environments}},\n  author = {Jake Bruce and Michael Dennis and Ashley Edwards and Jack Parker-Holder and Yuge Shi and Edward Hughes and Matthew Lai and Aditi Mavalankar and Richie Steigerwald and Chris Apps and Yusuf Aytar and Sarah Bechtle and Feryal Behbahani and Stephanie Chan and Nicolas Heess and Lucy Gonzalez and Simon Osindero and Sherjil Ozair and Scott Reed and Jingwei Zhang and Konrad Zolna and Jeff Clune and Nando de Freitas and Satinder Singh and Tim Rocktäschel},\n  year = {2024},\n  eprint = {2402.15391},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2402.15391},\n}"
     },
     {
       "id": "2402.12275",
@@ -12157,6 +17460,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "core",
       "code_roles": [
         "transition"
@@ -12174,11 +17478,86 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "02",
+        "04"
+      ],
+      "repo_subsecs": [
+        "2.1",
+        "4.1"
+      ],
+      "repo_roles": {
+        "02": "comparison",
+        "04": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2402_12275,\n  title = {{WorldCoder, a Model-Based LLM Agent: Building World Models by Writing Code and Interacting with the Environment}},\n  author = {Hao Tang and Darren Key and Kevin Ellis},\n  year = {2024},\n  eprint = {2402.12275},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2402.12275},\n}"
+    },
+    {
+      "id": "sora2024",
+      "citation_key": "cwm_sora2024",
+      "title": "Video generation models as world simulators",
+      "alias": "Sora",
+      "authors": [
+        "Tim Brooks",
+        "Bill Peebles",
+        "Connor Holmes",
+        "Will DePue",
+        "Yufei Guo",
+        "Li Jing",
+        "David Schnurr",
+        "Joe Taylor",
+        "Troy Luhman",
+        "Eric Luhman",
+        "Clarence Ng",
+        "Ricky Wang",
+        "Aditya Ramesh"
+      ],
+      "year": 2024,
+      "date_sort": "2024-02-15",
+      "date_display": "2024-02-15",
+      "source_url": "https://openai.com/index/video-generation-models-as-world-simulators/",
+      "arxiv_id": null,
+      "doi": null,
+      "source_type": "project",
+      "section": null,
+      "unassigned_group": "comparator",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "comparator",
+      "code_roles": [],
+      "tags": [
+        "world-model-foundations"
+      ],
+      "review_depth": "targeted_fulltext",
+      "review_badge": "FT",
+      "summary_en": "Technical report on scaling diffusion transformers over spacetime video patches, documenting qualitative simulation capabilities alongside failures of physical interactions and object-state consistency.",
+      "summary_zh": "技术报告介绍时空视频 patch 上的扩散 Transformer 扩展，展示模拟能力，并明确物理交互和物体状态一致性的局限。",
+      "evidence_notes": "Date and byline follow the cited official publication, not an inferred first model release. Product demonstrations and qualitative reports do not establish general physical correctness.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "02"
+      ],
+      "repo_subsecs": [
+        "2.1"
+      ],
+      "repo_roles": {
+        "02": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 1",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_sora2024,\n  title = {{Video generation models as world simulators}},\n  author = {Tim Brooks and Bill Peebles and Connor Holmes and Will DePue and Yufei Guo and Li Jing and David Schnurr and Joe Taylor and Troy Luhman and Eric Luhman and Clarence Ng and Ricky Wang and Aditya Ramesh},\n  year = {2024},\n  url = {https://openai.com/index/video-generation-models-as-world-simulators/},\n  note = {Project resource; date follows the cited author announcement},\n}"
     },
     {
       "id": "2403.09675",
@@ -12207,6 +17586,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "observation"
@@ -12223,7 +17603,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -12260,6 +17645,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "observation"
@@ -12276,7 +17662,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -12306,6 +17697,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "comparator",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -12315,13 +17707,24 @@ window.CWM_DATA = {
       ],
       "review_depth": "targeted_fulltext",
       "review_badge": "FT",
-      "summary_en": "L1 paradigm anchor: repurposes a prompted LLM directly as a symbolic world model predicting textual next states inside Monte Carlo Tree Search without an executable program.",
+      "summary_en": "Prompted-LM comparator: repurposes a prompted LLM directly as a symbolic world model predicting textual next states inside Monte Carlo Tree Search without an executable program.",
       "summary_zh": "L1 范式核心代表：在无中间可执行程序的情况下，直接用提示大模型预测文本下一状态并配合 MCTS 搜索规划。",
       "evidence_notes": "External paradigm anchor / comparator cited in the Survey manuscript outside the three code-world families.",
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L1",
+      "repo_secs": [
+        "02"
+      ],
+      "repo_subsecs": [
+        "2.1"
+      ],
+      "repo_roles": {
+        "02": "comparison"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 1",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -12348,6 +17751,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "historical",
       "code_roles": [
         "transition"
@@ -12365,7 +17769,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -12392,6 +17801,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "comparator",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -12401,13 +17811,24 @@ window.CWM_DATA = {
       ],
       "review_depth": "targeted_fulltext",
       "review_badge": "FT",
-      "summary_en": "Canonical L4 latent world model that compresses observations into learned recurrent latent states for imagination-based policy learning across diverse domains.",
+      "summary_en": "Canonical latent world model that compresses observations into learned recurrent latent states for imagination-based policy learning across diverse domains.",
       "summary_zh": "DreamerV3 是经典的 L4 隐式潜变量世界模型，将观测压缩为学习式潜状态并在想象轨迹中跨领域训练策略。",
       "evidence_notes": "Survey §1 and §4.1 implicit-state L4 comparator: latent vectors support policy learning but cannot be queried or edited by name.",
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L4",
+      "repo_secs": [
+        "02"
+      ],
+      "repo_subsecs": [
+        "2.1"
+      ],
+      "repo_roles": {
+        "02": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 1",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -12434,6 +17855,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "historical",
       "code_roles": [
         "transition"
@@ -12451,7 +17873,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "02"
+      ],
+      "repo_subsecs": [
+        "2.2"
+      ],
+      "repo_roles": {
+        "02": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -12489,6 +17922,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "observation"
@@ -12505,7 +17939,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -12536,6 +17975,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "historical",
       "code_roles": [
         "transition"
@@ -12553,7 +17993,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "04",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -12584,6 +18029,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "observation"
@@ -12600,7 +18046,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -12625,6 +18076,7 @@ window.CWM_DATA = {
       "section": null,
       "unassigned_group": "comparator",
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "comparator",
       "code_roles": [],
       "tags": [
@@ -12634,13 +18086,24 @@ window.CWM_DATA = {
       ],
       "review_depth": "targeted_fulltext",
       "review_badge": "FT",
-      "summary_en": "Foundational L4 latent world model compressing observations via a VAE and predicting future latent transitions with a recurrent MDN-RNN.",
+      "summary_en": "Foundational latent world model compressing observations via a VAE and predicting future latent transitions with a recurrent MDN-RNN.",
       "summary_zh": "经典 L4 隐空间世界模型奠基作，用 VAE 压缩视觉帧并由循环网络 MDN-RNN 学习潜状态演化。",
       "evidence_notes": "External paradigm anchor / comparator cited in the Survey manuscript outside the three code-world families.",
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L4",
+      "repo_secs": [
+        "02"
+      ],
+      "repo_subsecs": [
+        "2.1"
+      ],
+      "repo_roles": {
+        "02": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 1",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -12668,6 +18131,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [
         "observation"
@@ -12684,7 +18148,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -12710,6 +18179,7 @@ window.CWM_DATA = {
       "section": "worldcoder",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "historical",
       "code_roles": [
         "transition"
@@ -12726,7 +18196,18 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [
+        "02"
+      ],
+      "repo_subsecs": [
+        "2.2"
+      ],
+      "repo_roles": {
+        "02": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,
@@ -12753,6 +18234,7 @@ window.CWM_DATA = {
       "section": "vibeworlding",
       "unassigned_group": null,
       "benchmark_target": null,
+      "eval_tier": null,
       "scope": "enabling",
       "code_roles": [],
       "tags": [
@@ -12766,7 +18248,12 @@ window.CWM_DATA = {
       "comparison_en": null,
       "comparison_zh": null,
       "related_ids": [],
-      "paradigm": "L2",
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "03",
+      "stage": "Stage 2",
       "feedback_regime": null,
       "feedback_note_en": null,
       "feedback_note_zh": null,

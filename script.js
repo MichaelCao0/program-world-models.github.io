@@ -1,5 +1,6 @@
 (() => {
   const root = document.documentElement;
+  const DATA = window.CWM_DATA || {};
 
   // ---------------------------------------------------------------------------
   // 1. Cross-Site URL Params & Shell-Synced Language State
@@ -11,144 +12,426 @@
     ? 'zh'
     : urlParams.get('lang') === 'en'
     ? 'en'
-    : (localStorage.getItem('pwm-language') === 'zh' || localStorage.getItem('cwm_lang') === 'zh' ? 'zh' : 'en');
-  let currentLevel = ['L0', 'L1', 'L2', 'L3', 'L4'].includes(urlParams.get('level')) ? urlParams.get('level') : 'L2';
+    : localStorage.getItem('pwm-language') === 'zh' || localStorage.getItem('cwm_lang') === 'zh'
+    ? 'zh'
+    : 'en';
+
+  const VALID_PARTS = ['02', '03', '04', '05', '06', '07'];
+  const rawPart = (urlParams.get('part') || urlParams.get('sec') || '').replace(/^sec/i, '');
+  let currentLevel = VALID_PARTS.includes(rawPart) ? rawPart : '04';
   let currentArenaMode = 'default';
+  let currentHeroScene = 0;
+  let heroAutoplayTimer = null;
+
+  // ---------------------------------------------------------------------------
+  // 2. Hero 3-Scenario Interactive World Showcase + Dock
+  // ---------------------------------------------------------------------------
+  const HERO_SCENES = [
+    {
+      tag_en: 'SEC 3 · OFF-SCREEN STATE PERSISTENCE',
+      tag_zh: 'SEC 3 · 视野外状态持久性',
+      formula: 's_{t+18} = s_t (camera occluded · explicit store intact)',
+      left_badge_en: 'Persistent Ledger',
+      left_badge_zh: '持久状态表',
+      right_badge_en: 'Revisit Aligned',
+      right_badge_zh: '重访严格一致',
+      code: `state.entities["chest_01"] = {\n  "items": ["emerald", "emerald", "emerald"],\n  "visibility": "off_screen",\n  "ticks_unseen": 18\n}`,
+      rows_en: [
+        ['t = 04 · Deposit', '3 emeralds stored in s_t'],
+        ['t = 05..22 · Pan 180°', 'Hidden from pixels; ledger preserved'],
+        ['t = 23 · Revisit', 'Π(s_23) renders exact 3 emeralds ✓'],
+      ],
+      rows_zh: [
+        ['t = 04 · 存入容器', '3 颗绿宝石写入显式状态 s_t'],
+        ['t = 05..22 · 转身离开', '离开画面视野，底层状态零损耗保留'],
+        ['t = 23 · 重访开箱', 'Π(s_23) 准确渲染 3 颗绿宝石 ✓'],
+      ],
+    },
+    {
+      tag_en: 'SEC 4 · AUTHORITATIVE RULE EXECUTION',
+      tag_zh: 'SEC 4 · 权威规则与引擎执行',
+      formula: 's_{t+1} = Program.step(s_t, action_t)',
+      left_badge_en: 'Runtime Authority',
+      left_badge_zh: '运行时决定权',
+      right_badge_en: 'Proxy Conditioned',
+      right_badge_zh: '结构代理受控',
+      code: `def on_interact(state, actor, target="iron_door"):\n  if "brass_key" in state.inventory[actor]:\n    state.doors[target].open = True\n  return compile_proxy(state)`,
+      rows_en: [
+        ['Precondition check', 'has_key == True verified in 0.2ms'],
+        ['State transition', 'door.open: False → True committed'],
+        ['Sec 5 Renderer', '3D proxy / G-buffer streams open door ✓'],
+      ],
+      rows_zh: [
+        ['前置条件检查', '运行时验证 has_key == True 通过'],
+        ['状态转移提交', 'door.open: False → True 权威更新'],
+        ['Sec 5 神经渲染', '几何/白模 Proxy 驱动视频流开门 ✓'],
+      ],
+    },
+    {
+      tag_en: 'SEC 6 · GATED WRITEBACK & LIVE EDIT',
+      tag_zh: 'SEC 6 · 门控观测回写与在线编辑',
+      formula: 's_{t+1} = Gate(s_{t+1}^{rule}, Readout(o_{t+1}))',
+      left_badge_en: 'Writeback Gate',
+      left_badge_zh: '回写门控',
+      right_badge_en: 'Zero Rule Drift',
+      right_badge_zh: '禁止幻觉覆写',
+      code: `live_edit: rebind("lever_north", target="trapdoor")\n# Accept novel visual detail, reject rule violation\nif compatible_with_rules(obs_update, state):\n  state.register_appearance(obs_update)`,
+      rows_en: [
+        ['Live rule edit', 'Lever rebound from oak_door → trapdoor'],
+        ['Visual writeback', 'New lighting/texture registered safely'],
+        ['Invariant guard', 'Conflicting pixel drift rejected ✓'],
+      ],
+      rows_zh: [
+        ['运行时规则编辑', '拉杆重绑定：木门 → 活板门立即生效'],
+        ['门控感知回写', '允许兼容的新外观/新实体注册入库'],
+        ['规则不变量保护', '拒绝违背已提交规则的视觉幻觉 ✓'],
+      ],
+    },
+  ];
+
+  const renderHeroScene = (idx, animateBar = true) => {
+    currentHeroScene = ((idx % HERO_SCENES.length) + HERO_SCENES.length) % HERO_SCENES.length;
+    const sc = HERO_SCENES[currentHeroScene];
+    const zh = currentLang === 'zh';
+
+    const tagEl = document.getElementById('hero-shot-tag');
+    const formEl = document.getElementById('hero-shot-formula');
+    const lBadge = document.getElementById('hero-left-badge');
+    const rBadge = document.getElementById('hero-right-badge');
+    const codeEl = document.getElementById('hero-left-code');
+    const visEl = document.getElementById('hero-right-visual');
+
+    if (tagEl) tagEl.textContent = zh ? sc.tag_zh : sc.tag_en;
+    if (formEl) formEl.textContent = sc.formula;
+    if (lBadge) lBadge.textContent = zh ? sc.left_badge_zh : sc.left_badge_en;
+    if (rBadge) rBadge.textContent = zh ? sc.right_badge_zh : sc.right_badge_en;
+    if (codeEl) codeEl.textContent = sc.code;
+    if (visEl) {
+      const rows = zh ? sc.rows_zh : sc.rows_en;
+      visEl.innerHTML = rows
+        .map(([k, v]) => `<div class="hv-row"><code>${k}</code><span>${v}</span></div>`)
+        .join('');
+    }
+
+    document.querySelectorAll('.hero-dock__btn[data-hero-scene]').forEach((btn) => {
+      const active = Number(btn.dataset.heroScene) === currentHeroScene;
+      btn.classList.remove('is-playing');
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+      if (active && animateBar) {
+        void btn.offsetWidth;
+        btn.classList.add('is-playing');
+      }
+    });
+  };
+
+  const startHeroAutoplay = () => {
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      renderHeroScene(0, false);
+      return;
+    }
+    renderHeroScene(currentHeroScene, true);
+    clearInterval(heroAutoplayTimer);
+    heroAutoplayTimer = setInterval(() => {
+      renderHeroScene(currentHeroScene + 1, true);
+    }, 4800);
+  };
+
+  document.querySelectorAll('.hero-dock__btn[data-hero-scene]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      clearInterval(heroAutoplayTimer);
+      heroAutoplayTimer = null;
+      renderHeroScene(Number(btn.dataset.heroScene), false);
+    });
+  });
+
+  // ---------------------------------------------------------------------------
+  // 3. Sec 2 – Sec 7 Architecture Data & Animated SVG Loop (#frame)
+  // ---------------------------------------------------------------------------
+  const PART_DATA = {
+    '02': {
+      count: 39,
+      en: {
+        badge: 'Sec 2 · Foundations & Evolution (39 Sources)',
+        title: 'Foundations and Paradigm Evolution',
+        activeNode: 'Active: Sec 2 · Three-Stage Evolution',
+        authority:
+          'How do end-to-end video world models (Stage 1), executable Code World Models (Stage 2), and emerging decoupled 3D/4D + neural components (Stage 3) relate under a two-timescale engine formulation?',
+        subsecs: [
+          ['2.1', 'Problem Formulation, Behavioral Probes & Scope', '21'],
+          ['2.2', 'From End-to-End Video to Code WMs & Beyond', '13'],
+          ['2.3', 'Two-Timescale Engine Formulation', '6'],
+        ],
+        systems: ['World Models', 'DreamerV3', 'Sora', 'Genie', 'GameWM', 'WorldCoder', 'Twin'],
+      },
+      zh: {
+        badge: 'Sec 2 · 基础与三阶段演化（39 篇）',
+        title: '基础与范式演化（Foundations & Evolution）',
+        activeNode: '当前高亮：Sec 2 · 三阶段演化与形式化',
+        authority:
+          '端到端视频世界模型（Stage 1）、代码世界模型（Stage 2）与新型原生 3D/4D 解耦组件（Stage 3）如何在双时间尺度引擎形式化下相互衔接？',
+        subsecs: [
+          ['2.1', '问题定义、行为探针与纳入边界', '21'],
+          ['2.2', '从端到端视频到 Code WM 及后续方向', '13'],
+          ['2.3', '双时间尺度引擎形式化', '6'],
+        ],
+        systems: ['World Models', 'DreamerV3', 'Sora', 'Genie', 'GameWM', 'WorldCoder', 'Twin'],
+      },
+    },
+    '03': {
+      count: 44,
+      en: {
+        badge: 'Sec 3 · Technical Core (44 Sources)',
+        title: 'World State Substrates',
+        activeNode: 'Active: Sec 3 · World State Substrate s_t',
+        authority:
+          'What facts persist beyond the current visual frame — symbolic entity tables, 3D bounding boxes, whitebox meshes, or 3D/4D fields — and at what commitment granularity?',
+        subsecs: [
+          ['3.1', 'Symbolic Tables, Bounding Boxes & Whitebox Proxies', '17'],
+          ['3.2', 'Native 3D, 4D & Multimodal Spatial Representations', '15'],
+          ['3.3', 'Commitment Granularity & Off-Screen Persistence', '24'],
+        ],
+        systems: ['CWM', 'PWM', 'State World Models', 'Oneira', 'WorldRuler', 'Web World Models', 'M2R'],
+      },
+      zh: {
+        badge: 'Sec 3 · 核心技术主体（44 篇）',
+        title: '世界状态载体（World State Substrates）',
+        activeNode: '当前高亮：Sec 3 · 世界状态载体 s_t',
+        authority:
+          '哪些世界事实能够跨帧持久留存——符号状态表、3D 包围盒、白模网格还是原生 3D/4D 空间场？以什么承诺粒度抵御视野外遗忘？',
+        subsecs: [
+          ['3.1', '符号表、包围盒与白模代理', '17'],
+          ['3.2', '原生 3D、4D 与多模态空间表示', '15'],
+          ['3.3', '状态承诺粒度与视野外持久性', '24'],
+        ],
+        systems: ['CWM', 'PWM', 'State World Models', 'Oneira', 'WorldRuler', 'Web World Models', 'M2R'],
+      },
+    },
+    '04': {
+      count: 51,
+      en: {
+        badge: 'Sec 4 · Technical Core (51 Sources)',
+        title: 'World Dynamics and Control',
+        activeNode: 'Active: Sec 4 · Execution & State Authority',
+        authority:
+          'Who computes action consequences, how are world programs synthesized or adapted from engines, and which state holds final authority when modules conflict?',
+        subsecs: [
+          ['4.1', 'Programmatic & Engine Execution in Code WMs', '30'],
+          ['4.2', 'Learned 3D and 4D Physical Dynamics', '14'],
+          ['4.3', 'MLLM Controllers & Hierarchical Control', '13'],
+          ['4.4', 'Authoritative State Ownership', '16'],
+        ],
+        systems: ['CWM', 'PWM', 'State World Models', 'Matrix-Game 4.0', 'WorldCoder', 'GIF-MCTS', 'PlaySmith'],
+      },
+      zh: {
+        badge: 'Sec 4 · 核心技术主体（51 篇）',
+        title: '世界动力学与控制（World Dynamics & Control）',
+        activeNode: '当前高亮：Sec 4 · 程序执行与状态决定权',
+        authority:
+          '谁负责计算动作后果？世界程序如何由智能体归纳或从既有引擎扩展？当程序结果与视觉预测冲突时谁拥有最终决定权？',
+        subsecs: [
+          ['4.1', 'Code WM 中的程序与引擎执行', '30'],
+          ['4.2', '学习型 3D 与 4D 物理动力学', '14'],
+          ['4.3', 'MLLM 控制器与分层控制', '13'],
+          ['4.4', '权威状态的决定权归属', '16'],
+        ],
+        systems: ['CWM', 'PWM', 'State World Models', 'Matrix-Game 4.0', 'WorldCoder', 'GIF-MCTS', 'PlaySmith'],
+      },
+    },
+    '05': {
+      count: 53,
+      en: {
+        badge: 'Sec 5 · Technical Core (53 Sources)',
+        title: 'Generative Neural Rendering',
+        activeNode: 'Active: Sec 5 · Conditioned Neural Rendering',
+        authority:
+          'How does explicit upstream world state constrain visual appearance over long horizons through proxy conditioning, geometric memory, and real-time causal streaming without proxy leakage?',
+        subsecs: [
+          ['5.1', 'Conditioning Interfaces & Geometric Memory', '37'],
+          ['5.2', 'Sim-to-Real Training & Real-Time Streaming', '19'],
+          ['5.3', 'Proxy Leakage & Cross-Proxy Invariance', '12'],
+        ],
+        systems: ['CWM', 'PWM', 'Matrix-Game 4.0', 'ContextRenderer', 'M2R', 'Oneira'],
+      },
+      zh: {
+        badge: 'Sec 5 · 核心技术主体（53 篇）',
+        title: '生成式神经渲染（Generative Neural Rendering）',
+        activeNode: '当前高亮：Sec 5 · 条件接口与实时流式渲染',
+        authority:
+          '上游世界状态如何通过条件编译、几何对齐外观记忆与因果流式生成持续约束视觉画面，并避免白模伪影（Proxy 泄漏）？',
+        subsecs: [
+          ['5.1', '条件接口与几何记忆', '37'],
+          ['5.2', 'Sim-to-Real 训练与实时流式生成', '19'],
+          ['5.3', 'Proxy 泄漏与跨 Proxy 不变性', '12'],
+        ],
+        systems: ['CWM', 'PWM', 'Matrix-Game 4.0', 'ContextRenderer', 'M2R', 'Oneira'],
+      },
+    },
+    '06': {
+      count: 35,
+      en: {
+        badge: 'Sec 6 · Technical Core (35 Sources)',
+        title: 'Closing the Loop',
+        activeNode: 'Active: Sec 6 · Gated Feedback & Live Editing',
+        authority:
+          'What can visual observations and live user/agent edits safely write back into a running world without overwriting authoritative rule outcomes?',
+        subsecs: [
+          ['6.1', 'Observation Feedback & Writeback Gating', '13'],
+          ['6.2', 'World Editing & Save-Load Consistency', '16'],
+          ['6.3', 'Live Steering & Two-Timescale Execution', '14'],
+        ],
+        systems: ['Oneira', 'State World Models', 'WorldRuler', 'PWM', 'Matrix-Game 4.0', 'M2R'],
+      },
+      zh: {
+        badge: 'Sec 6 · 核心技术主体（35 篇）',
+        title: '运行时闭环（Closing the Loop）',
+        activeNode: '当前高亮：Sec 6 · 门控回写与在线世界编辑',
+        authority:
+          '视觉观察反馈与在线规则编辑可以修改运行中世界的哪些变量？如何通过门控机制在不推翻已确定规则结果的前提下实现闭环更新？',
+        subsecs: [
+          ['6.1', '观测反馈与回写门控', '13'],
+          ['6.2', '世界编辑与存取档一致性', '16'],
+          ['6.3', '实时操控与双时间尺度执行', '14'],
+        ],
+        systems: ['Oneira', 'State World Models', 'WorldRuler', 'PWM', 'Matrix-Game 4.0', 'M2R'],
+      },
+    },
+    '07': {
+      count: 52,
+      en: {
+        badge: 'Sec 7 · B1–B4 Evaluation (52 Sources)',
+        title: 'Evaluation and Benchmarks',
+        activeNode: 'Active: Sec 7 · B1–B4 Functional Hierarchy',
+        authority:
+          'Which architectural layer does a benchmark actually test — code construction (B1), structure-to-video fidelity (B2), causal persistence (B3), or embodied utility (B4)?',
+        subsecs: [
+          ['B1 · 16', 'Executable 3D / Code Construction & Editing', '16'],
+          ['B2 · 9', 'Structure-to-Video Fidelity', '9'],
+          ['B3 · 21', 'Persistence, Revisit & Causal Dynamics', '21'],
+          ['B4 · 3', 'Downstream Embodied Utility (+ Sec 7.2 Pitfalls)', '10'],
+        ],
+        systems: ['GameLogicBench', 'WorldState-Bench', 'PROWBench', 'Text2World', 'ByteSized32-SP', 'CWMB'],
+      },
+      zh: {
+        badge: 'Sec 7 · B1–B4 评测体系（52 篇）',
+        title: '评测与基准（Evaluation & Benchmarks）',
+        activeNode: '当前高亮：Sec 7 · B1–B4 功能评测层级',
+        authority:
+          '一项基准究竟测试哪个环节——可执行代码/3D 构建（B1）、结构到视频保真度（B2）、重访一致性与因果动力学（B3），还是具身下游效用（B4）？',
+        subsecs: [
+          ['B1 · 16', '可执行 3D／代码构建与编辑', '16'],
+          ['B2 · 9', '结构到视频保真度', '9'],
+          ['B3 · 21', '持久性、重访一致性与因果动力学', '21'],
+          ['B4 · 3', '下游具身效用（含 7.2 评测陷阱分析）', '10'],
+        ],
+        systems: ['GameLogicBench', 'WorldState-Bench', 'PROWBench', 'Text2World', 'ByteSized32-SP', 'CWMB'],
+      },
+    },
+  };
 
   const syncAtlasLinks = () => {
     const specLink = document.getElementById('spec-atlas-link');
     const specLabel = document.getElementById('spec-atlas-label');
+    const meta = PART_DATA[currentLevel];
+    if (!meta) return;
     if (specLink) {
-      specLink.href = `./survey/?layer=${currentLevel}#paradigms`;
+      specLink.href = `./survey/?part=${currentLevel}#library`;
     }
     if (specLabel) {
-      specLabel.textContent = currentLang === 'zh'
-        ? `在 01 · 综述图谱子页中深入查看 ${currentLevel} →`
-        : `Inspect ${currentLevel} in 01 · Survey Atlas →`;
-    }
-  };
-
-  // ---------------------------------------------------------------------------
-  // 3. Bilingual Language Switch (EN / 中文)
-  // ---------------------------------------------------------------------------
-
-  const SPECTRUM_DATA = {
-    L0: {
-      en: {
-        badge: 'L0 · Baseline Reference',
-        title: 'Native Engine',
-        authority: 'Human-authored simulator or game engine (e.g., physics solver, hand-coded scene rules).',
-        repr: 'Explicit scene graph, rigid/soft bodies, deterministic event callbacks, and physics state.',
-        systems: ['Game Engines (Unity)', 'MuJoCo / Isaac', 'Pre-authored Environments'],
-        pros: '✓ Exact, reproducible, and ground-truth verifiable.',
-        cons: '✕ Expensive manual authoring; fixed domain boundaries and limited open-world synthesis.'
-      },
-      zh: {
-        badge: 'L0 · 参照基线',
-        title: '手写原生引擎（Native Engine）',
-        authority: '由人类工程师编写的游戏引擎或物理模拟器直接计算状态演化。',
-        repr: '显式场景图、几何碰撞体、确定性规则回调与物理状态。',
-        systems: ['游戏引擎 (Unity)', '机器人模拟器 (MuJoCo)', '人工构建交互环境'],
-        pros: '✓ 精确、可复现、天然具备真值验证能力。',
-        cons: '✕ 人工建模成本高昂，难以自动泛化到开放世界新场景。'
-      }
-    },
-    L1: {
-      en: {
-        badge: 'L1 · Neighboring Paradigm',
-        title: 'Next-state LM',
-        authority: 'A language model directly predicts the next textual or structured state token-by-token.',
-        repr: 'JSON / symbolic text descriptions updated in-context without an external program executor.',
-        systems: ['LLM-as-Transition', 'Text World Simulators', 'Prompted State Trackers'],
-        pros: '✓ Zero-shot flexibility, open vocabulary, and minimal setup overhead.',
-        cons: '✕ No guaranteed invariant enforcement; prone to arithmetic/constraint drift over long horizons.'
-      },
-      zh: {
-        badge: 'L1 · 相邻范式',
-        title: '状态预测大模型（Next-state LM）',
-        authority: '由语言模型在上下文中直接预测下一步文本或符号状态更新，无外部代码执行器。',
-        repr: '文本描述或结构化符号状态（JSON / 键值表）。',
-        systems: ['LLM 直接状态转移系统', '文本世界模拟器', '提示式状态追踪'],
-        pros: '✓ 零样本推理灵活、开放词汇表达能力强、启动成本低。',
-        cons: '✕ 缺乏硬性守恒与门控执行保障，长程交互易出现状态漂移与自相矛盾。'
-      }
-    },
-    L2: {
-      en: {
-        badge: 'L2 · Center of Gravity',
-        title: 'Code World Model',
-        authority: 'Executable world program (synthesized or maintained by an agent, executed by a runtime).',
-        repr: 'Explicit world state + runnable transition code, rules, procedures, and scheduled events.',
-        systems: ['WorldCoder', 'Code World Model', 'Programmable WM', 'Twin'],
-        pros: '✓ Inspectable rules, persistent out-of-view state, deterministic counterfactual verification.',
-        cons: '✕ Inducing rich perceptual appearance and complex continuous physics purely in code is hard.'
-      },
-      zh: {
-        badge: 'L2 · 本计划核心重心',
-        title: '代码世界模型（Code World Model）',
-        authority: '可执行世界程序（由智能体归纳或维护，交由确定性运行时实际执行）。',
-        repr: '显式世界状态 + 可运行的状态转移代码、规则函数与事件调度。',
-        systems: ['WorldCoder', 'Code World Model', 'Programmable WM', 'Twin'],
-        pros: '✓ 规则可检查、视野外状态持久一致，天然支持反事实干预与规划验证。',
-        cons: '✕ 仅靠纯代码直接覆盖复杂连续物理与高保真开放视觉外观存在瓶颈。'
-      }
-    },
-    L3: {
-      en: {
-        badge: 'L3 · Center of Gravity',
-        title: 'Hybrid World Model',
-        authority: 'Shared transition authority combining executable code/rules with learned neural models.',
-        repr: 'Explicit symbolic/geometric state coupled with neural proxies, dynamics modules, or renderers.',
-        systems: ['GameWM', 'Oneira', 'UniState', 'MASS', 'Hybrid Genie-style Systems'],
-        pros: '✓ Balances executable rule fidelity & persistent memory with rich learned visual/open dynamics.',
-        cons: '✕ Interface alignment between explicit state and neural modules requires careful verification.'
-      },
-      zh: {
-        badge: 'L3 · 本计划核心重心',
-        title: '混合世界模型（Hybrid World Model）',
-        authority: '由可执行代码/规则机制与神经学习模型共同承担状态演化与条件渲染。',
-        repr: '显式符号/几何状态 + 可执行程序 + 神经渲染器或学习动力学模块。',
-        systems: ['GameWM', 'Oneira', 'UniState', 'MASS', '混合架构世界模型'],
-        pros: '✓ 兼顾可执行规则控制力、跨遮挡持久记忆与丰富的神经视觉生成能力。',
-        cons: '✕ 显式状态与神经模块之间的决定权边界与接口一致性难以评测与校准。'
-      }
-    },
-    L4: {
-      en: {
-        badge: 'L4 · Neighboring Paradigm',
-        title: 'Neural World Model',
-        authority: 'End-to-end learned model dominates state evolution in latent or video pixel space.',
-        repr: 'Implicit recurrent/diffusion latents or frame histories conditioned on action streams.',
-        systems: ['GameNGen', 'PlayGen2', 'Video World Models', 'Latent Action Models'],
-        pros: '✓ Scales directly from raw video data with expressive visual realism and open-ended priors.',
-        cons: '✕ Hidden state ambiguity, runtime rule editing is opaque, and out-of-view consistency decays.'
-      },
-      zh: {
-        badge: 'L4 · 相邻范式',
-        title: '神经世界模型（Neural World Model）',
-        authority: '由端到端神经网络在隐空间或视频像素空间主导状态演化。',
-        repr: '隐式循环/扩散潜变量或条件视频帧序列。',
-        systems: ['GameNGen', 'PlayGen2', '交互视频世界模型', '隐空间动力学模型'],
-        pros: '✓ 可直接从大规模原始视频学习丰富的视觉先验与开放动态表现。',
-        cons: '✕ 内部状态不可见、难以注入精确运行时规则编辑，长视野遮挡一致性易退化。'
-      }
+      specLabel.textContent =
+        currentLang === 'zh'
+          ? `在 01 · 综述子页检索 Sec ${Number(currentLevel)}（${meta.count} 篇） →`
+          : `Browse Sec ${Number(currentLevel)} in 01 · Survey (${meta.count}) →`;
     }
   };
 
   const renderSpectrumDetail = () => {
-    const entry = SPECTRUM_DATA[currentLevel][currentLang];
-    if (!entry) return;
-    document.getElementById('spec-detail-badge').textContent = entry.badge;
-    document.getElementById('spec-detail-title').textContent = entry.title;
-    document.getElementById('spec-detail-authority').textContent = entry.authority;
-    document.getElementById('spec-detail-repr').textContent = entry.repr;
-    document.getElementById('spec-detail-pros').textContent = entry.pros;
-    document.getElementById('spec-detail-cons').textContent = entry.cons;
+    const meta = PART_DATA[currentLevel];
+    if (!meta) return;
+    const entry = meta[currentLang];
+    const badgeEl = document.getElementById('spec-detail-badge');
+    const titleEl = document.getElementById('spec-detail-title');
+    const authEl = document.getElementById('spec-detail-authority');
+    const subWrap = document.getElementById('spec-detail-subsecs');
     const sysWrap = document.getElementById('spec-detail-systems');
-    sysWrap.innerHTML = entry.systems.map((s) => `<span class="mini-tag">${s}</span>`).join('');
+    const activeLbl = document.getElementById('arch-active-node-label');
+
+    if (badgeEl) badgeEl.textContent = entry.badge;
+    if (titleEl) titleEl.textContent = entry.title;
+    if (authEl) authEl.textContent = entry.authority;
+    if (activeLbl) activeLbl.textContent = entry.activeNode;
+
+    if (subWrap) {
+      subWrap.innerHTML = entry.subsecs
+        .map(
+          ([k, name, cnt]) =>
+            `<div class="subsec-item"><span><code>${k}</code>${name}</span><span class="mono-muted">${cnt}</span></div>`
+        )
+        .join('');
+    }
+    if (sysWrap) {
+      sysWrap.innerHTML = entry.systems
+        .map((s) => `<a class="mini-tag" href="./survey/?q=${encodeURIComponent(s)}#library">${s} ↗</a>`)
+        .join('');
+    }
+
+    document.querySelectorAll('[data-arch-node]').forEach((node) => {
+      node.classList.toggle('is-highlight', node.getAttribute('data-arch-node') === currentLevel);
+    });
+
     syncAtlasLinks();
   };
 
+  // Click SVG nodes directly to switch Sec 2-7
+  document.querySelectorAll('[data-arch-node]').forEach((node) => {
+    node.style.cursor = 'pointer';
+    node.addEventListener('click', () => {
+      const targetLvl = node.getAttribute('data-arch-node');
+      const card = document.querySelector(`.spec-card[data-level="${targetLvl}"]`);
+      if (card) card.click();
+    });
+  });
+
+  // ---------------------------------------------------------------------------
+  // 4. Render 2025–2026 Monthly Publication Surge Stacked Chart
+  // ---------------------------------------------------------------------------
+  const renderSurgeChart = () => {
+    const wrap = document.getElementById('surge-bars');
+    if (!wrap) return;
+    const series = Array.isArray(DATA.monthly_series) ? DATA.monthly_series : [];
+    if (!series.length) return;
+    const maxTot = Math.max(1, ...series.map((b) => b.total));
+    const partOrder = ['02', '03', '04', '05', '06', '07'];
+
+    wrap.innerHTML = series
+      .map((b) => {
+        const [yr, mo] = b.ym.split('-');
+        const showLbl = mo === '01' || mo === '04' || mo === '07' || mo === '10' || b.ym === '2026-11';
+        const shortLbl = mo === '01' ? `'${yr.slice(2)}.01` : `${mo}`;
+        const totalH = Math.max(b.total > 0 ? 6 : 2, Math.round((b.total / maxTot) * 92));
+        const segs = partOrder
+          .map((pid) => {
+            const c = (b.by_part && b.by_part[pid]) || 0;
+            if (!c) return '';
+            const h = Math.max(2, Math.round((c / b.total) * totalH));
+            return `<i class="s-seg--${pid}" style="display:block;height:${h}px;width:100%"></i>`;
+          })
+          .join('');
+        return `
+          <a class="surge-col" href="./survey/?q=${b.ym}#library" title="${b.ym}: ${b.total} sources">
+            <span class="surge-col__cnt">${b.total || ''}</span>
+            <span class="surge-col__stack" style="height:${totalH}px">${segs || '<i style="display:block;height:2px;background:var(--border)"></i>'}</span>
+            <span class="surge-col__lbl">${showLbl ? shortLbl : '·'}</span>
+          </a>
+        `;
+      })
+      .join('');
+  };
+
+  // ---------------------------------------------------------------------------
+  // 5. Counterfactual A/B Mode & Runnable Program Loop (#inspector)
+  // ---------------------------------------------------------------------------
   const renderArenaMode = () => {
     const isEdited = currentArenaMode === 'edited';
     const zh = currentLang === 'zh';
@@ -192,32 +475,31 @@ on_event(<span class="str">"pull_lever_north"</span>):
     }
   };
 
-  // Simulation state for Runnable Program Loop
   const simState = {
     tick: 0,
     has_key: false,
     door_open: false,
     lamp_on: false,
     camera_occluded: false,
-    status: 'ready'
+    status: 'ready',
   };
 
   const SIM_STATUS_META = {
     ready: {
       cls: 'status-chip status-chip--green',
       en: 'Ready · Deterministic',
-      zh: '就绪 · 确定性执行'
+      zh: '就绪 · 确定性执行',
     },
     executed: {
       cls: 'status-chip status-chip--green',
       en: 'Executed · Trace Verified',
-      zh: '已执行 · 状态更新'
+      zh: '已执行 · 状态更新',
     },
     blocked: {
       cls: 'status-chip status-chip--danger',
       en: 'Gate Blocked · No Key',
-      zh: '规则拦截 · 缺钥匙'
-    }
+      zh: '规则拦截 · 缺钥匙',
+    },
   };
 
   const renderSimRoom = () => {
@@ -270,7 +552,7 @@ on_event(<span class="str">"pull_lever_north"</span>):
         has_key: simState.has_key,
         door_open: simState.door_open,
         lamp_on: simState.lamp_on,
-        camera: simState.camera_occluded ? 'occluded' : 'room_view'
+        camera: simState.camera_occluded ? 'occluded' : 'room_view',
       },
       null,
       2
@@ -294,13 +576,17 @@ on_event(<span class="str">"pull_lever_north"</span>):
       localStorage.setItem('pwm-language', currentLang);
     }
 
+    renderHeroScene(currentHeroScene, Boolean(heroAutoplayTimer));
     renderSpectrumDetail();
     renderArenaMode();
     renderSimRoom();
     syncAtlasLinks();
   };
 
+  renderSurgeChart();
+  startHeroAutoplay();
   setLanguage(window.PWM_SHELL ? window.PWM_SHELL.lang : currentLang);
+
   if (window.PWM_SHELL) {
     window.PWM_SHELL.onChange((sh) => {
       if (sh.lang !== currentLang) {
@@ -323,9 +609,7 @@ on_event(<span class="str">"pull_lever_north"</span>):
     }
   });
 
-  // ---------------------------------------------------------------------------
-  // 4. Works Filter Tabs (#work)
-  // ---------------------------------------------------------------------------
+  // Works Filter Tabs (#work)
   const filterTabs = document.querySelectorAll('.lp-tab[data-filter]');
   const workCards = document.querySelectorAll('.work-card[data-category]');
   const ledgerRows = document.querySelectorAll('.ledger-row[data-category]');
@@ -347,9 +631,7 @@ on_event(<span class="str">"pull_lever_north"</span>):
     });
   });
 
-  // ---------------------------------------------------------------------------
-  // 5. Executable World Inspector Tabs & Runnable Step Simulation (#inspector)
-  // ---------------------------------------------------------------------------
+  // Executable World Inspector Tabs
   const screenTabs = document.querySelectorAll('.screen-tab[data-screen]');
   const screenPanels = document.querySelectorAll('.screen-panel[data-screen-panel]');
 
@@ -454,7 +736,6 @@ on_event(<span class="str">"pull_lever_north"</span>):
     });
   });
 
-  // Counterfactual A/B Mode Switch
   const arenaBtns = document.querySelectorAll('.arena-mode-btn[data-arena-mode]');
   arenaBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -464,9 +745,7 @@ on_event(<span class="str">"pull_lever_north"</span>):
     });
   });
 
-  // ---------------------------------------------------------------------------
-  // 6. Spectrum Interactive Cards (#frame)
-  // ---------------------------------------------------------------------------
+  // Sec 2–7 Interactive Architecture Cards (#frame)
   const specCards = document.querySelectorAll('.spec-card[data-level]');
   specCards.forEach((c) => {
     const selected = c.dataset.level === currentLevel;
@@ -485,9 +764,7 @@ on_event(<span class="str">"pull_lever_north"</span>):
     });
   });
 
-  // ---------------------------------------------------------------------------
-  // 7. Draggable Before / After Split Slider (#idea)
-  // ---------------------------------------------------------------------------
+  // Draggable Before / After Split Slider (#idea)
   const baStage = document.getElementById('ba-stage');
   const baRange = document.getElementById('ba-range');
   if (baStage && baRange) {
@@ -498,9 +775,7 @@ on_event(<span class="str">"pull_lever_north"</span>):
     updateSplit();
   }
 
-  // ---------------------------------------------------------------------------
-  // 8. Copy Clone Command Pill (#closing)
-  // ---------------------------------------------------------------------------
+  // Copy Clone Command Pill (#closing)
   const copyBtn = document.getElementById('copy-cmd-btn');
   const copyText = document.getElementById('copy-cmd-text');
   const copyLabel = document.getElementById('copy-cmd-label');
@@ -513,7 +788,6 @@ on_event(<span class="str">"pull_lever_north"</span>):
           copyLabel.textContent = currentLang === 'zh' ? '复制' : 'Copy';
         }, 1800);
       } catch {
-        // Fallback selection if clipboard is unavailable
         const range = document.createRange();
         range.selectNodeContents(copyText);
         const sel = window.getSelection();
@@ -523,9 +797,8 @@ on_event(<span class="str">"pull_lever_north"</span>):
     });
   }
 
-  // ---------------------------------------------------------------------------
-  // 9. Calm Scroll-Reveal Observer
-  // ---------------------------------------------------------------------------
+  // Animated Tabular Count-Up on Stats Strip + Calm Scroll-Reveal Observer
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -538,11 +811,36 @@ on_event(<span class="str">"pull_lever_north"</span>):
       },
       { threshold: 0.08 }
     );
-
     document.querySelectorAll('.lp-section, .aui-card, .bento-tile').forEach((el) => {
       el.classList.add('reveal');
       observer.observe(el);
     });
+
+    const statsStrip = document.getElementById('stats-strip');
+    if (statsStrip && !reducedMotion) {
+      const countObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            countObserver.unobserve(statsStrip);
+            statsStrip.querySelectorAll('[data-count-to]').forEach((el) => {
+              const target = Number(el.dataset.countTo) || 0;
+              const start = performance.now();
+              const dur = 680;
+              const step = (now) => {
+                const p = Math.min(1, (now - start) / dur);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = String(Math.round(target * eased));
+                if (p < 1) requestAnimationFrame(step);
+              };
+              requestAnimationFrame(step);
+            });
+          });
+        },
+        { threshold: 0.25 }
+      );
+      countObserver.observe(statsStrip);
+    }
   }
 
   document.querySelectorAll('[role="tablist"]').forEach((tablist) => {

@@ -8,16 +8,25 @@
   <title>01 · Survey &amp; Dot Atlas — Program World Model</title>
   <meta
     name="description"
-    content="Executable Dynamics, Persistent Worlds, and Renderable Observations: L0–L4 Transition Paradigms, System Matrix, 3 Code-Substrate Families, and 265 Curated Sources (270 Survey Works)."
+    content="Executable Dynamics, Persistent Worlds, and Renderable Observations: Three-Stage Evolution, Sec 2–7 Technical Architecture, Code WM Mechanism Matrix, and 297 Verified Library Sources."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap"
     rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
   />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
   <link rel="stylesheet" href="../shared/shell.css" />
   <link rel="stylesheet" href="./styles.css" />
+  <script>(function(){try{var u=new URLSearchParams(location.search),t=u.get('theme')||localStorage.getItem('pwm-theme')||localStorage.getItem('cwm_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
 <body data-pwm-page="survey" data-pwm-base="..">
   <a class="skip-link" href="#top" data-en="Skip to content" data-zh="跳转到正文">Skip to content</a>
@@ -30,24 +39,24 @@
     <div class="survey-subbar__inner">
       <span class="survey-subbar__kicker mono" data-en="01 · SURVEY SECTIONS" data-zh="01 · 综述导航">01 · SURVEY SECTIONS</span>
       <div class="survey-subbar__links">
-        <a class="survey-subbar__link" href="#paradigms" data-en="L0–L4 Spectrum" data-zh="L0–L4 五层范式">L0–L4 Spectrum</a>
+        <a class="survey-subbar__link" href="#paradigms" data-en="Sec 2–7 Architecture" data-zh="Sec 2–7 架构与演化">Sec 2–7 Architecture</a>
         <a class="survey-subbar__link" href="#compare" data-en="State vs. Pixels" data-zh="代码态 vs 像素态">State vs. Pixels</a>
-        <a class="survey-subbar__link" href="#families" data-en="3 Families" data-zh="三类主线">3 Families</a>
-        <a class="survey-subbar__link" href="#contracts" data-en="Observation &amp; Eval" data-zh="观测与评测">Observation &amp; Eval</a>
-        <a class="survey-subbar__link" href="#matrix" data-en="L0–L4 Matrix" data-zh="L0–L4 系统矩阵">L0–L4 Matrix</a>
-        <a class="survey-subbar__link" href="#library" data-en="Master Library" data-zh="全谱系文献检索">Master Library</a>
+        <a class="survey-subbar__link" href="#families" data-en="3 Substrate Families" data-zh="三类代码载体">3 Substrate Families</a>
+        <a class="survey-subbar__link" href="#contracts" data-en="Rendering &amp; B1–B4" data-zh="渲染接口与 B1–B4">Rendering &amp; B1–B4</a>
+        <a class="survey-subbar__link" href="#matrix" data-en="Mechanism Matrix" data-zh="系统机制矩阵">Mechanism Matrix</a>
+        <a class="survey-subbar__link" href="#library" data-en="297-Source Library" data-zh="297 篇文献库">297-Source Library</a>
       </div>
     </div>
   </nav>
 
   <!-- Hero Section: Split Editorial Copy + SurveyAtlas Interactive Dot Field -->
   <section class="hero" id="top">
-    <canvas id="atlasField" aria-label="Every paper in Code World Models, placed by publication date and research swimlane"></canvas>
+    <canvas id="atlasField" aria-label="Every paper in Code World Models, placed by publication date and Sec 2–7 or substrate swimlane"></canvas>
 
     <div class="hero-atlas-hud">
       <div class="segmented atlas-mode-seg" role="group" aria-label="Dot swimlane grouping">
-        <button type="button" id="atlasModeFamily" class="active" data-i18n="atlas_by_family">By Family</button>
-        <button type="button" id="atlasModeParadigm" data-i18n="atlas_by_paradigm">By L0–L4</button>
+        <button type="button" id="atlasModeParadigm" class="active" data-i18n="atlas_by_paradigm">By Sec 2–7</button>
+        <button type="button" id="atlasModeFamily" data-i18n="atlas_by_family">By Family</button>
       </div>
       <button type="button" class="pill-btn atlas-replay-btn" id="atlasReplayBtn" title="Replay chronological sweep">
         <span>↻</span>
@@ -59,13 +68,13 @@
     <div class="container hero-split-wrap">
       <div class="hero-copy">
         <a href="#paradigms" class="hero-pill">
-          <span class="hero-pill-tag">L0–L4 SURVEY</span>
-          <span id="heroPillText">Executable Dynamics · Persistent Worlds · Renderable Observations →</span>
+          <span class="hero-pill-tag" data-en="3-STAGE · SEC 2–7" data-zh="三阶段演化 · SEC 2–7">3-STAGE · SEC 2–7</span>
+          <span id="heroPillText">Executable State · Authoritative Dynamics · Neural Rendering →</span>
         </a>
 
         <h1 class="hero-h1" id="heroTitle">Worlds written as executable code.</h1>
         <p class="hero-sub" id="heroSub">
-          Uniting model-based agents that induce programs for planning with generative visual worlds driven by authoritative code state—organized across a 5-layer transition spectrum and 265 verified sources.
+          Tracing the three-stage evolution from end-to-end video prediction (Stage 1) to Code World Models (Stage 2) and native 3D/4D + neural cooperation (Stage 3)—organized across six technical parts (Sec 2–7) and 297 verified sources.
         </p>
 
         <div class="cli-box">
@@ -75,26 +84,26 @@
         </div>
 
         <div class="hero-actions">
-          <a href="#library" class="pill-btn primary lg" id="heroPrimaryCta">Browse 265 papers</a>
-          <a href="#matrix" class="pill-btn lg" id="heroSecondaryCta">L0–L4 System Matrix</a>
+          <a href="#library" class="pill-btn primary lg" id="heroPrimaryCta">Browse 297 sources</a>
+          <a href="#matrix" class="pill-btn lg" id="heroSecondaryCta">Code WM Mechanism Matrix</a>
           <button type="button" class="pill-btn lg" id="downloadAllBibBtn" data-i18n="download_bib">Download BibTeX</button>
         </div>
 
         <div class="hero-metrics tabular">
           <div class="metric-item">
-            <div class="metric-val" id="statTotal">265</div>
-            <div class="metric-lbl" data-i18n="stat_sources">Curated sources</div>
+            <div class="metric-val" id="statTotal">297</div>
+            <div class="metric-lbl" data-i18n="stat_sources">Shared library sources</div>
           </div>
           <div class="metric-item">
-            <div class="metric-val">L0–L4</div>
-            <div class="metric-lbl" data-i18n="stat_paradigms">Transition paradigms</div>
+            <div class="metric-val">Sec 2–7</div>
+            <div class="metric-lbl" data-i18n="stat_paradigms">6 parts · 156 mapped</div>
           </div>
           <div class="metric-item">
-            <div class="metric-val">3 + 2</div>
-            <div class="metric-lbl" data-i18n="stat_families">Core families + suites</div>
+            <div class="metric-val">Stage 1–3</div>
+            <div class="metric-lbl" data-i18n="stat_families">Evolution framework</div>
           </div>
           <div class="metric-item">
-            <div class="metric-val mono" id="statCutoff">2026-11-30</div>
+            <div class="metric-val mono" id="statCutoff">2026-12-01</div>
             <div class="metric-lbl" data-i18n="stat_cutoff">Literature cutoff</div>
           </div>
         </div>
@@ -105,27 +114,30 @@
   <!-- Floating SurveyAtlas-style Paper Dot Tooltip -->
   <div class="atlas-ftip" id="atlasTip" role="tooltip" aria-hidden="true"></div>
 
-  <!-- Section 1: 5-Layer Transition Paradigms (L0-L4 from Overleaf Survey §3) -->
+  <!-- Section 1: Three-Stage Evolution & Sec 2–7 Technical Architecture -->
   <section class="section" id="paradigms">
     <div class="container">
       <div class="section-header">
-        <div class="eyebrow sand" id="pEyebrow">Survey Section 3 · Five Transition Paradigms</div>
-        <h2 class="section-title" id="pTitle">One question sorts every simulator</h2>
+        <div class="eyebrow sand" id="pEyebrow">Survey Framework · Three-Stage Evolution &amp; Sec 2–7 Architecture</div>
+        <h2 class="section-title" id="pTitle">Six technical questions that dissect a world engine</h2>
         <p class="section-desc" id="pDesc">
-          When an agent acts, which component computes the next state <code class="mono">s_{t+1}</code>, and where do its rules come from? From hand-authored engines (L0) to fully learned dynamics (L4), each paradigm trades off verifiability, authoring cost, and open-world coverage.
+          Sec 2 establishes the three-stage paradigm evolution and two-timescale loop; Sec 3–6 dissect persistent state substrates, authoritative dynamics, neural rendering interfaces, and closed-loop writeback; Sec 7 audits evaluation across B1–B4.
         </p>
       </div>
 
+      <!-- Three-Stage Evolution Banner -->
+      <div class="survey-stage-trio" id="stageTrioGrid"></div>
+
       <div class="spectrum-meta-bar mono">
-        <span id="axisLeft">← Hand-authored rules · Exact verification</span>
-        <span id="axisRight">Learned dynamics · Open visual coverage →</span>
+        <span id="axisLeft">← Sec 2–4 · Foundations, Persistent State &amp; Authoritative Execution</span>
+        <span id="axisRight">Sec 5–7 · Conditioning, Closed-Loop Feedback &amp; B1–B4 Evaluation →</span>
       </div>
 
-      <div class="spectrum-rail" id="spectrumRail" role="tablist" aria-label="L0 to L4 Transition Paradigms"></div>
+      <div class="spectrum-rail" id="spectrumRail" role="tablist" aria-label="Sec 2 to Sec 7 Survey Architecture"></div>
 
       <div class="inspector-stage" id="inspectorStage" role="tabpanel"></div>
 
-      <!-- 3 Common Boundary Pitfalls (§3.2) -->
+      <!-- 3 Taxonomic & Epistemic Guardrails -->
       <div class="bento-3" id="pitfallsGrid"></div>
     </div>
   </section>
@@ -134,19 +146,19 @@
   <section class="section" id="compare">
     <div class="container">
       <div class="section-header">
-        <div class="eyebrow" id="cEyebrow">Survey Section 2 · Running Diagnostic Cases</div>
+        <div class="eyebrow" id="cEyebrow">Sec 2.1 Behavioral Probes · Stage 1 vs. Stage 2</div>
         <h2 class="section-title" id="cTitle">Same intervention, executable difference</h2>
         <p class="section-desc" id="cDesc">
-          Drag the divider to compare pure pixel-space rollout (L4) against authoritative programmatic state + conditional rendering (L2/L3) across our survey’s diagnostic scenarios.
+          Drag the divider to compare observation-history video prediction (Stage 1) against authoritative programmatic state + conditional rendering (Stage 2 Code World Models) across behavioral probes.
         </p>
       </div>
 
       <div class="underline-tabs" id="caseTabs"></div>
 
       <div class="compare-labels">
-        <span class="badge" id="cmpLeftBadge">L4 · Frame-Only Video Prediction</span>
+        <span class="badge" id="cmpLeftBadge">Stage 1 · Observation-History Video WM</span>
         <span style="font-size:12px;color:var(--aui-muted)" id="cmpHint">← Drag handle to compare →</span>
-        <span class="badge sand" id="cmpRightBadge">L2 / L3 · Code World Model</span>
+        <span class="badge sand" id="cmpRightBadge">Stage 2 · Code World Model</span>
       </div>
 
       <div class="browser-frame">
@@ -166,31 +178,31 @@
     </div>
   </section>
 
-  <!-- Section 3: 3-Family Code-Substrate Catalogue Crosswalk -->
+  <!-- Section 3: Secondary Library Facet — 3 Code-Substrate Families + 4 Peripheral Groups -->
   <section class="section" id="families">
     <div class="container">
       <div class="section-header">
-        <div class="eyebrow" id="fEyebrow">Catalogue Organization · Zooming into L2 &amp; L3</div>
+        <div class="eyebrow" id="fEyebrow">Secondary Library Facet · Substrate Axis Across 297 Sources</div>
         <h2 class="section-title" id="fTitle">How much of the world code carries</h2>
         <p class="section-desc" id="fDesc">
-          Within code-grounded world models, our 265-paper collection splits into three primary families along a single axis—from pure symbolic/state dynamics to whitebox-conditioned neural rendering to complete 3D worlds in code.
+          Alongside the Sec 2–7 functional breakdown, every paper in our 297-source bibliography is indexed by its primary substrate role—three mutually exclusive code-world families plus GUI worlds, benchmarks, comparators, and adjacent surveys.
         </p>
       </div>
 
       <div class="family-grid" id="familyGrid"></div>
 
-      <div class="bento-3" id="otherGroupsGrid"></div>
+      <div class="bento-4" id="otherGroupsGrid"></div>
     </div>
   </section>
 
-  <!-- Section 4: Observation Contracts, Evaluation Obligations & Survey Outline -->
+  <!-- Section 4: Conditioning Interfaces (Sec 5–6), Evaluation Hierarchy (Sec 7 · B1–B4) & 10-Chapter Blueprint -->
   <section class="section" id="contracts">
     <div class="container">
       <div class="section-header">
-        <div class="eyebrow sand" id="oEyebrow">Survey Architecture · Sections 5, 7 &amp; Manuscript Map</div>
-        <h2 class="section-title" id="oTitle">Observation contracts &amp; evidence obligations</h2>
+        <div class="eyebrow sand" id="oEyebrow">Technical Synthesis · Sec 5–6 Interfaces, Sec 7 B1–B4 &amp; Sec 1–10 Outline</div>
+        <h2 class="section-title" id="oTitle">Conditioning interfaces, B1–B4 hierarchy &amp; manuscript map</h2>
         <p class="section-desc" id="oDesc">
-          Inspect how upstream state compiles into visual conditioning interfaces, what each benchmark obligation does (and does not) establish, and the 9-chapter survey blueprint.
+          Inspect how world state compiles into rendering signals and gated feedback (Sec 5–6), how benchmarks divide across B1–B4 and five evidence obligations (Sec 7), and the 10-chapter survey blueprint.
         </p>
       </div>
 
@@ -199,25 +211,25 @@
     </div>
   </section>
 
-  <!-- Section 4.5: GenRender-Style L0–L4 Master System Comparison Matrix -->
+  <!-- Section 4.5: Code World Model & Cross-Stage Mechanism Matrix -->
   <section class="section" id="matrix" style="border-bottom:none;">
     <div class="container">
       <div class="section-header">
-        <div class="eyebrow sand" id="mEyebrow">Cross-Paradigm Synthesis · L0–L4 Master Matrix</div>
-        <h2 class="section-title" id="mTitle">Compare representative systems across L0–L4</h2>
+        <div class="eyebrow sand" id="mEyebrow">Mechanism Audit · Sec 3–6 System Matrix</div>
+        <h2 class="section-title" id="mTitle">Compare representative systems across Sec 3–6 &amp; Stages 1–3</h2>
         <p class="section-desc" id="mDesc">
-          Filter across hand-written engines (L0), direct LLM predictors (L1), agent-built code world models (L2), shared code+learned dynamics (L3), learned neural world models (L4), and real-time streaming systems. Click any system to inspect its record and BibTeX.
+          Side-by-side comparison of audited Code World Model exemplars (CWM, PWM, State World Models, Oneira, WorldRuler, Matrix-Game 4.0), Stage 2/3 component systems, and Stage 1 video world model baselines. Click any system to inspect its record and BibTeX.
         </p>
       </div>
 
       <div class="matrix-toolbar">
-        <div class="matrix-pills" id="matrixPills" role="group" aria-label="Filter system matrix by paradigm"></div>
+        <div class="matrix-pills" id="matrixPills" role="group" aria-label="Filter system matrix by stage and mechanism"></div>
         <div class="matrix-search-wrap">
           <div class="sidebar-search matrix-search">
             <span style="color:var(--aui-muted)">⌕</span>
-            <input type="search" id="matrixSearchInput" aria-label="Search system matrix" placeholder="Search system, executor, state, Π(s_t), feedback..." />
+            <input type="search" id="matrixSearchInput" aria-label="Search system matrix" placeholder="Search system, Sec 3 state, Sec 4 dynamics, Sec 5 rendering, Sec 6 loop..." />
           </div>
-          <span class="mono tabular matrix-count" id="matrixCounter">32 / 32</span>
+          <span class="mono tabular matrix-count" id="matrixCounter">30 / 30</span>
         </div>
       </div>
 
@@ -230,14 +242,14 @@
     </div>
   </section>
 
-  <!-- Section 5: Unified Master Search & Interactive Literature Explorer -->
+  <!-- Section 5: Unified 297-Source Literature Explorer -->
   <section class="app-shell-section" id="library">
     <div class="container">
       <div style="margin-bottom:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;">
         <div>
-          <div class="eyebrow" id="libEyebrow">Unified Literature Hub · Core Catalogue + L0–L4 References</div>
-          <h2 class="section-title" style="font-size:28px;margin-bottom:4px;" id="libTitle">Explore all 265 verified sources</h2>
-          <p class="section-desc" style="font-size:13.5px;" id="libDesc">Search across all L0–L4 paradigms, 3 code-substrate families, benchmarks, GUI worlds, and full-survey comparators.</p>
+          <div class="eyebrow" id="libEyebrow">Unified Shared Bibliography · Sec 2–7 Parts + Full 297-Source Library</div>
+          <h2 class="section-title" style="font-size:28px;margin-bottom:4px;" id="libTitle">Explore all 297 verified sources</h2>
+          <p class="section-desc" style="font-size:13.5px;" id="libDesc">Filter across Sec 2–7 repository parts (156 organized sources), B1–B4 evaluation tiers, Stages 1–3, and substrate families.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="pill-btn" id="resetFiltersTopBtn" data-i18n="reset_filters">Reset filters</button>
@@ -249,15 +261,15 @@
         <div class="master-search-top">
           <div class="master-search-box">
             <span class="master-search-icon" aria-hidden="true">⌕</span>
-            <input type="search" id="masterSearchInput" aria-label="Master literature search" placeholder="Master search across L0–L4 systems, 265 core papers + 5 survey comparators, authors, arXiv IDs, tags..." />
+            <input type="search" id="masterSearchInput" aria-label="Master literature search" placeholder="Master search across 297 verified sources, Sec 2–7 parts, B1–B4 benchmarks, authors, arXiv IDs, tags..." />
             <button type="button" class="kbd master-kbd" id="masterCmdTrigger" title="Open Command Palette (⌘K)">⌘K</button>
           </div>
           <div class="segmented corpus-scope-seg" id="corpusScopeSeg" role="group" aria-label="Literature scope">
-            <button type="button" id="scopeCoreBtn" class="active" data-scope="core">Core (265)</button>
-            <button type="button" id="scopeAllBtn" data-scope="all">All L0–L4 (270)</button>
+            <button type="button" id="scopeCoreBtn" class="active" data-scope="all">Full Library (297)</button>
+            <button type="button" id="scopeAllBtn" data-scope="organized">Sec 2–7 Mapped (156)</button>
           </div>
         </div>
-        <div class="quick-par-bar" id="quickParadigmBar" role="group" aria-label="Quick L0 to L4 and category filters"></div>
+        <div class="quick-par-bar" id="quickParadigmBar" role="group" aria-label="Quick Sec 2 to Sec 7 and stage filters"></div>
       </div>
 
       <div class="app-shell">
@@ -267,8 +279,8 @@
             <input type="search" id="searchInput" placeholder="Filter title, alias, author, tag..." />
           </div>
 
-          <div class="filter-group" id="sectionFilterGroup"></div>
           <div class="filter-group" id="paradigmFilterGroup"></div>
+          <div class="filter-group" id="sectionFilterGroup"></div>
           <div class="filter-group" id="roleFilterGroup"></div>
           <div class="filter-group" id="depthFilterGroup"></div>
           <div class="filter-group" id="yearFilterGroup"></div>
@@ -276,7 +288,7 @@
 
         <main class="shell-main">
           <div class="library-toolbar">
-            <div style="font-size:12.5px;color:var(--aui-secondary);" class="tabular" id="resultsCounter">Showing 265 of 265 sources</div>
+            <div style="font-size:12.5px;color:var(--aui-secondary);" class="tabular" id="resultsCounter">Showing 297 of 297 sources</div>
             <div class="toolbar-right">
               <select class="aui-select" id="sortSelect" aria-label="Sort order">
                 <option value="newest" data-i18n="sort_newest">Newest first</option>
@@ -309,10 +321,10 @@
         </a>
         <p
           class="lp-footer__tagline"
-          data-en="Curated literature atlas and interactive companion for Code World Models: From Executable Programs to Interactive World Simulation."
-          data-zh="《Code World Models: From Executable Programs to Interactive World Simulation》交互式综述图谱与结构化文献库。"
+          data-en="Interactive literature atlas and shared 297-source bibliography for Code World Models: Three-Stage Evolution and Sec 2–7 Architecture."
+          data-zh="围绕三阶段演化与 Sec 2–7 六大技术模块的《Code World Models》交互式综述图谱与 297 篇共享文献库。"
         >
-          Curated literature atlas and interactive companion for Code World Models: From Executable Programs to Interactive World Simulation.
+          Interactive literature atlas and shared 297-source bibliography for Code World Models: Three-Stage Evolution and Sec 2–7 Architecture.
         </p>
         <span class="lp-footer__copy">FREEDOMINTELLIGENCE · PROGRAM WORLD MODEL · 2026</span>
       </div>
@@ -328,12 +340,12 @@
 
         <div class="lp-footer__col">
           <strong data-en="On This Page" data-zh="本页导航">On This Page</strong>
-          <a href="#paradigms" data-en="L0–L4 Spectrum" data-zh="L0–L4 五层范式">L0–L4 Spectrum</a>
+          <a href="#paradigms" data-en="Sec 2–7 Architecture" data-zh="Sec 2–7 架构与演化">Sec 2–7 Architecture</a>
           <a href="#compare" data-en="State vs. Pixels" data-zh="代码态 vs 像素态">State vs. Pixels</a>
-          <a href="#families" data-en="3 Families" data-zh="三类主线">3 Families</a>
-          <a href="#contracts" data-en="Observation &amp; Eval" data-zh="观测与评测">Observation &amp; Eval</a>
-          <a href="#matrix" data-en="L0–L4 Matrix" data-zh="L0–L4 系统矩阵">L0–L4 Matrix</a>
-          <a href="#library" data-en="Master Library" data-zh="全谱系文献库">Master Library</a>
+          <a href="#families" data-en="3 Substrate Families" data-zh="三类代码载体">3 Substrate Families</a>
+          <a href="#contracts" data-en="Rendering &amp; B1–B4" data-zh="渲染接口与 B1–B4">Rendering &amp; B1–B4</a>
+          <a href="#matrix" data-en="Mechanism Matrix" data-zh="系统机制矩阵">Mechanism Matrix</a>
+          <a href="#library" data-en="297-Source Library" data-zh="297 篇文献库">297-Source Library</a>
         </div>
 
         <div class="lp-footer__col">
@@ -351,7 +363,7 @@
   <dialog class="aui-dialog" id="cmdDialog">
     <div class="dialog-head">
       <span style="color:var(--aui-muted)">⌕</span>
-      <input type="text" class="cmd-input" id="cmdInput" placeholder="Jump to L0–L4 paradigm, system matrix, or search 270 works..." />
+      <input type="text" class="cmd-input" id="cmdInput" placeholder="Jump to Sec 2–7 part, mechanism matrix, or search 297 sources..." />
       <button type="button" class="kbd" id="closeCmdBtn">ESC</button>
     </div>
     <div class="cmd-list" id="cmdResults"></div>

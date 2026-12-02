@@ -7,7 +7,7 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='5' fill='%230f0f10'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1' fill='%23ffffff'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1' fill='%23ffffff'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1' fill='%23ffffff' opacity='0.35'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1' fill='%23ffffff'/%3E%3C/svg%3E" />
     <meta
       name="description"
-      content="Program World Model — executable worlds, paradigm taxonomy, counterfactual benchmarks, and code-agent synthesis."
+      content="Program World Model — open research portal on Code World Models: three-stage paradigm evolution, Sec 2–7 technical architecture, benchmarks, and modeling methods."
     />
     <title>Program World Model · Executable Worlds &amp; Open Research</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,9 +15,18 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <link rel="stylesheet" href="shared/shell.css" />
     <link rel="stylesheet" href="styles.css" />
+    <script>(function(){try{var u=new URLSearchParams(location.search),t=u.get('theme')||localStorage.getItem('pwm-theme')||localStorage.getItem('cwm_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   </head>
   <body data-pwm-page="overview" data-pwm-base=".">
     <a class="skip-link" href="#main" data-en="Skip to content" data-zh="跳转到正文">Skip to content</a>
@@ -26,7 +35,7 @@
     <div id="pwm-shell-header"></div>
 
     <main id="main" tabindex="-1">
-      <!-- HERO SECTION with 3D-Perspectived Blueprint Inspector Wings -->
+      <!-- HERO SECTION with 3D-Perspectived Blueprint Wings + 3-Scenario World Dock -->
       <section class="lp-hero" id="top">
         <div class="lp-hero__stage">
           <!-- Left 3D Blueprint Wing -->
@@ -36,19 +45,19 @@
               <div class="wing-card wing-card--faded">
                 <div class="wing-row">
                   <span class="wing-dot"></span>
-                  <span class="wing-mono">world_schema · v1</span>
+                  <span class="wing-mono">sec_03 · state_substrate</span>
                   <span class="wing-muted">entities: 4</span>
                 </div>
               </div>
 
               <div class="wing-bp-frame">
-                <span class="wing-bp-tag">State Contract</span>
-                <span class="wing-bp-pad">10</span>
+                <span class="wing-bp-tag">State Substrate</span>
+                <span class="wing-bp-pad">03</span>
                 <div class="wing-bp-hatch"></div>
                 <div class="wing-card wing-card--selected">
                   <div class="wing-head">
                     <span class="wing-title">s<sub>t</sub> → s<sub>t+1</sub></span>
-                    <span class="wing-status wing-status--ok">✓ Verified</span>
+                    <span class="wing-status wing-status--ok">✓ Persisted</span>
                   </div>
                   <div class="wing-kv">
                     <code>door.locked</code>
@@ -59,7 +68,7 @@
                     <span class="wing-accent">key_gate(active)</span>
                   </div>
                 </div>
-                <span class="wing-bp-dim">strict_pair · 1/1</span>
+                <span class="wing-bp-dim">off_screen · intact</span>
                 <svg class="wing-cursor" width="18" height="18" viewBox="0 0 18 18" fill="none">
                   <path
                     d="M3 2.2L14.6 8.1L9.3 9.7L7.4 14.9L3 2.2Z"
@@ -82,10 +91,12 @@
 
           <!-- Center Hero Copy -->
           <div class="lp-hero__copy">
-            <a class="hero-pill" href="#work">
-              <span class="hero-pill__badge">L2 · L3</span>
-              <span data-en="Survey · Benchmark · Agent Method →" data-zh="范式综述 · 评测基准 · 智能体方法 →"
-                >Survey · Benchmark · Agent Method →</span
+            <a class="hero-pill" href="#frame">
+              <span class="hero-pill__badge">STAGE 2 · CODE WM</span>
+              <span
+                data-en="297-Source Survey · Sec 2–7 Architecture · Benchmark &amp; Method →"
+                data-zh="297 篇共享文献库 · Sec 2–7 技术体系 · 基准与方法 →"
+                >297-Source Survey · Sec 2–7 Architecture · Benchmark &amp; Method →</span
               >
             </a>
 
@@ -93,23 +104,28 @@
 
             <p
               class="lp-hero__sub"
-              data-en="Program World Model is an open research program studying worlds written as code — where rules can be inspected, state persists out of view, and every action leaves a trace another system can test."
-              data-zh="Program World Model 是一个开放研究计划，探索当世界被写成可执行程序后会发生什么：规则可被检查、状态跨遮挡持久存在，每一次干预都留下可被检验的因果轨迹。"
+              data-en="Program World Model studies what changes when a world is maintained as executable state and rules — persisted beyond the current frame, stepped by verifiable dynamics, and coupled cleanly with generative neural rendering."
+              data-zh="Program World Model 研究当世界由可执行状态与规则承载时会发生什么：事实跨视野持久留存、动作后果经程序可验证推演，并与生成式神经渲染清晰衔接。"
             >
-              Program World Model is an open research program studying worlds written as code — where rules can be
-              inspected, state persists out of view, and every action leaves a trace another system can test.
+              Program World Model studies what changes when a world is maintained as executable state and rules —
+              persisted beyond the current frame, stepped by verifiable dynamics, and coupled cleanly with generative
+              neural rendering.
             </p>
 
             <div class="lp-hero__actions">
-              <a class="btn btn--primary" href="./survey/" data-en="01 · Survey &amp; Dot Atlas →" data-zh="01 · 打开综述与点阵图谱 →"
-                >01 · Survey &amp; Dot Atlas →</a
+              <a
+                class="btn btn--primary"
+                href="./survey/"
+                data-en="01 · Survey &amp; 297-Source Atlas →"
+                data-zh="01 · 打开综述与 297 篇图谱 →"
+                >01 · Survey &amp; 297-Source Atlas →</a
               >
               <a
                 class="btn btn--secondary"
                 href="#frame"
-                data-en="Explore L0–L4 Spectrum ↓"
-                data-zh="浏览 L0–L4 范式谱系 ↓"
-                >Explore L0–L4 Spectrum ↓</a
+                data-en="Explore Sec 2–7 Architecture ↓"
+                data-zh="浏览 Sec 2–7 技术架构 ↓"
+                >Explore Sec 2–7 Architecture ↓</a
               >
             </div>
           </div>
@@ -125,14 +141,14 @@
               </div>
 
               <div class="wing-bp-frame">
-                <span class="wing-bp-tag">Program Trace</span>
-                <span class="wing-bp-pad">10</span>
+                <span class="wing-bp-tag">Two-Timescale Loop</span>
+                <span class="wing-bp-pad">04</span>
                 <div class="wing-bp-hatch"></div>
                 <div class="wing-card wing-card--selected">
                   <div class="wing-head">
                     <div>
                       <strong class="wing-agent">world.step(s<sub>t</sub>, a<sub>t</sub>)</strong>
-                      <div class="wing-sub">Code Executor · L2/L3</div>
+                      <div class="wing-sub">Dynamics &amp; Rendering · Sec 4–5</div>
                     </div>
                     <span class="wing-status wing-status--run">
                       <i class="spin-ring"></i>
@@ -140,17 +156,17 @@
                     </span>
                   </div>
                   <div class="wing-trace-row">
-                    <span class="wing-step-pill">P</span>
-                    <span>Ground state &amp; edits</span>
+                    <span class="wing-step-pill">S4</span>
+                    <span>Execute authoritative rule</span>
                     <span class="wing-ms">4ms</span>
                   </div>
                   <div class="wing-trace-row">
-                    <span class="wing-step-pill">D</span>
-                    <span>Execute rule transition</span>
+                    <span class="wing-step-pill">S5</span>
+                    <span>Compile proxy Π(s<sub>t+1</sub>)</span>
                     <span class="wing-ms">9ms</span>
                   </div>
                 </div>
-                <span class="wing-bp-dim">render(s_t+1)</span>
+                <span class="wing-bp-dim">render(Π(s_t+1))</span>
                 <svg class="wing-cursor wing-cursor--right" width="18" height="18" viewBox="0 0 18 18" fill="none">
                   <path
                     d="M3 2.2L14.6 8.1L9.3 9.7L7.4 14.9L3 2.2Z"
@@ -164,60 +180,157 @@
 
               <div class="wing-card wing-card--faded">
                 <div class="wing-row">
-                  <span class="wing-mono">return next_state, render(next_state)</span>
+                  <span class="wing-mono">gated_writeback(obs, s_t+1)</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Subtle Pillars Marquee / Trust-style Strip -->
-        <div class="lp-pillars">
-          <p class="lp-pillars__label" data-en="Core research pillars" data-zh="核心研究维度">Core research pillars</p>
-          <div class="lp-pillars__mask">
-            <div class="lp-pillars__track">
-              <span class="pillar-item"><i>⌘</i> <b data-en="Executable Rules" data-zh="可执行规则">Executable Rules</b></span>
-              <span class="pillar-item"><i>◈</i> <b data-en="Persistent State" data-zh="持久状态">Persistent State</b></span>
-              <span class="pillar-item"
-                ><i>⇄</i> <b data-en="Counterfactual Twin Pairs" data-zh="反事实孪生配对">Counterfactual Twin Pairs</b></span
+        <!-- Interactive 3-Scenario Mini World Showcase + Chapter Dock -->
+        <div class="lp-container">
+          <div class="hero-showcase" id="hero-showcase">
+            <div class="hero-showcase__screen">
+              <div class="hero-reticle hero-reticle--tl" aria-hidden="true"></div>
+              <div class="hero-reticle hero-reticle--tr" aria-hidden="true"></div>
+              <div class="hero-reticle hero-reticle--bl" aria-hidden="true"></div>
+              <div class="hero-reticle hero-reticle--br" aria-hidden="true"></div>
+
+              <div class="hero-showcase__hud">
+                <span class="hero-hud-live"><i class="live-pulse"></i> <span id="hero-shot-tag">SEC 3 · STATE SUBSTRATE</span></span>
+                <span class="mono-muted" id="hero-shot-formula">s_{t+1} = F_code(s_t, a_t) · Π(s_{t+1}) → video</span>
+              </div>
+
+              <div class="hero-showcase__dual">
+                <div class="hero-pane">
+                  <div class="hero-pane__head">
+                    <span class="mono-tag" data-en="EXECUTABLE WORLD STATE · s_t" data-zh="可执行世界状态 · s_t"
+                      >EXECUTABLE WORLD STATE · s_t</span
+                    >
+                    <span class="hero-pane__status" id="hero-left-badge">Authoritative</span>
+                  </div>
+                  <pre class="hero-pane__code" id="hero-left-code"></pre>
+                </div>
+
+                <div class="hero-pane__arrow" aria-hidden="true">
+                  <span>Π(s<sub>t</sub>)</span>
+                  <i>→</i>
+                </div>
+
+                <div class="hero-pane hero-pane--render">
+                  <div class="hero-pane__head">
+                    <span class="mono-tag" data-en="CONDITIONED OBSERVATION · o_t" data-zh="受控生成观测 · o_t"
+                      >CONDITIONED OBSERVATION · o_t</span
+                    >
+                    <span class="hero-pane__status hero-pane__status--teal" id="hero-right-badge">Aligned</span>
+                  </div>
+                  <div class="hero-pane__visual" id="hero-right-visual"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-dock" role="tablist" aria-label="Executable world scenarios">
+              <button class="hero-dock__btn is-active" type="button" role="tab" aria-selected="true" data-hero-scene="0">
+                <span class="hero-dock__num">01</span>
+                <span data-en="Off-Screen Persistence" data-zh="视野外持久状态">Off-Screen Persistence</span>
+                <i class="hero-dock__bar"></i>
+              </button>
+              <button class="hero-dock__btn" type="button" role="tab" aria-selected="false" data-hero-scene="1">
+                <span class="hero-dock__num">02</span>
+                <span data-en="Authoritative Rule Step" data-zh="权威规则执行">Authoritative Rule Step</span>
+                <i class="hero-dock__bar"></i>
+              </button>
+              <button class="hero-dock__btn" type="button" role="tab" aria-selected="false" data-hero-scene="2">
+                <span class="hero-dock__num">03</span>
+                <span data-en="Gated Loop &amp; Live Edit" data-zh="门控回写与在线编辑">Gated Loop &amp; Live Edit</span>
+                <i class="hero-dock__bar"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Representative Systems Reel (Clickable into /survey/) -->
+        <div class="systems-reel" aria-label="Representative systems in the survey">
+          <div class="systems-reel__head">
+            <span class="systems-reel__dot"></span>
+            <span
+              data-en="INDEXED IN 01 · SURVEY — CLICK ANY SYSTEM TO INSPECT"
+              data-zh="收录于 01 · 综述图谱 — 点击任一系统直接检索"
+              >INDEXED IN 01 · SURVEY — CLICK ANY SYSTEM TO INSPECT</span
+            >
+          </div>
+          <div class="systems-reel__mask">
+            <div class="systems-reel__track">
+              <a class="sys-chip" href="./survey/?q=Code%20World%20Model#library"><b>CWM</b><span>Sec 3–5</span></a>
+              <a class="sys-chip" href="./survey/?q=Programmable%20World%20Model#library"><b>PWM</b><span>Sec 3–5</span></a>
+              <a class="sys-chip" href="./survey/?q=State%20World%20Models#library"><b>State World Models</b><span>Sec 4 · 6</span></a>
+              <a class="sys-chip" href="./survey/?q=Oneira#library"><b>Oneira</b><span>Sec 4 · 6</span></a>
+              <a class="sys-chip" href="./survey/?q=WorldRuler#library"><b>WorldRuler</b><span>Sec 3 · 6</span></a>
+              <a class="sys-chip" href="./survey/?q=Matrix-Game%204.0#library"><b>Matrix-Game 4.0</b><span>Sec 4–5</span></a>
+              <a class="sys-chip" href="./survey/?q=WorldCoder#library"><b>WorldCoder</b><span>Sec 4</span></a>
+              <a class="sys-chip" href="./survey/?q=Twin#library"><b>Twin</b><span>Sec 2 · 4</span></a>
+              <a class="sys-chip" href="./survey/?q=Web%20World%20Models#library"><b>Web World Models</b><span>Sec 3</span></a>
+              <a class="sys-chip" href="./survey/?q=ContextRenderer#library"><b>ContextRenderer</b><span>Sec 5</span></a>
+              <a class="sys-chip" href="./survey/?q=Mesh%20to%20Remember#library"><b>M2R</b><span>Sec 3 · 5</span></a>
+              <a class="sys-chip" href="./survey/?q=GameWM#library"><b>GameWM</b><span>Sec 2</span></a>
+              <a class="sys-chip" href="./survey/?q=GameLogicBench#library"><b>GameLogicBench</b><span>Sec 7 · B1</span></a>
+              <!-- seamless duplicate -->
+              <a class="sys-chip" href="./survey/?q=Code%20World%20Model#library" aria-hidden="true" tabindex="-1"><b>CWM</b><span>Sec 3–5</span></a>
+              <a class="sys-chip" href="./survey/?q=Programmable%20World%20Model#library" aria-hidden="true" tabindex="-1"><b>PWM</b><span>Sec 3–5</span></a>
+              <a class="sys-chip" href="./survey/?q=State%20World%20Models#library" aria-hidden="true" tabindex="-1"><b>State World Models</b><span>Sec 4 · 6</span></a>
+              <a class="sys-chip" href="./survey/?q=Oneira#library" aria-hidden="true" tabindex="-1"><b>Oneira</b><span>Sec 4 · 6</span></a>
+              <a class="sys-chip" href="./survey/?q=WorldRuler#library" aria-hidden="true" tabindex="-1"><b>WorldRuler</b><span>Sec 3 · 6</span></a>
+              <a class="sys-chip" href="./survey/?q=Matrix-Game%204.0#library" aria-hidden="true" tabindex="-1"><b>Matrix-Game 4.0</b><span>Sec 4–5</span></a>
+              <a class="sys-chip" href="./survey/?q=WorldCoder#library" aria-hidden="true" tabindex="-1"><b>WorldCoder</b><span>Sec 4</span></a>
+              <a class="sys-chip" href="./survey/?q=Twin#library" aria-hidden="true" tabindex="-1"><b>Twin</b><span>Sec 2 · 4</span></a>
+              <a class="sys-chip" href="./survey/?q=Web%20World%20Models#library" aria-hidden="true" tabindex="-1"><b>Web World Models</b><span>Sec 3</span></a>
+              <a class="sys-chip" href="./survey/?q=ContextRenderer#library" aria-hidden="true" tabindex="-1"><b>ContextRenderer</b><span>Sec 5</span></a>
+              <a class="sys-chip" href="./survey/?q=Mesh%20to%20Remember#library" aria-hidden="true" tabindex="-1"><b>M2R</b><span>Sec 3 · 5</span></a>
+              <a class="sys-chip" href="./survey/?q=GameWM#library" aria-hidden="true" tabindex="-1"><b>GameWM</b><span>Sec 2</span></a>
+              <a class="sys-chip" href="./survey/?q=GameLogicBench#library" aria-hidden="true" tabindex="-1"><b>GameLogicBench</b><span>Sec 7 · B1</span></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column Tabular Metrics Strip -->
+        <div class="lp-container">
+          <div class="stats-strip" id="stats-strip">
+            <div class="stats-strip__item">
+              <strong class="stats-strip__num" data-count-to="297">297</strong>
+              <span data-en="Curated library sources (through Dec 2026)" data-zh="共享主库收录文献（更新至 2026-12）"
+                >Curated library sources (through Dec 2026)</span
               >
-              <span class="pillar-item"
-                ><i>◎</i> <b data-en="Engine-Verified Readout" data-zh="引擎真值回读">Engine-Verified Readout</b></span
+            </div>
+            <div class="stats-strip__item">
+              <strong class="stats-strip__num" data-count-to="3">3</strong>
+              <span data-en="Evolution stages: Video → Code WM → 3D/4D" data-zh="三阶段范式演化：视频 → 代码 → 原生 3D/4D"
+                >Evolution stages: Video → Code WM → 3D/4D</span
               >
-              <span class="pillar-item"
-                ><i>⬡</i> <b data-en="Code × Neural Hybrid" data-zh="代码 × 神经混合动力学">Code × Neural Hybrid</b></span
+            </div>
+            <div class="stats-strip__item">
+              <strong class="stats-strip__num" data-count-to="6">6</strong>
+              <span data-en="Survey parts (Sec 2–7) across 156 mapped works" data-zh="Sec 2–7 六大章节覆盖 156 篇核心与对照文献"
+                >Survey parts (Sec 2–7) across 156 mapped works</span
               >
-              <span class="pillar-item"
-                ><i>{ }</i> <b data-en="Agent World Synthesis" data-zh="智能体世界程序归纳">Agent World Synthesis</b></span
-              >
-              <!-- duplicated for seamless loop -->
-              <span class="pillar-item" aria-hidden="true"
-                ><i>⌘</i> <b data-en="Executable Rules" data-zh="可执行规则">Executable Rules</b></span
-              >
-              <span class="pillar-item" aria-hidden="true"
-                ><i>◈</i> <b data-en="Persistent State" data-zh="持久状态">Persistent State</b></span
-              >
-              <span class="pillar-item" aria-hidden="true"
-                ><i>⇄</i> <b data-en="Counterfactual Twin Pairs" data-zh="反事实孪生配对">Counterfactual Twin Pairs</b></span
-              >
-              <span class="pillar-item" aria-hidden="true"
-                ><i>◎</i> <b data-en="Engine-Verified Readout" data-zh="引擎真值回读">Engine-Verified Readout</b></span
-              >
-              <span class="pillar-item" aria-hidden="true"
-                ><i>⬡</i> <b data-en="Code × Neural Hybrid" data-zh="代码 × 神经混合动力学">Code × Neural Hybrid</b></span
-              >
-              <span class="pillar-item" aria-hidden="true"
-                ><i>{ }</i> <b data-en="Agent World Synthesis" data-zh="智能体世界程序归纳">Agent World Synthesis</b></span
+            </div>
+            <div class="stats-strip__item">
+              <strong class="stats-strip__num" data-count-to="52">52</strong>
+              <span data-en="Evaluation &amp; benchmark studies (B1–B4)" data-zh="评测与基准研究（B1–B4 四级能力体系）"
+                >Evaluation &amp; benchmark studies (B1–B4)</span
               >
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 1: SERIES OF WORKS SHOWCASE (AffectUI Library Tabs + Concentric Cards) -->
+      <!-- SECTION 1: SERIES OF WORKS SHOWCASE -->
       <section class="lp-section" id="work">
         <div class="lp-container">
           <div class="section-head">
+            <div class="sec-slate">
+              <span class="sec-slate__bar"></span>
+              <span>STEP 01 · WORKSTREAMS</span>
+            </div>
             <h2
               class="lp-lead"
               data-en="Program World Model"
@@ -227,11 +340,12 @@
             </h2>
             <p
               class="lp-sub"
-              data-en="Exploring executable world modeling across three workstreams — a comprehensive field survey (live), plus an evaluation benchmark and modeling method currently in progress."
-              data-zh="围绕可执行世界模型展开的三项工作：领域综述与文献目录（已上线），以及正在推进中的评测基准与建模方法（In Progress）。"
+              data-en="Exploring executable world modeling across three workstreams — a comprehensive Sec 2–7 survey and 297-source bibliography (live), alongside an evaluation benchmark and modeling method currently in progress."
+              data-zh="围绕可执行世界模型展开的三项工作：按 Sec 2–7 组织的领域综述与 297 篇共享文献库（已上线），以及正在推进中的评测基准与建模方法（In Progress）。"
             >
-              Exploring executable world modeling across three workstreams — a comprehensive field survey (live), plus
-              an evaluation benchmark and modeling method currently in progress.
+              Exploring executable world modeling across three workstreams — a comprehensive Sec 2–7 survey and
+              297-source bibliography (live), alongside an evaluation benchmark and modeling method currently in
+              progress.
             </p>
           </div>
 
@@ -242,7 +356,7 @@
               <span class="lp-tab__count">3</span>
             </button>
             <button class="lp-tab" type="button" role="tab" aria-selected="false" data-filter="survey">
-              <span data-en="Survey &amp; Taxonomy" data-zh="综述与谱系">Survey &amp; Taxonomy</span>
+              <span data-en="Survey &amp; Taxonomy" data-zh="综述与分类体系">Survey &amp; Taxonomy</span>
             </button>
             <button class="lp-tab" type="button" role="tab" aria-selected="false" data-filter="benchmark">
               <span data-en="Benchmarks" data-zh="评测基准">Benchmarks</span>
@@ -261,38 +375,38 @@
                   <span aria-hidden="true">●</span>
                   <span data-en="01 · Live" data-zh="01 · 已上线">01 · Live</span>
                 </span>
-                <!-- Mini UI Preview: Taxonomy Matrix -->
+                <!-- Mini UI Preview: Sec 2-7 Taxonomy Matrix -->
                 <div class="mini-ui mini-ui--taxonomy" aria-hidden="true">
                   <div class="mini-ui__bar">
                     <span class="mini-ui__dot"></span>
                     <span class="mini-ui__label">Awesome-Code-World-Model</span>
-                    <span class="mini-ui__meta">L0–L4</span>
+                    <span class="mini-ui__meta">Sec 2–7 · 297</span>
                   </div>
                   <div class="mini-spec-list">
                     <div class="mini-spec-row">
-                      <span class="mini-lvl">L0</span>
-                      <span>Native Engine</span>
-                      <span class="mini-tag">Simulator</span>
-                    </div>
-                    <div class="mini-spec-row">
-                      <span class="mini-lvl">L1</span>
-                      <span>Next-state LM</span>
-                      <span class="mini-tag">Symbolic</span>
+                      <span class="mini-lvl">S2</span>
+                      <span>Foundations &amp; 3 Stages</span>
+                      <span class="mini-tag">39</span>
                     </div>
                     <div class="mini-spec-row is-focus">
-                      <span class="mini-lvl">L2</span>
-                      <span>Code World Model</span>
-                      <span class="mini-tag mini-tag--focus">Program</span>
+                      <span class="mini-lvl">S3</span>
+                      <span>World State Substrates</span>
+                      <span class="mini-tag mini-tag--focus">44</span>
                     </div>
                     <div class="mini-spec-row is-focus">
-                      <span class="mini-lvl">L3</span>
-                      <span>Hybrid World Model</span>
-                      <span class="mini-tag mini-tag--focus">Code + Neural</span>
+                      <span class="mini-lvl">S4</span>
+                      <span>World Dynamics &amp; Control</span>
+                      <span class="mini-tag mini-tag--focus">51</span>
+                    </div>
+                    <div class="mini-spec-row is-focus">
+                      <span class="mini-lvl">S5</span>
+                      <span>Generative Neural Rendering</span>
+                      <span class="mini-tag mini-tag--focus">53</span>
                     </div>
                     <div class="mini-spec-row">
-                      <span class="mini-lvl">L4</span>
-                      <span>Learned Dynamics</span>
-                      <span class="mini-tag">Latent / Video</span>
+                      <span class="mini-lvl">S6–7</span>
+                      <span>Closing Loop &amp; Eval (B1–B4)</span>
+                      <span class="mini-tag">35 + 52</span>
                     </div>
                   </div>
                 </div>
@@ -304,18 +418,18 @@
                   </h3>
                   <p
                     class="aui-card__desc"
-                    data-en="A structured field map organized around the locus of world dynamics: hand-written, predicted, programmatic, hybrid, or learned."
-                    data-zh="围绕世界动力学决定权梳理领域版图：手写引擎、语言预测、可执行代码、混合动力学与神经学习模型。"
+                    data-en="Three-stage evolution and Sec 3–6 technical comparison across state substrates, dynamics, neural rendering, closed-loop feedback, and B1–B4 evaluation."
+                    data-zh="以三阶段范式演化为脉络，按状态载体、动力学与控制、生成式神经渲染、运行时闭环与 B1–B4 评测组织 297 篇文献。"
                   >
-                    A structured field map organized around the locus of world dynamics: hand-written, predicted,
-                    programmatic, hybrid, or learned.
+                    Three-stage evolution and Sec 3–6 technical comparison across state substrates, dynamics, neural
+                    rendering, closed-loop feedback, and B1–B4 evaluation.
                   </p>
                 </div>
                 <a
                   class="aui-card__action"
                   href="./survey/"
-                  aria-label="Open Survey &amp; 265-Paper Dot Atlas sub-page"
-                  title="Open Survey &amp; Dot Atlas sub-page"
+                  aria-label="Open Survey &amp; 297-Source Atlas sub-page"
+                  title="Open Survey &amp; Atlas sub-page"
                 >
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path
@@ -336,7 +450,6 @@
                 <span class="stage-badge stage-badge--neutral" data-en="02 · In Progress" data-zh="02 · In Progress · 推进中"
                   >02 · In Progress</span
                 >
-                <!-- Mini UI Preview: Restrained In Progress Card -->
                 <div class="mini-ui mini-ui--waterfall" aria-hidden="true">
                   <div class="mini-ui__bar">
                     <span class="mini-ui__dot"></span>
@@ -383,11 +496,11 @@
                   </h3>
                   <p
                     class="aui-card__desc"
-                    data-en="Benchmarking executable world models. Currently in progress — task suite and evaluation details will be shared upon release."
-                    data-zh="面向可执行世界模型的评测基准。当前正在推进中（In Progress），具体任务集与评测细节将于完成后公开。"
+                    data-en="Standardized evaluation for executable dynamics, state fidelity, and renderable world simulation. Currently in progress — details will be shared upon release."
+                    data-zh="面向可执行动力学、状态保真度与可渲染世界仿真的标准化评测基准。当前正在推进中（In Progress），完成后公开。"
                   >
-                    Benchmarking executable world models. Currently in progress — task suite and evaluation details
-                    will be shared upon release.
+                    Standardized evaluation for executable dynamics, state fidelity, and renderable world simulation.
+                    Currently in progress — details will be shared upon release.
                   </p>
                 </div>
                 <a
@@ -415,7 +528,6 @@
                 <span class="stage-badge stage-badge--neutral" data-en="03 · In Progress" data-zh="03 · In Progress · 推进中"
                   >03 · In Progress</span
                 >
-                <!-- Mini UI Preview: Restrained In Progress Card -->
                 <div class="mini-ui mini-ui--tree" aria-hidden="true">
                   <div class="mini-ui__bar">
                     <span class="mini-ui__dot"></span>
@@ -448,11 +560,11 @@
                   </h3>
                   <p
                     class="aui-card__desc"
-                    data-en="Methodology for building and verifying program world models. Currently in progress — technical details and code will be shared upon release."
-                    data-zh="面向程序世界模型的构建与验证方法。当前正在推进中（In Progress），具体技术方案与代码将于完成后公开。"
+                    data-en="Open modeling methods and post-training recipes for executable world models. Currently in progress — technical details and code will be shared upon release."
+                    data-zh="面向可执行世界模型的建模方法与后训练方案。当前正在推进中（In Progress），具体技术方案与代码将于完成后公开。"
                   >
-                    Methodology for building and verifying program world models. Currently in progress — technical
-                    details and code will be shared upon release.
+                    Open modeling methods and post-training recipes for executable world models. Currently in progress
+                    — technical details and code will be shared upon release.
                   </p>
                 </div>
                 <a
@@ -475,7 +587,7 @@
             </article>
           </div>
 
-          <!-- Calm Workstream Ledger (AffectUI Agent-Inbox inspired index for growing works) -->
+          <!-- Calm Workstream Ledger -->
           <div class="ledger" aria-label="Research workstream index">
             <div class="ledger__head">
               <span class="ledger__title" data-en="Program index &amp; artifacts" data-zh="研究计划目录与公开产物"
@@ -483,27 +595,25 @@
               >
               <span
                 class="ledger__hint"
-                data-en="Designed to grow as new environments, benchmarks, and papers ship"
-                data-zh="随新环境、评测集与论文发布持续扩展"
-                >Designed to grow as new environments, benchmarks, and papers ship</span
+                data-en="Unified portal synced with FreedomIntelligence/Awesome-Code-World-Model"
+                data-zh="与 FreedomIntelligence/Awesome-Code-World-Model 实时同步的统一门户"
+                >Unified portal synced with FreedomIntelligence/Awesome-Code-World-Model</span
               >
             </div>
 
-            <a
-              class="ledger-row"
-              data-category="survey"
-              href="./survey/"
-            >
+            <a class="ledger-row" data-category="survey" href="./survey/">
               <span class="ledger-row__id">01.A</span>
-              <strong class="ledger-row__name" data-en="01 · Survey &amp; 265-Paper Dot Atlas" data-zh="01 · 综述与 265 篇动态点阵图谱"
-                >01 · Survey &amp; 265-Paper Dot Atlas</strong
+              <strong
+                class="ledger-row__name"
+                data-en="01 · Survey &amp; 297-Source Atlas"
+                data-zh="01 · 综述与 297 篇动态图谱"
+                >01 · Survey &amp; 297-Source Atlas</strong
               >
               <span
                 class="ledger-row__detail"
-                data-en="Interactive chronological dot atlas, L0–L4 paradigm explorer, observation contracts &amp; BibTeX sub-page"
-                data-zh="时间轴分类点阵、L0–L4 五层范式交互台、观测契约表与双语文献检索子站"
-                >Interactive chronological dot atlas, L0–L4 paradigm explorer, observation contracts &amp; BibTeX
-                sub-page</span
+                data-en="Three-stage evolution, Sec 2–7 technical explorer, Code WM mechanism matrix &amp; B1–B4 evaluation"
+                data-zh="三阶段演化叙事、Sec 2–7 技术解剖、Code WM 机制对比矩阵与 B1–B4 评测检索子站"
+                >Three-stage evolution, Sec 2–7 technical explorer, Code WM mechanism matrix &amp; B1–B4 evaluation</span
               >
               <span class="status-chip status-chip--green" data-en="Open Sub-page →" data-zh="打开子页 →"
                 >Open Sub-page →</span
@@ -518,25 +628,24 @@
               rel="noreferrer"
             >
               <span class="ledger-row__id">01.B</span>
-              <strong class="ledger-row__name" data-en="FreedomIntelligence/Awesome-Code-World-Model" data-zh="FreedomIntelligence/Awesome-Code-World-Model 仓库"
+              <strong
+                class="ledger-row__name"
+                data-en="FreedomIntelligence/Awesome-Code-World-Model"
+                data-zh="FreedomIntelligence/Awesome-Code-World-Model 仓库"
                 >FreedomIntelligence/Awesome-Code-World-Model</strong
               >
               <span
                 class="ledger-row__detail"
-                data-en="Open-source structured bibliography (JSON, CSV, BibTeX) synced automatically with Sub-page 01"
-                data-zh="自动同步驱动子站 01 的结构化开源文献数据仓库（JSON / CSV / BibTeX）"
-                >Open-source structured bibliography (JSON, CSV, BibTeX) synced automatically with Sub-page 01</span
+                data-en="Shared Sec 2–7 reading view, audited mechanism profiles, JSON metadata &amp; BibTeX bibliography"
+                data-zh="包含 Sec 2–7 贡献分类视图、定向正文核查档案、JSON 元数据与共享 BibTeX 题录库"
+                >Shared Sec 2–7 reading view, audited mechanism profiles, JSON metadata &amp; BibTeX bibliography</span
               >
               <span class="status-chip status-chip--blue" data-en="GitHub Repo ↗" data-zh="开源仓库 ↗"
                 >GitHub Repo ↗</span
               >
             </a>
 
-            <a
-              class="ledger-row"
-              data-category="benchmark"
-              href="./arena/"
-            >
+            <a class="ledger-row" data-category="benchmark" href="./arena/">
               <span class="ledger-row__id">02.A</span>
               <strong class="ledger-row__name" data-en="02 · Evaluation Benchmark" data-zh="02 · 评测基准"
                 >02 · Evaluation Benchmark</strong
@@ -552,16 +661,9 @@
               >
             </a>
 
-            <a
-              class="ledger-row"
-              data-category="method"
-              href="./method/"
-            >
+            <a class="ledger-row" data-category="method" href="./method/">
               <span class="ledger-row__id">03.A</span>
-              <strong
-                class="ledger-row__name"
-                data-en="03 · Modeling Method"
-                data-zh="03 · 建模方法"
+              <strong class="ledger-row__name" data-en="03 · Modeling Method" data-zh="03 · 建模方法"
                 >03 · Modeling Method</strong
               >
               <span
@@ -578,10 +680,14 @@
         </div>
       </section>
 
-      <!-- SECTION 2: INTERACTIVE EXECUTABLE WORLD INSPECTOR (AffectUI Screens Showcase style) -->
-      <section class="lp-section" id="inspector">
+      <!-- SECTION 2: DARK EXECUTION STAGE — INTERACTIVE WORLD INSPECTOR -->
+      <section class="lp-section lp-section--stage" id="inspector">
         <div class="lp-container">
           <div class="section-head">
+            <div class="sec-slate sec-slate--stage">
+              <span class="sec-slate__bar"></span>
+              <span>STEP 02 · EXECUTION SANDBOX</span>
+            </div>
             <h2
               class="lp-lead"
               data-en="A model becomes a world model<br />when its consequences can run again"
@@ -591,11 +697,11 @@
             </h2>
             <p
               class="lp-sub"
-              data-en="Trigger actions against an explicit world state, compare rule interventions, or inspect how programmatic state separates dynamics from pixel rendering."
-              data-zh="亲自对显式世界状态施加动作干预、对比规则变化，或查看程序化状态如何将动力学推演与像素渲染解耦。"
+              data-en="Step interventions on an explicit state substrate (Sec 3–4), test counterfactual rule edits (Sec 6–7), or inspect how state execution decouples from generative rendering (Sec 5)."
+              data-zh="在显式状态载体上执行动作干预（Sec 3–4）、测试反事实规则重绑定（Sec 6–7），或观察权威状态执行如何与生成式渲染解耦（Sec 5）。"
             >
-              Trigger actions against an explicit world state, compare rule interventions, or inspect how programmatic
-              state separates dynamics from pixel rendering.
+              Step interventions on an explicit state substrate (Sec 3–4), test counterfactual rule edits (Sec 6–7), or
+              inspect how state execution decouples from generative rendering (Sec 5).
             </p>
           </div>
 
@@ -607,7 +713,9 @@
               <span data-en="02 · Counterfactual A/B Pair" data-zh="02 · 反事实 A/B 规则对">02 · Counterfactual A/B Pair</span>
             </button>
             <button class="lp-tab screen-tab" type="button" role="tab" aria-selected="false" data-screen="pdr">
-              <span data-en="03 · P / D / R Architecture" data-zh="03 · P / D / R 职责解耦">03 · P / D / R Architecture</span>
+              <span data-en="03 · State · Dynamics · Render Split" data-zh="03 · 状态 · 动力学 · 渲染解耦"
+                >03 · State · Dynamics · Render Split</span
+              >
             </button>
           </div>
 
@@ -616,7 +724,6 @@
             <!-- Panel 1: Runnable Program Loop -->
             <div class="screen-panel is-active" data-screen-panel="loop">
               <div class="app-grid">
-                <!-- Left Sidebar: Interventions -->
                 <aside class="app-sidebar">
                   <div class="app-pane-head">
                     <span class="app-pane-title" data-en="Interventions (a_t)" data-zh="动作干预 (a_t)"
@@ -626,10 +733,10 @@
                   </div>
                   <p
                     class="app-sidebar__hint"
-                    data-en="Click an action to execute world.step(s_t, a_t) and verify state persistence:"
-                    data-zh="点击下方动作执行 world.step(s_t, a_t)，验证状态持久性与规则门控："
+                    data-en="Click an action to execute world.step(s_t, a_t) and verify off-screen persistence:"
+                    data-zh="点击下方动作执行 world.step(s_t, a_t)，验证门控规则与视野外状态持久性："
                   >
-                    Click an action to execute world.step(s_t, a_t) and verify state persistence:
+                    Click an action to execute world.step(s_t, a_t) and verify off-screen persistence:
                   </p>
                   <div class="sim-actions">
                     <button class="sim-action-btn" type="button" data-sim-action="take_key">
@@ -655,7 +762,6 @@
                   </div>
                 </aside>
 
-                <!-- Center Pane: Executable Program & Trace -->
                 <div class="app-main">
                   <div class="app-pane-head">
                     <span class="app-pane-title">world_program.py</span>
@@ -693,13 +799,12 @@
                   </div>
                 </div>
 
-                <!-- Right Pane: Explicit State + Rendered Readout -->
                 <div class="app-inspector">
                   <div class="app-pane-head">
                     <span class="app-pane-title" data-en="State &amp; Render" data-zh="显式状态与渲染视图"
                       >State &amp; Render</span
                     >
-                    <span class="mono-tag">s<sub>t</sub> + render(s<sub>t</sub>)</span>
+                    <span class="mono-tag">s<sub>t</sub> + Π(s<sub>t</sub>)</span>
                   </div>
 
                   <div class="room-stage" id="sim-room">
@@ -790,7 +895,7 @@ on_event("pull_lever_north"):
                     <div class="verdict-table" id="arena-verdicts">
                       <div class="verdict-row">
                         <div>
-                          <strong>Prior-memorized Video / LM</strong>
+                          <strong>Stage 1 · End-to-End Video / LM Prior</strong>
                           <small data-en="Relies on pretraining co-occurrence" data-zh="依赖预训练视觉/常识共现先验"
                             >Relies on pretraining co-occurrence</small
                           >
@@ -799,7 +904,7 @@ on_event("pull_lever_north"):
                       </div>
                       <div class="verdict-row">
                         <div>
-                          <strong>Program World Model (L2 / L3)</strong>
+                          <strong>Stage 2 · Code World Model</strong>
                           <small data-en="Executes active rule contract on s_t" data-zh="在 s_t 上执行当前生效的程序规则"
                             >Executes active rule contract on s_t</small
                           >
@@ -823,67 +928,65 @@ on_event("pull_lever_north"):
               </div>
             </div>
 
-            <!-- Panel 3: P / D / R Responsibility Split -->
+            <!-- Panel 3: Technical Layer Split -->
             <div class="screen-panel" data-screen-panel="pdr" hidden>
               <div class="pdr-grid">
                 <div class="pdr-card">
                   <div class="pdr-card__top">
-                    <span class="pdr-letter">P</span>
-                    <span class="mono-tag" data-en="Perception &amp; Grounding" data-zh="感知与程序接地"
-                      >Perception &amp; Grounding</span
-                    >
+                    <span class="pdr-letter">S3</span>
+                    <span class="mono-tag" data-en="State Substrates" data-zh="世界状态载体">State Substrates</span>
                   </div>
-                  <h4 data-en="Observations → Explicit State &amp; Rules" data-zh="观测流 → 显式状态与规则表示">
-                    Observations → Explicit State &amp; Rules
+                  <h4 data-en="Persistent Facts, Geometry &amp; Rules" data-zh="持久事实、几何与规则状态">
+                    Persistent Facts, Geometry &amp; Rules
                   </h4>
                   <p
-                    data-en="Parse visual observations and interaction history into structured entities, state variables, and executable rule hypotheses."
-                    data-zh="从观测画面与交互轨迹中解析出结构化实体、状态变量与可执行的规则假设。"
+                    data-en="Symbolic tables, 3D bounding boxes, whitebox proxies, and spatial representations that persist across camera turns."
+                    data-zh="符号状态表、3D 包围盒、白模代理与空间表示，保证离开视野后的事实持久存在。"
                   >
-                    Parse visual observations and interaction history into structured entities, state variables, and
-                    executable rule hypotheses.
+                    Symbolic tables, 3D bounding boxes, whitebox proxies, and spatial representations that persist
+                    across camera turns.
                   </p>
-                  <code class="pdr-sig">(o<sub>0:t</sub>, a<sub>0:t-1</sub>) → (s<sub>t</sub>, W)</code>
+                  <code class="pdr-sig">s<sub>t</sub> = (entities, geometry, rules)</code>
                 </div>
 
                 <div class="pdr-card pdr-card--focus">
                   <div class="pdr-card__top">
-                    <span class="pdr-letter">D</span>
-                    <span class="stage-badge stage-badge--pro" data-en="Core Dynamics" data-zh="动力学核心"
-                      >Core Dynamics</span
+                    <span class="pdr-letter">S4</span>
+                    <span class="stage-badge stage-badge--pro" data-en="Dynamics &amp; Control" data-zh="动力学与状态决定权"
+                      >Dynamics &amp; Control</span
                     >
                   </div>
-                  <h4 data-en="State + Action + Edit → Next State" data-zh="状态 + 动作 + 规则编辑 → 下一状态">
-                    State + Action + Edit → Next State
+                  <h4 data-en="Program Execution &amp; Authority" data-zh="程序执行与权威状态归属">
+                    Program Execution &amp; Authority
                   </h4>
                   <p
-                    data-en="Compute deterministic or hybrid consequences under priorities, scheduled events, revocations, and out-of-view persistence."
-                    data-zh="在规则优先级、定时挂起事件、规则撤销与视野外持久性约束下计算下一状态后果。"
+                    data-en="Agents acquire or edit world programs while runtimes compute deterministic or hybrid action consequences."
+                    data-zh="智能体获取或修改世界程序，由运行时执行动作后果并明确冲突时的权威状态决定权。"
                   >
-                    Compute deterministic or hybrid consequences under priorities, scheduled events, revocations, and
-                    out-of-view persistence.
+                    Agents acquire or edit world programs while runtimes compute deterministic or hybrid action
+                    consequences.
                   </p>
-                  <code class="pdr-sig">W.step(s<sub>t</sub>, a<sub>t</sub>, edit<sub>t</sub>) → s<sub>t+1</sub></code>
+                  <code class="pdr-sig">W.step(s<sub>t</sub>, a<sub>t</sub>) → s<sub>t+1</sub></code>
                 </div>
 
                 <div class="pdr-card">
                   <div class="pdr-card__top">
-                    <span class="pdr-letter">R</span>
-                    <span class="mono-tag" data-en="Rendering &amp; Readout" data-zh="条件渲染与状态回读"
-                      >Rendering &amp; Readout</span
+                    <span class="pdr-letter">S5–6</span>
+                    <span class="mono-tag" data-en="Rendering &amp; Closed Loop" data-zh="神经渲染与闭环回写"
+                      >Rendering &amp; Closed Loop</span
                     >
                   </div>
-                  <h4 data-en="Authoritative State → Aligned Pixels" data-zh="权威状态 → 一致的视觉画面">
-                    Authoritative State → Aligned Pixels
+                  <h4 data-en="Conditioned Video &amp; Gated Feedback" data-zh="受控生成外观与门控反馈">
+                    Conditioned Video &amp; Gated Feedback
                   </h4>
                   <p
-                    data-en="Render state transitions into visual frames without corrupting underlying state facts — scored by reading visible state back out."
-                    data-zh="将权威状态转移渲染为视觉帧且不篡改底层事实，通过视觉状态回读检验观测与状态对齐。"
+                    data-en="Compile world state into structural proxies for streaming video renderers while gating what observations can write back."
+                    data-zh="将状态编译为条件接口驱动流式神经渲染，并通过回写门控约束观测反馈对持久状态的修改。"
                   >
-                    Render state transitions into visual frames without corrupting underlying state facts — scored by
-                    reading visible state back out.
+                    Compile world state into structural proxies for streaming video renderers while gating what
+                    observations can write back.
                   </p>
-                  <code class="pdr-sig">render(s<sub>t+1</sub>) → ô<sub>t+1</sub> ↔ readout(ô<sub>t+1</sub>)</code>
+                  <code class="pdr-sig">Π(s<sub>t+1</sub>) → ô<sub>t+1</sub> ⇢ gate(s<sub>t+1</sub>)</code>
                 </div>
               </div>
             </div>
@@ -891,167 +994,316 @@ on_event("pull_lever_north"):
         </div>
       </section>
 
-      <!-- SECTION 3: WORLD MODEL SPECTRUM L0-L4 -->
+      <!-- SECTION 3: THREE-STAGE EVOLUTION & SEC 2–7 TECHNICAL ARCHITECTURE (Replaces L0–L4) -->
       <section class="lp-section" id="frame">
         <div class="lp-container">
           <div class="section-head">
+            <div class="sec-slate">
+              <span class="sec-slate__bar"></span>
+              <span>STEP 03 · SURVEY TAXONOMY · SEC 2–7</span>
+            </div>
             <h2
               class="lp-lead"
-              data-en="Find the authority<br />before naming the model"
-              data-zh="在命名模型之前，<br />先看谁拥有状态决定权"
+              data-en="Three stages of evolution,<br />four technical layers"
+              data-zh="三阶段范式演化，<br />四大核心技术主体"
             >
-              Find the authority<br />before naming the model
+              Three stages of evolution,<br />four technical layers
             </h2>
             <p
               class="lp-sub"
-              data-en="L0–L4 are not capability ranks or a chronological timeline — they locate who decides s_t+1. Our center of gravity sits at L2 (Code) and L3 (Hybrid)."
-              data-zh="L0–L4 并非能力高低或时间演进阶段，而是刻画「谁决定下一状态 s_t+1」。本计划的重心聚焦于 L2（代码世界模型）与 L3（混合世界模型）。"
+              data-en="Organized by what each work actually contributes: Sec 2 traces the shift from end-to-end video models to Code World Models and emerging decoupled 3D/4D designs; Sec 3–6 compare state, dynamics, rendering, and closed-loop mechanisms; Sec 7 structures B1–B4 evaluation."
+              data-zh="按工作的实际机制贡献组织：Sec 2 梳理从端到端视频模型到 Code World Models 再到原生 3D/4D 协作架构的三阶段演化；Sec 3–6 比较状态载体、动力学、神经渲染与闭环机制；Sec 7 建立 B1–B4 四级评测体系。"
             >
-              L0–L4 are not capability ranks or a chronological timeline — they locate who decides s_t+1. Our center of
-              gravity sits at L2 (Code) and L3 (Hybrid).
+              Organized by what each work actually contributes: Sec 2 traces the shift from end-to-end video models to
+              Code World Models and emerging decoupled 3D/4D designs; Sec 3–6 compare state, dynamics, rendering, and
+              closed-loop mechanisms; Sec 7 structures B1–B4 evaluation.
             </p>
           </div>
 
-          <!-- 5-Column Interactive Spectrum Grid -->
-          <div class="spectrum-grid" role="tablist" aria-label="World model paradigm spectrum">
-            <button class="spec-card" type="button" role="tab" aria-selected="false" data-level="L0">
-              <div class="spec-card__head">
-                <span class="spec-lvl">L0</span>
-                <span class="spec-chip" data-en="Simulator" data-zh="原生模拟器">Simulator</span>
+          <!-- Macro 3-Stage Evolution Strip -->
+          <div class="evo-strip" aria-label="Three-stage paradigm evolution">
+            <div class="evo-card">
+              <div class="evo-card__top">
+                <span class="evo-tag" data-en="STAGE 1 · BACKGROUND" data-zh="STAGE 1 · 背景与对照">STAGE 1 · BACKGROUND</span>
+                <span class="mono-muted">Video / Latent</span>
               </div>
-              <strong class="spec-card__title" data-en="Native Engine" data-zh="手写原生引擎">Native Engine</strong>
-              <p class="spec-card__desc" data-en="Human-authored scene &amp; physics simulator" data-zh="人工编写的场景、几何与物理引擎">
-                Human-authored scene &amp; physics simulator
+              <strong data-en="End-to-End Video World Models" data-zh="端到端视频世界模型">End-to-End Video World Models</strong>
+              <p
+                data-en="What can observation history alone preserve and predict? Strong visual priors, fragile rule &amp; off-screen consistency."
+                data-zh="仅靠观测历史能保留和预测什么？视觉先验丰富，但长程规则执行与视野外状态易漂移。"
+              >
+                What can observation history alone preserve and predict? Strong visual priors, fragile rule &amp;
+                off-screen consistency.
               </p>
-              <code class="spec-card__formula">Engine(s<sub>t</sub>, a<sub>t</sub>)</code>
+            </div>
+
+            <div class="evo-arrow" aria-hidden="true">→</div>
+
+            <div class="evo-card evo-card--focus">
+              <div class="evo-card__top">
+                <span class="evo-tag evo-tag--focus" data-en="STAGE 2 · PRIMARY FOCUS" data-zh="STAGE 2 · 综述核心重点"
+                  >STAGE 2 · PRIMARY FOCUS</span
+                >
+                <span class="mono-muted">Code + Render</span>
+              </div>
+              <strong data-en="Code World Models" data-zh="代码世界模型（Code World Models）">Code World Models</strong>
+              <p
+                data-en="How do executable state substrates and rules connect to generative rendering, live editing, and gated feedback?"
+                data-zh="可执行状态载体与规则如何连接生成式神经渲染、运行时编辑与门控观测回写？"
+              >
+                How do executable state substrates and rules connect to generative rendering, live editing, and gated
+                feedback?
+              </p>
+            </div>
+
+            <div class="evo-arrow" aria-hidden="true">→</div>
+
+            <div class="evo-card">
+              <div class="evo-card__top">
+                <span class="evo-tag" data-en="STAGE 3 · TARGET DESIGN" data-zh="STAGE 3 · 目标方向与组件">STAGE 3 · TARGET DESIGN</span>
+                <span class="mono-muted">3D/4D + Neural</span>
+              </div>
+              <strong data-en="Native 3D/4D &amp; Neural Cooperation" data-zh="原生 3D/4D 与神经机制协作"
+                >Native 3D/4D &amp; Neural Cooperation</strong
+              >
+              <p
+                data-en="Target architecture &amp; maturing components uniting native 3D/4D spatial state, physical dynamics, rendering, and semantic control."
+                data-zh="融合原生 3D/4D 空间状态、动力学、神经渲染与语义控制的目标设计及逐步成熟的组件进展。"
+              >
+                Target architecture &amp; maturing components uniting native 3D/4D spatial state, physical dynamics,
+                rendering, and semantic control.
+              </p>
+            </div>
+          </div>
+
+          <!-- 6-Part Interactive Architecture Selector (Sec 2 – Sec 7) -->
+          <div class="spectrum-grid spectrum-grid--six" role="tablist" aria-label="Survey Sec 2 to Sec 7 parts">
+            <button class="spec-card" type="button" role="tab" aria-selected="false" data-level="02">
+              <div class="spec-card__head">
+                <span class="spec-lvl">Sec 2</span>
+                <span class="spec-chip">39</span>
+              </div>
+              <strong class="spec-card__title" data-en="Foundations &amp; Evolution" data-zh="基础与范式演化"
+                >Foundations &amp; Evolution</strong
+              >
+              <p class="spec-card__desc" data-en="Three-stage arc, behavioral probes &amp; two-timescale formulation" data-zh="三阶段总览、行为探针与双时间尺度形式化">
+                Three-stage arc, behavioral probes &amp; two-timescale formulation
+              </p>
+              <code class="spec-card__formula">Stage 1 → 2 → 3</code>
             </button>
 
-            <button class="spec-card" type="button" role="tab" aria-selected="false" data-level="L1">
+            <button class="spec-card spec-card--focus" type="button" role="tab" aria-selected="false" data-level="03">
               <div class="spec-card__head">
-                <span class="spec-lvl">L1</span>
-                <span class="spec-chip" data-en="Prompted" data-zh="提示预测">Prompted</span>
+                <span class="spec-lvl">Sec 3</span>
+                <span class="spec-chip spec-chip--focus">44</span>
               </div>
-              <strong class="spec-card__title" data-en="Next-state LM" data-zh="状态预测 LM">Next-state LM</strong>
-              <p class="spec-card__desc" data-en="LLM directly predicts symbolic state updates" data-zh="大模型直接预测文本或符号状态更新">
-                LLM directly predicts symbolic state updates
+              <strong class="spec-card__title" data-en="World State Substrates" data-zh="世界状态载体"
+                >World State Substrates</strong
+              >
+              <p class="spec-card__desc" data-en="Tables, 3D OBBs, whitebox proxies &amp; off-screen persistence" data-zh="符号表、包围盒、白模代理与视野外持久性">
+                Tables, 3D OBBs, whitebox proxies &amp; off-screen persistence
               </p>
-              <code class="spec-card__formula">LLM(s<sub>t</sub>, a<sub>t</sub>)</code>
+              <code class="spec-card__formula">s<sub>t</sub> · Substrate</code>
             </button>
 
-            <button class="spec-card spec-card--focus is-selected" type="button" role="tab" aria-selected="true" data-level="L2">
+            <button class="spec-card spec-card--focus is-selected" type="button" role="tab" aria-selected="true" data-level="04">
               <div class="spec-card__head">
-                <span class="spec-lvl">L2</span>
-                <span class="spec-chip spec-chip--focus" data-en="Focus" data-zh="核心重心">Focus</span>
+                <span class="spec-lvl">Sec 4</span>
+                <span class="spec-chip spec-chip--focus">51</span>
               </div>
-              <strong class="spec-card__title" data-en="Code World Model" data-zh="代码世界模型">Code World Model</strong>
-              <p class="spec-card__desc" data-en="Executable world program synthesized &amp; run" data-zh="由智能体生成/维护、运行时执行的世界程序">
-                Executable world program synthesized &amp; run
+              <strong class="spec-card__title" data-en="Dynamics &amp; Control" data-zh="世界动力学与控制"
+                >Dynamics &amp; Control</strong
+              >
+              <p class="spec-card__desc" data-en="Program acquisition, engine execution, MLLM control &amp; authority" data-zh="程序获取、引擎执行、分层控制与状态决定权">
+                Program acquisition, engine execution, MLLM control &amp; authority
               </p>
-              <code class="spec-card__formula">Program.step(s<sub>t</sub>, a<sub>t</sub>)</code>
+              <code class="spec-card__formula">F(s<sub>t</sub>, a<sub>t</sub>) → s<sub>t+1</sub></code>
             </button>
 
-            <button class="spec-card spec-card--focus" type="button" role="tab" aria-selected="false" data-level="L3">
+            <button class="spec-card spec-card--focus" type="button" role="tab" aria-selected="false" data-level="05">
               <div class="spec-card__head">
-                <span class="spec-lvl">L3</span>
-                <span class="spec-chip spec-chip--focus" data-en="Focus" data-zh="核心重心">Focus</span>
+                <span class="spec-lvl">Sec 5</span>
+                <span class="spec-chip spec-chip--focus">53</span>
               </div>
-              <strong class="spec-card__title" data-en="Hybrid World Model" data-zh="混合世界模型">Hybrid World Model</strong>
-              <p class="spec-card__desc" data-en="Shared authority: code rules + neural models" data-zh="可执行代码机制与神经渲染/学习动力学协同">
-                Shared authority: code rules + neural models
+              <strong class="spec-card__title" data-en="Generative Rendering" data-zh="生成式神经渲染"
+                >Generative Rendering</strong
+              >
+              <p class="spec-card__desc" data-en="Conditioning interfaces, geometric memory, streaming &amp; proxy leakage" data-zh="条件接口、几何记忆、实时流式与 Proxy 泄漏">
+                Conditioning interfaces, geometric memory, streaming &amp; proxy leakage
               </p>
-              <code class="spec-card__formula">Code ⊕ Neural(s<sub>t</sub>, a<sub>t</sub>)</code>
+              <code class="spec-card__formula">Π(s<sub>t</sub>) → Video</code>
             </button>
 
-            <button class="spec-card" type="button" role="tab" aria-selected="false" data-level="L4">
+            <button class="spec-card spec-card--focus" type="button" role="tab" aria-selected="false" data-level="06">
               <div class="spec-card__head">
-                <span class="spec-lvl">L4</span>
-                <span class="spec-chip" data-en="Latent / Video" data-zh="隐空间/视频">Latent / Video</span>
+                <span class="spec-lvl">Sec 6</span>
+                <span class="spec-chip spec-chip--focus">35</span>
               </div>
-              <strong class="spec-card__title" data-en="Neural World Model" data-zh="神经世界模型">Neural World Model</strong>
-              <p class="spec-card__desc" data-en="Learned video or latent dynamics dominate" data-zh="由端到端学习的隐状态或视频动力学主导演化">
-                Learned video or latent dynamics dominate
+              <strong class="spec-card__title" data-en="Closing the Loop" data-zh="运行时闭环"
+                >Closing the Loop</strong
+              >
+              <p class="spec-card__desc" data-en="Observation feedback, writeback gating, live edits &amp; save/load" data-zh="观测反馈、回写门控、世界编辑与存取档">
+                Observation feedback, writeback gating, live edits &amp; save/load
               </p>
-              <code class="spec-card__formula">f<sub>θ</sub>(z<sub>t</sub>, a<sub>t</sub>)</code>
+              <code class="spec-card__formula">o<sub>t</sub> ⇢ Gate(s<sub>t</sub>)</code>
+            </button>
+
+            <button class="spec-card" type="button" role="tab" aria-selected="false" data-level="07">
+              <div class="spec-card__head">
+                <span class="spec-lvl">Sec 7</span>
+                <span class="spec-chip">52</span>
+              </div>
+              <strong class="spec-card__title" data-en="Evaluation (B1–B4)" data-zh="评测与基准 (B1–B4)"
+                >Evaluation (B1–B4)</strong
+              >
+              <p class="spec-card__desc" data-en="3D/code build, structure-to-video, causal persistence &amp; embodied use" data-zh="代码构建、结构渲染、因果持久性与具身效用">
+                3D/code build, structure-to-video, causal persistence &amp; embodied use
+              </p>
+              <code class="spec-card__formula">B1 · B2 · B3 · B4</code>
             </button>
           </div>
 
-          <!-- Interactive Selected Paradigm Inspector -->
+          <!-- Interactive Architecture Loop Diagram + Subsections Inspector -->
           <div class="spec-detail" id="spec-detail" aria-live="polite">
             <div class="spec-detail__top">
               <div class="spec-detail__heading">
-                <span class="stage-badge stage-badge--pro" id="spec-detail-badge">L2 · Center of Gravity</span>
-                <h3 id="spec-detail-title">Code World Model</h3>
+                <span class="stage-badge stage-badge--pro" id="spec-detail-badge">Sec 4 · Technical Core (51 Sources)</span>
+                <h3 id="spec-detail-title">World Dynamics and Control</h3>
               </div>
-              <a
-                class="pill-control"
-                id="spec-atlas-link"
-                href="./survey/?layer=L2#paradigms"
-              >
-                <span id="spec-atlas-label">Inspect L2 in 01 · Survey Atlas →</span>
+              <a class="pill-control" id="spec-atlas-link" href="./survey/?sec=sec04#library">
+                <span id="spec-atlas-label">Browse Sec 4 in 01 · Survey (51) →</span>
               </a>
             </div>
 
-            <div class="spec-detail__cols">
-              <div class="spec-detail__cell">
-                <small data-en="TRANSITION AUTHORITY" data-zh="状态转移决定权">TRANSITION AUTHORITY</small>
-                <p id="spec-detail-authority">
-                  Executable world program (generated or maintained by an agent, executed deterministically by a
-                  runtime).
-                </p>
-              </div>
-              <div class="spec-detail__cell">
-                <small data-en="STATE &amp; REPRESENTATIVE FAMILIES" data-zh="状态表征与代表工作簇"
-                  >STATE &amp; REPRESENTATIVE FAMILIES</small
-                >
-                <p id="spec-detail-repr">
-                  Explicit world state + executable rules, procedures, and events.
-                </p>
-                <div class="chip-row" id="spec-detail-systems">
-                  <span class="mini-tag">WorldCoder</span>
-                  <span class="mini-tag">Code World Model</span>
-                  <span class="mini-tag">Programmable WM</span>
+            <div class="arch-explorer">
+              <!-- Animated SVG Closed-Loop World Engine Diagram -->
+              <div class="arch-svg-box">
+                <div class="arch-svg-caption">
+                  <span data-en="TWO-TIMESCALE EXECUTABLE WORLD LOOP" data-zh="双时间尺度可执行世界闭环"
+                    >TWO-TIMESCALE EXECUTABLE WORLD LOOP</span
+                  >
+                  <span class="mono-muted" id="arch-active-node-label">Active: Sec 4 · Execution &amp; Authority</span>
                 </div>
-              </div>
-              <div class="spec-detail__cell">
-                <small data-en="STRENGTHS &amp; TRADE-OFFS" data-zh="优势与典型局限">STRENGTHS &amp; TRADE-OFFS</small>
-                <p class="spec-pro" id="spec-detail-pros">
-                  ✓ Interpretable, inspectable, persistent state, verifiable planning &amp; counterfactuals.
-                </p>
-                <p class="spec-con" id="spec-detail-cons">
-                  ✕ Inducing complex open-world dynamics purely from raw pixels remains challenging.
-                </p>
-              </div>
-            </div>
+                <svg class="arch-loop-svg" viewBox="0 0 540 218" fill="none" aria-label="Code World Model closed-loop architecture">
+                  <!-- Connecting Paths -->
+                  <path id="loop-path-s3-s4" d="M164 78 H196" stroke="currentColor" stroke-opacity="0.24" stroke-width="1.6" />
+                  <path id="loop-path-s4-s5" d="M352 78 H384" stroke="currentColor" stroke-opacity="0.24" stroke-width="1.6" />
+                  <path id="loop-path-s5-s6" d="M452 112 V168 H352" stroke="currentColor" stroke-opacity="0.24" stroke-width="1.6" stroke-dasharray="4 3" />
+                  <path id="loop-path-s6-s3" d="M196 168 H92 V112" stroke="currentColor" stroke-opacity="0.24" stroke-width="1.6" stroke-dasharray="4 3" />
 
-            <!-- Dual Trade-off Axis Bars -->
-            <div class="axis-bars" aria-hidden="true">
-              <div class="axis-bar">
-                <span class="axis-bar__label" data-en="Executable Control &amp; Verifiability" data-zh="可执行控制与可验证性"
-                  >Executable Control &amp; Verifiability</span
-                >
-                <div class="axis-bar__track axis-bar__track--control">
-                  <span data-en="Higher (L0–L2)" data-zh="更高 (L0–L2)">Higher (L0–L2)</span>
-                  <span data-en="Lower (L4)" data-zh="更低 (L4)">Lower (L4)</span>
-                </div>
+                  <!-- Animated Data Pulses -->
+                  <circle r="3.5" class="arch-pulse arch-pulse--main">
+                    <animateMotion dur="2.6s" repeatCount="indefinite" path="M92,78 L274,78 L452,78 L452,168 L274,168 L92,168 Z" />
+                  </circle>
+
+                  <!-- Node Sec 3: State Substrate -->
+                  <g class="arch-node" data-arch-node="03">
+                    <rect x="20" y="44" width="144" height="68" rx="10" />
+                    <text x="32" y="64" class="arch-node__kicker">SEC 3 · STATE</text>
+                    <text x="32" y="83" class="arch-node__title">State Substrate s_t</text>
+                    <text x="32" y="100" class="arch-node__sub">Tables · 3D OBB · Proxy</text>
+                  </g>
+
+                  <!-- Node Sec 4: Dynamics & Control -->
+                  <g class="arch-node is-highlight" data-arch-node="04">
+                    <rect x="196" y="44" width="156" height="68" rx="10" />
+                    <text x="208" y="64" class="arch-node__kicker">SEC 4 · DYNAMICS</text>
+                    <text x="208" y="83" class="arch-node__title">Program &amp; Engine</text>
+                    <text x="208" y="100" class="arch-node__sub">Authoritative F(s_t, a_t)</text>
+                  </g>
+
+                  <!-- Node Sec 5: Generative Rendering -->
+                  <g class="arch-node" data-arch-node="05">
+                    <rect x="384" y="44" width="136" height="68" rx="10" />
+                    <text x="396" y="64" class="arch-node__kicker">SEC 5 · RENDER</text>
+                    <text x="396" y="83" class="arch-node__title">Neural Video</text>
+                    <text x="396" y="100" class="arch-node__sub">Conditioned Π(s_t)</text>
+                  </g>
+
+                  <!-- Node Sec 6: Closing the Loop -->
+                  <g class="arch-node" data-arch-node="06">
+                    <rect x="196" y="138" width="156" height="60" rx="10" />
+                    <text x="208" y="157" class="arch-node__kicker">SEC 6 · LOOP</text>
+                    <text x="208" y="175" class="arch-node__title">Gated Writeback</text>
+                    <text x="208" y="190" class="arch-node__sub">Feedback · Live Edits</text>
+                  </g>
+
+                  <!-- Top Context Badges for Sec 2 & Sec 7 -->
+                  <g class="arch-pill-node" data-arch-node="02">
+                    <rect x="20" y="10" width="236" height="22" rx="6" />
+                    <text x="30" y="24.5" class="arch-node__sub">Sec 2 · Stage 1 → 2 → 3 Evolution</text>
+                  </g>
+                  <g class="arch-pill-node" data-arch-node="07">
+                    <rect x="284" y="10" width="236" height="22" rx="6" />
+                    <text x="294" y="24.5" class="arch-node__sub">Sec 7 · B1–B4 Evaluation Probes</text>
+                  </g>
+                </svg>
               </div>
-              <div class="axis-bar">
-                <span class="axis-bar__label" data-en="Learned Generative Freedom" data-zh="学习式生成自由度"
-                  >Learned Generative Freedom</span
-                >
-                <div class="axis-bar__track axis-bar__track--freedom">
-                  <span data-en="Lower (L0)" data-zh="更低 (L0)">Lower (L0)</span>
-                  <span data-en="Higher (L3–L4)" data-zh="更高 (L3–L4)">Higher (L3–L4)</span>
+
+              <!-- Right Inspector Details -->
+              <div class="arch-info-col">
+                <div class="spec-detail__cell">
+                  <small data-en="CORE ORGANIZING QUESTION" data-zh="核心组织问题">CORE ORGANIZING QUESTION</small>
+                  <p id="spec-detail-authority">
+                    Who computes action consequences, how are world programs acquired, and which state holds authority
+                    when predictions conflict?
+                  </p>
+                </div>
+
+                <div class="spec-detail__cell">
+                  <small data-en="SUBSECTIONS IN REPOSITORY" data-zh="仓库二级子目录">SUBSECTIONS IN REPOSITORY</small>
+                  <div class="subsec-list" id="spec-detail-subsecs"></div>
+                </div>
+
+                <div class="spec-detail__cell">
+                  <small data-en="REPRESENTATIVE WORKS" data-zh="代表性系统与文献">REPRESENTATIVE WORKS</small>
+                  <div class="chip-row" id="spec-detail-systems"></div>
                 </div>
               </div>
             </div>
+          </div>
+
+          <!-- 2025–2026 Publication Surge Stacked Chart -->
+          <div class="surge-card" id="surge-card">
+            <div class="surge-card__head">
+              <div>
+                <strong
+                  class="surge-card__title"
+                  data-en="Publication Trajectory across Sec 2–7 (2025 – Nov 2026)"
+                  data-zh="Sec 2–7 各技术方向月度文献增长趋势（2025 – 2026.11）"
+                  >Publication Trajectory across Sec 2–7 (2025 – Nov 2026)</strong
+                >
+                <p
+                  class="surge-card__sub"
+                  data-en="Monthly distribution of recent works in our 297-source library, illustrating the rapid late-2025 and 2026 expansion of executable state, dynamics, and neural rendering."
+                  data-zh="基于 297 篇共享主库统计的月度分布，直观呈现 2025 下半年至 2026 年在可执行状态、程序动力学与条件神经渲染上的快速爆发。"
+                >
+                  Monthly distribution of recent works in our 297-source library, illustrating the rapid late-2025 and
+                  2026 expansion of executable state, dynamics, and neural rendering.
+                </p>
+              </div>
+              <div class="surge-legend" aria-hidden="true">
+                <span><i class="s-dot s-dot--02"></i>Sec 2</span>
+                <span><i class="s-dot s-dot--03"></i>Sec 3 State</span>
+                <span><i class="s-dot s-dot--04"></i>Sec 4 Dynamics</span>
+                <span><i class="s-dot s-dot--05"></i>Sec 5 Render</span>
+                <span><i class="s-dot s-dot--06"></i>Sec 6 Loop</span>
+                <span><i class="s-dot s-dot--07"></i>Sec 7 Eval</span>
+              </div>
+            </div>
+            <div class="surge-bars" id="surge-bars" role="img" aria-label="Monthly publication stacked bar chart from 2025 to late 2026"></div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 4: DRAGGABLE BEFORE / AFTER COMPARISON (AffectUI .lp-ba Split Slider) -->
+      <!-- SECTION 4: DRAGGABLE BEFORE / AFTER COMPARISON -->
       <section class="lp-section" id="idea">
         <div class="lp-container">
           <div class="section-head">
+            <div class="sec-slate">
+              <span class="sec-slate__bar"></span>
+              <span>STEP 04 · DIAGNOSTIC PROBE</span>
+            </div>
             <h2
               class="lp-lead"
               data-en="What does code<br />actually own in a world?"
@@ -1061,22 +1313,24 @@ on_event("pull_lever_north"):
             </h2>
             <p
               class="lp-sub"
-              data-en="A rendered frame can look plausible while the next action starts from the wrong place. Drag the divider to compare pixel-only continuation with an executable program world."
-              data-zh="单帧画面可以看起来逼真合理，但下一次交互却从错误的状态出发。拖动分界滑块，对比纯像素推演与可执行程序世界。"
+              data-en="A rendered frame can look plausible while the next action starts from the wrong place. Drag the divider to compare Stage 1 pixel-only continuation with a Stage 2 executable Code World Model."
+              data-zh="单帧画面可以看起来逼真合理，但下一次交互却从错误的状态出发。拖动分界滑块，对比纯像素续写（Stage 1）与可执行代码世界模型（Stage 2）。"
             >
               A rendered frame can look plausible while the next action starts from the wrong place. Drag the divider
-              to compare pixel-only continuation with an executable program world.
+              to compare Stage 1 pixel-only continuation with a Stage 2 executable Code World Model.
             </p>
           </div>
 
           <div class="ba-wrapper">
             <div class="ba-stage" id="ba-stage" style="--split: 50%">
-              <!-- Base Right Layer: With Program World Model -->
               <div class="ba-layer ba-layer--after">
                 <div class="ba-window">
                   <div class="ba-window__top ba-window__top--after">
-                    <span class="ba-title" data-en="Executable Program World (L2 / L3)" data-zh="可执行程序世界 (L2 / L3)"
-                      >Executable Program World (L2 / L3)</span
+                    <span
+                      class="ba-title"
+                      data-en="Stage 2 · Executable Code World Model"
+                      data-zh="Stage 2 · 可执行代码世界模型"
+                      >Stage 2 · Executable Code World Model</span
                     >
                     <span class="status-chip status-chip--green" data-en="State Persisted ✓" data-zh="状态持久一致 ✓"
                       >State Persisted ✓</span
@@ -1110,16 +1364,15 @@ on_event("pull_lever_north"):
                 </div>
               </div>
 
-              <!-- Clipped Left Layer: Pixel-Only / Unverified Continuation -->
               <div class="ba-layer ba-layer--before">
                 <div class="ba-window ba-window--muted">
                   <div class="ba-window__top">
                     <div class="ba-dots"><i></i><i></i><i></i></div>
                     <span
                       class="ba-title"
-                      data-en="Plausible Pixels without Executable State"
-                      data-zh="无显式可执行状态的纯外观续写"
-                      >Plausible Pixels without Executable State</span
+                      data-en="Stage 1 · Plausible Pixels without Executable State"
+                      data-zh="Stage 1 · 无显式可执行状态的纯像素续写"
+                      >Stage 1 · Plausible Pixels without Executable State</span
                     >
                     <span class="status-chip status-chip--danger" data-en="State Drift ✕" data-zh="状态漂移 ✕"
                       >State Drift ✕</span
@@ -1153,7 +1406,6 @@ on_event("pull_lever_north"):
                 </div>
               </div>
 
-              <!-- Divider Line + Handle -->
               <div class="ba-divider" aria-hidden="true">
                 <div class="ba-knob">
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -1182,10 +1434,14 @@ on_event("pull_lever_north"):
         </div>
       </section>
 
-      <!-- SECTION 5: 3-COLUMN BENTO PRINCIPLES (AffectUI .lp-bento style) -->
+      <!-- SECTION 5: 3-COLUMN BENTO PRINCIPLES -->
       <section class="lp-section" id="principles">
         <div class="lp-container">
           <div class="section-head">
+            <div class="sec-slate">
+              <span class="sec-slate__bar"></span>
+              <span>STEP 05 · OPERATIONAL INVARIANTS</span>
+            </div>
             <h2
               class="lp-lead"
               data-en="Built around three<br />operational invariants"
@@ -1196,13 +1452,12 @@ on_event("pull_lever_north"):
           </div>
 
           <div class="bento-grid">
-            <!-- Tile 1 -->
             <article class="bento-tile">
               <div class="bento-tile__stage" aria-hidden="true">
                 <div class="bento-widget">
                   <div class="bento-widget__head">
                     <span>&gt;_ rule_check</span>
-                    <span class="mono-muted">zsh</span>
+                    <span class="mono-muted">Sec 4</span>
                   </div>
                   <div class="bento-widget__body mono-block">
                     <div><span class="mono-muted">$</span> python verify_world.py</div>
@@ -1222,13 +1477,12 @@ on_event("pull_lever_north"):
               </p>
             </article>
 
-            <!-- Tile 2 -->
             <article class="bento-tile">
               <div class="bento-tile__stage" aria-hidden="true">
                 <div class="bento-widget">
                   <div class="bento-widget__head">
                     <span>state_store.json</span>
-                    <span class="mono-muted">s_t</span>
+                    <span class="mono-muted">Sec 3</span>
                   </div>
                   <div class="bento-widget__body">
                     <div class="bento-kv">
@@ -1257,24 +1511,23 @@ on_event("pull_lever_north"):
               </p>
             </article>
 
-            <!-- Tile 3 -->
             <article class="bento-tile">
               <div class="bento-tile__stage" aria-hidden="true">
                 <div class="bento-widget">
                   <div class="bento-widget__head">
-                    <span>observation_align</span>
-                    <span class="mono-muted">P ↔ R</span>
+                    <span>proxy_and_gate</span>
+                    <span class="mono-muted">Sec 5–6</span>
                   </div>
                   <div class="bento-widget__body">
                     <div class="align-pill-row">
                       <span class="mini-tag">s<sub>t+1</sub>: open</span>
                       <span>→</span>
-                      <span class="mini-tag">render(s<sub>t+1</sub>)</span>
+                      <span class="mini-tag">Π(s<sub>t+1</sub>)</span>
                     </div>
                     <div class="align-bar">
                       <i style="width: 100%"></i>
                     </div>
-                    <small class="text-ok">readout(frame) == state.door_open</small>
+                    <small class="text-ok">gated_writeback: rule-consistent</small>
                   </div>
                 </div>
               </div>
@@ -1283,62 +1536,93 @@ on_event("pull_lever_north"):
               </h3>
               <p
                 class="bento-tile__desc"
-                data-en="Visual rendering is grounded in authoritative program state so what an agent sees matches the world it can act upon next."
-                data-zh="视觉渲染锚定于权威程序状态，使智能体所见画面与下一步可交互的真实状态严格一致。"
+                data-en="Generative rendering is conditioned on authoritative state while writeback gates prevent visual hallucinations from corrupting world facts."
+                data-zh="生成式渲染受权威状态约束，同时通过回写门控防止视觉幻觉反向污染已确定的世界事实。"
               >
-                Visual rendering is grounded in authoritative program state so what an agent sees matches the world it
-                can act upon next.
+                Generative rendering is conditioned on authoritative state while writeback gates prevent visual
+                hallucinations from corrupting world facts.
               </p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- CLOSING CTA & QUICK CLONE PILL -->
+      <!-- SECTION 6: TWO-COLUMN OPEN RESEARCH & CITATION FINALE -->
       <section class="lp-section lp-section--closing" id="closing">
         <div class="lp-container">
-          <div class="closing-card">
-            <span class="hero-pill__badge">NEXT STATE = TEST</span>
-            <h2
-              class="lp-lead"
-              data-en="Build worlds that can answer back."
-              data-zh="构建能够用执行结果回应的世界。"
-            >
-              Build worlds that can answer back.
-            </h2>
-            <p
-              class="lp-sub"
-              data-en="Start with our 265-paper Survey &amp; L0–L4 System Matrix, or follow the open-source bibliography on GitHub."
-              data-zh="浏览 265 篇综述图谱与 L0–L4 系统对比矩阵，或在 GitHub 上追踪持续更新的开源文献库。"
-            >
-              Start with our 265-paper Survey &amp; L0–L4 System Matrix, or follow the open-source bibliography on
-              GitHub.
-            </p>
+          <div class="finale-grid">
+            <div class="closing-card closing-card--left">
+              <span class="hero-pill__badge">SHARED BIBLIOGRAPHY · 297 SOURCES</span>
+              <h2
+                class="lp-lead"
+                data-en="Build worlds that can answer back."
+                data-zh="构建能够用执行结果回应的世界。"
+              >
+                Build worlds that can answer back.
+              </h2>
+              <p
+                class="lp-sub"
+                data-en="Explore the interactive Sec 2–7 Survey &amp; Atlas, or clone the structured JSON &amp; BibTeX repository."
+                data-zh="进入 Sec 2–7 综述与动态图谱子页，或直接克隆结构化 JSON 与 BibTeX 开源文献库。"
+              >
+                Explore the interactive Sec 2–7 Survey &amp; Atlas, or clone the structured JSON &amp; BibTeX
+                repository.
+              </p>
 
-            <div class="cmd-pill" role="group" aria-label="Clone catalogue repository">
-              <code id="copy-cmd-text">git clone https://github.com/FreedomIntelligence/Awesome-Code-World-Model.git</code>
-              <button class="cmd-pill__btn" id="copy-cmd-btn" type="button" aria-label="Copy command">
-                <span id="copy-cmd-label" data-en="Copy" data-zh="复制">Copy</span>
-              </button>
+              <div class="cmd-pill" role="group" aria-label="Clone catalogue repository">
+                <code id="copy-cmd-text">git clone https://github.com/FreedomIntelligence/Awesome-Code-World-Model.git</code>
+                <button class="cmd-pill__btn" id="copy-cmd-btn" type="button" aria-label="Copy command">
+                  <span id="copy-cmd-label" data-en="Copy" data-zh="复制">Copy</span>
+                </button>
+              </div>
+
+              <div class="lp-hero__actions lp-hero__actions--start">
+                <a
+                  class="btn btn--primary"
+                  href="./survey/"
+                  data-en="Open 01 · Survey &amp; Atlas →"
+                  data-zh="进入 01 · 综述与图谱 →"
+                  >Open 01 · Survey &amp; Atlas →</a
+                >
+                <a
+                  class="btn btn--secondary"
+                  href="https://github.com/FreedomIntelligence/Awesome-Code-World-Model"
+                  target="_blank"
+                  rel="noopener"
+                  data-en="Open GitHub Catalogue ↗"
+                  data-zh="访问 GitHub 开源文献库 ↗"
+                  >Open GitHub Catalogue ↗</a
+                >
+              </div>
             </div>
 
-            <div class="lp-hero__actions">
-              <a
-                class="btn btn--primary"
-                href="./survey/"
-                data-en="Open 01 · Survey &amp; Dot Atlas →"
-                data-zh="进入 01 · 综述与点阵图谱 →"
-                >Open 01 · Survey &amp; Dot Atlas →</a
+            <div class="closing-card closing-card--right">
+              <div class="cite-box__head">
+                <span class="mono-tag" data-en="CONTRIBUTE &amp; CITE" data-zh="文献贡献与引用">CONTRIBUTE &amp; CITE</span>
+                <a
+                  class="pill-control"
+                  href="https://github.com/FreedomIntelligence/Awesome-Code-World-Model/issues/new"
+                  target="_blank"
+                  rel="noopener"
+                  data-en="Submit Paper / Issue ↗"
+                  data-zh="推荐论文 / 提交 Issue ↗"
+                  >Submit Paper / Issue ↗</a
+                >
+              </div>
+              <pre class="code-box cite-pre" id="cite-bib-text"><code>@misc{awesome_code_world_models_2026,
+  title  = {Code World Models: Open Literature &amp; Research Hub},
+  author = {FreedomIntelligence and Contributors},
+  year   = {2026},
+  url    = {https://github.com/FreedomIntelligence/Awesome-Code-World-Model}
+}</code></pre>
+              <p
+                class="cite-box__note"
+                data-en="PRs, paper suggestions, mechanism corrections, and benchmark collaborations are warmly welcome in Awesome-Code-World-Model."
+                data-zh="欢迎在 Awesome-Code-World-Model 仓库提交 PR、补充新工作、修订机制记录或开展评测合作。"
               >
-              <a
-                class="btn btn--secondary"
-                href="https://github.com/FreedomIntelligence/Awesome-Code-World-Model"
-                target="_blank"
-                rel="noopener"
-                data-en="Open GitHub Catalogue ↗"
-                data-zh="访问 GitHub 开源文献库 ↗"
-                >Open GitHub Catalogue ↗</a
-              >
+                PRs, paper suggestions, mechanism corrections, and benchmark collaborations are warmly welcome in
+                Awesome-Code-World-Model.
+              </p>
             </div>
           </div>
         </div>
@@ -1363,10 +1647,10 @@ on_event("pull_lever_north"):
           </a>
           <p
             class="lp-footer__tagline"
-            data-en="Open research on executable world models, counterfactual benchmarks, and code-agent synthesis."
-            data-zh="聚焦可执行世界模型、反事实评测基准与 Code-Agent 世界构建的开放研究计划。"
+            data-en="Open research on executable world models, Sec 2–7 literature synthesis, benchmarks, and modeling methods."
+            data-zh="聚焦可执行世界模型、Sec 2–7 体系综述、评测基准与建模方法的开放研究计划。"
           >
-            Open research on executable world models, counterfactual benchmarks, and code-agent synthesis.
+            Open research on executable world models, Sec 2–7 literature synthesis, benchmarks, and modeling methods.
           </p>
           <span class="lp-footer__copy">PROGRAM WORLD MODEL · 2026</span>
         </div>
@@ -1374,15 +1658,21 @@ on_event("pull_lever_north"):
         <div class="lp-footer__cols">
           <div class="lp-footer__col">
             <strong data-en="Sub-pages" data-zh="研究子页面">Sub-pages</strong>
-            <a href="./survey/" data-en="01 · Survey &amp; Dot Atlas →" data-zh="01 · 综述与点阵图谱 →">01 · Survey &amp; Dot Atlas →</a>
-            <a href="./arena/" data-en="02 · Benchmark (In Progress) →" data-zh="02 · 评测基准（In Progress） →">02 · Benchmark (In Progress) →</a>
-            <a href="./method/" data-en="03 · Method (In Progress) →" data-zh="03 · 建模方法（In Progress） →">03 · Method (In Progress) →</a>
+            <a href="./survey/" data-en="01 · Survey &amp; Atlas (297) →" data-zh="01 · 综述与图谱 (297) →"
+              >01 · Survey &amp; Atlas (297) →</a
+            >
+            <a href="./arena/" data-en="02 · Benchmark (In Progress) →" data-zh="02 · 评测基准（In Progress） →"
+              >02 · Benchmark (In Progress) →</a
+            >
+            <a href="./method/" data-en="03 · Method (In Progress) →" data-zh="03 · 建模方法（In Progress） →"
+              >03 · Method (In Progress) →</a
+            >
           </div>
 
           <div class="lp-footer__col">
             <strong data-en="Sections" data-zh="页面导航">Sections</strong>
-            <a href="#inspector" data-en="World Inspector" data-zh="可执行闭环演示">World Inspector</a>
-            <a href="#frame" data-en="L0–L4 Spectrum" data-zh="L0–L4 范式谱系">L0–L4 Spectrum</a>
+            <a href="#inspector" data-en="Execution Sandbox" data-zh="可执行闭环沙箱">Execution Sandbox</a>
+            <a href="#frame" data-en="Sec 2–7 Architecture" data-zh="Sec 2–7 技术架构">Sec 2–7 Architecture</a>
             <a href="#idea" data-en="Pixel vs. Program" data-zh="像素与程序对比">Pixel vs. Program</a>
             <a href="#principles" data-en="Core Invariants" data-zh="核心不变量">Core Invariants</a>
           </div>
@@ -1411,6 +1701,7 @@ on_event("pull_lever_north"):
       </div>
     </footer>
 
+    <script src="survey/data.js"></script>
     <script src="shared/shell.js"></script>
     <script src="script.js"></script>
   </body>

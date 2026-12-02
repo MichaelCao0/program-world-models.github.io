@@ -1,38 +1,67 @@
-/* Interactive Logic & Survey Data for Code World Models Survey */
+/* Interactive Logic & Survey Data for Code World Models Survey (Three-Stage Evolution & Sec 2–7 Architecture) */
 (function () {
   'use strict';
 
-  const DATA = window.CWM_DATA || { total_sources: 0, literature_cutoff: '', sections: [], papers: [], section_counts: {}, group_counts: {} };
+  const DATA = window.CWM_DATA || {
+    total_sources: 0,
+    repo_organized_count: 0,
+    literature_cutoff: '',
+    sections: [],
+    papers: [],
+    section_counts: {},
+    group_counts: {},
+    part_counts: {},
+    eval_tier_counts: {},
+    survey_parts: [],
+    mechanism_systems: [],
+  };
   const EXTRA = window.CWM_EXTRA || { extra_refs: [], system_matrix: [] };
-  const EXTRA_REFS = Array.isArray(EXTRA.extra_refs) ? EXTRA.extra_refs : [];
   const SYSTEM_MATRIX = Array.isArray(EXTRA.system_matrix) ? EXTRA.system_matrix : [];
-  const ALL_PAPERS = [...DATA.papers, ...EXTRA_REFS];
-  const TOTAL_SURVEY_WORKS = ALL_PAPERS.length;
+
+  // Deduplicate any optional extra_refs against DATA.papers
+  const existingIds = new Set((DATA.papers || []).map((p) => p.id));
+  const EXTRA_REFS = (Array.isArray(EXTRA.extra_refs) ? EXTRA.extra_refs : []).filter((r) => !existingIds.has(r.id));
+  const ALL_PAPERS = [...(DATA.papers || []), ...EXTRA_REFS];
+  const ORGANIZED_PAPERS = ALL_PAPERS.filter((p) => p.in_repo_parts);
+  const TOTAL_SOURCES = ALL_PAPERS.length;
+  const ORGANIZED_COUNT = DATA.repo_organized_count || ORGANIZED_PAPERS.length;
   const PAPERS_BY_ID = Object.fromEntries(ALL_PAPERS.map((p) => [p.id, p]));
+  const SURVEY_PARTS_BY_ID = Object.fromEntries((DATA.survey_parts || []).map((sp) => [sp.id, sp]));
   const SHELL = window.PWM_SHELL || null;
 
+  function normalizePartParam(raw) {
+    const s = String(raw || '').trim().toLowerCase();
+    if (!s) return null;
+    const m = s.match(/^(?:sec[-_]?)?0?([2-7])$/);
+    return m ? `0${m[1]}` : null;
+  }
+
+  function normalizeStageParam(raw) {
+    const s = String(raw || '').trim().toLowerCase().replace(/[\s_-]+/g, '');
+    const map = {
+      all: 'all',
+      stage1: 'Stage 1',
+      stage2: 'Stage 2',
+      stage3: 'Stage 3',
+      evaluation: 'Evaluation',
+      eval: 'Evaluation',
+      survey: 'Survey',
+    };
+    return map[s] || null;
+  }
+
+  function normalizeTierParam(raw) {
+    const s = String(raw || '').trim().toUpperCase();
+    return ['B1', 'B2', 'B3', 'B4'].includes(s) ? s : null;
+  }
+
   const URL_PARAMS = new URLSearchParams(window.location.search);
-  const VALID_LAYERS = new Set(['L0', 'L1', 'L2', 'L3', 'L4']);
-  const RAW_LAYER = (URL_PARAMS.get('layer') || '').trim().toUpperCase();
-  const VALID_SECTIONS = new Set(['all', 'worldcoder', 'code_as_world', 'vibeworlding', 'gui', 'benchmark', 'comparator', 'survey', 'survey_ref']);
-  const VALID_PARADIGMS = new Map([
-    ['all', 'all'],
-    ['l0', 'L0'],
-    ['l1', 'L1'],
-    ['l2', 'L2'],
-    ['l3', 'L3'],
-    ['l4', 'L4'],
-    ['unlabeled', 'Unlabeled'],
-    ['context', 'Context'],
-    ['eval-l2', 'Eval-L2'],
-    ['eval-l4', 'Eval-L4'],
-    ['gui', 'GUI'],
-  ]);
-  const EXTRA_ONLY_PARADIGMS = new Set(['L0', 'L1', 'L4', 'Unlabeled', 'Context']);
+  const VALID_SECTIONS = new Set(['all', 'worldcoder', 'code_as_world', 'vibeworlding', 'gui', 'benchmark', 'comparator', 'survey']);
+  const RAW_PART = normalizePartParam(URL_PARAMS.get('part')) || normalizePartParam(URL_PARAMS.get('layer')) || normalizePartParam(URL_PARAMS.get('sec'));
   const RAW_SEC = (URL_PARAMS.get('sec') || '').trim().toLowerCase();
-  const RAW_PAR = (URL_PARAMS.get('par') || '').trim().toLowerCase();
+  const RAW_STAGE = normalizeStageParam(URL_PARAMS.get('stage')) || normalizeStageParam(URL_PARAMS.get('par'));
+  const RAW_TIER = normalizeTierParam(URL_PARAMS.get('tier'));
   const RAW_SCOPE = (URL_PARAMS.get('scope') || '').trim().toLowerCase();
-  const INIT_PAR = VALID_PARADIGMS.get(RAW_PAR) || 'all';
 
   const STATE = {
     lang: SHELL
@@ -42,19 +71,21 @@
       ? SHELL.theme
       : (URL_PARAMS.get('theme') === 'dark' ? 'dark' : URL_PARAMS.get('theme') === 'light' ? 'light' : (localStorage.getItem('pwm-theme') || localStorage.getItem('cwm_theme') || 'light')),
     style: localStorage.getItem('cwm_style') === 'classic' ? 'classic' : 'clean',
-    activeLayer: VALID_LAYERS.has(RAW_LAYER) ? RAW_LAYER : 'L2',
+    activeLayer: RAW_PART || '04',
     activeCase: 'caseA',
     activeFrameworkTab: 'obs',
-    openChapter: 2,
+    openChapter: 1,
     matrixFilter: 'all',
     matrixQuery: '',
-    corpusScope: (RAW_SCOPE === 'all' || RAW_SEC === 'survey_ref' || EXTRA_ONLY_PARADIGMS.has(INIT_PAR)) ? 'all' : 'core',
+    corpusScope: (RAW_SCOPE === 'organized' || RAW_SCOPE === 'mapped') ? 'organized' : 'all',
     viewMode: 'cards',
     sort: 'newest',
     search: URL_PARAMS.get('q') || '',
+    partFilter: RAW_TIER ? '07' : (URL_PARAMS.has('part') || normalizePartParam(RAW_SEC) ? (RAW_PART || 'all') : 'all'),
+    evalTierFilter: RAW_TIER || 'all',
+    stageFilter: RAW_STAGE || 'all',
     sectionFilter: VALID_SECTIONS.has(RAW_SEC) ? RAW_SEC : 'all',
     benchmarkSubFilter: 'all',
-    paradigmFilter: INIT_PAR,
     roleFilter: 'all',
     depthFilter: 'all',
     yearFilter: 'all',
@@ -67,44 +98,44 @@
       style_prefix: 'Style:',
       download_bib: 'Download BibTeX',
       atlas_by_family: 'By Family',
-      atlas_by_paradigm: 'By L0–L4',
+      atlas_by_paradigm: 'By Sec 2–7',
       atlas_replay: 'Replay',
-      heroPillText: 'Executable Dynamics · Persistent Worlds · Renderable Observations →',
+      heroPillText: 'Executable State · Authoritative Dynamics · Neural Rendering →',
       heroTitle: 'Worlds written as executable code.',
-      heroSub: `Uniting model-based agents that induce programs for planning with generative visual worlds driven by authoritative code state—organized across a 5-layer transition spectrum and ${DATA.total_sources} verified sources.`,
-      heroPrimaryCta: `Browse ${DATA.total_sources} papers`,
-      heroSecondaryCta: 'L0–L4 System Matrix',
-      stat_sources: 'Curated sources',
-      stat_paradigms: 'Transition paradigms',
-      stat_families: 'Core families + suites',
+      heroSub: `Tracing the three-stage evolution from end-to-end video prediction (Stage 1) to Code World Models (Stage 2) and native 3D/4D + neural cooperation (Stage 3)—organized across six technical parts (Sec 2–7) and ${TOTAL_SOURCES} verified sources.`,
+      heroPrimaryCta: `Browse ${TOTAL_SOURCES} sources`,
+      heroSecondaryCta: 'Code WM Mechanism Matrix',
+      stat_sources: 'Shared library sources',
+      stat_paradigms: `6 parts · ${ORGANIZED_COUNT} mapped`,
+      stat_families: 'Evolution framework',
       stat_cutoff: 'Literature cutoff',
-      pEyebrow: 'Survey Section 3 · Five Transition Paradigms',
-      pTitle: 'One question sorts every simulator',
-      pDesc: 'When an agent acts, which component computes the next state s_{t+1}, and where do its rules come from? From hand-authored engines (L0) to fully learned dynamics (L4), each paradigm trades off verifiability, authoring cost, and open-world coverage.',
-      axisLeft: '← Hand-authored rules · Exact verification',
-      axisRight: 'Learned dynamics · Open visual coverage →',
-      cEyebrow: 'Survey Section 2 · Running Diagnostic Cases',
+      pEyebrow: 'Survey Framework · Three-Stage Evolution & Sec 2–7 Architecture',
+      pTitle: 'Six technical questions that dissect a world engine',
+      pDesc: 'Sec 2 establishes the three-stage paradigm evolution and two-timescale loop; Sec 3–6 dissect persistent state substrates, authoritative dynamics, neural rendering interfaces, and closed-loop writeback; Sec 7 audits evaluation across B1–B4.',
+      axisLeft: '← Sec 2–4 · Foundations, Persistent State & Authoritative Execution',
+      axisRight: 'Sec 5–7 · Conditioning, Closed-Loop Feedback & B1–B4 Evaluation →',
+      cEyebrow: 'Sec 2.1 Behavioral Probes · Stage 1 vs. Stage 2',
       cTitle: 'Same intervention, executable difference',
-      cDesc: 'Drag the divider to compare pure pixel-space rollout (L4) against authoritative programmatic state + conditional rendering (L2/L3) across our survey’s diagnostic scenarios.',
-      cmpLeftBadge: 'L4 · Frame-Only Video Prediction',
+      cDesc: 'Drag the divider to compare observation-history video prediction (Stage 1) against authoritative programmatic state + conditional rendering (Stage 2 Code World Models) across behavioral probes.',
+      cmpLeftBadge: 'Stage 1 · Observation-History Video WM',
       cmpHint: '← Drag handle to compare →',
-      cmpRightBadge: 'L2 / L3 · Code World Model',
-      fEyebrow: 'Catalogue Organization · Zooming into L2 & L3',
+      cmpRightBadge: 'Stage 2 · Code World Model',
+      fEyebrow: `Secondary Library Facet · Substrate Axis Across ${TOTAL_SOURCES} Sources`,
       fTitle: 'How much of the world code carries',
-      fDesc: `Within code-grounded world models, our ${DATA.total_sources}-paper collection splits into three primary families along a single axis—from pure state dynamics to whitebox-conditioned neural rendering to complete 3D worlds in code.`,
-      oEyebrow: 'Survey Architecture · Sections 5, 7 & Manuscript Map',
-      oTitle: 'Observation contracts & evidence obligations',
-      oDesc: 'Inspect how upstream state compiles into visual conditioning interfaces, what each benchmark obligation does (and does not) establish, and the 9-chapter survey blueprint.',
-      mEyebrow: 'Cross-Paradigm Synthesis · L0–L4 Master Matrix',
-      mTitle: 'Compare representative systems across L0–L4',
-      mDesc: 'Filter across hand-written engines (L0), direct LLM predictors (L1), agent-built code world models (L2), shared code+learned dynamics (L3), learned neural world models (L4), and real-time streaming systems. Click any system to inspect its record and BibTeX.',
-      matrixSearchPlaceholder: 'Search system, executor, state, Π(s_t), feedback...',
-      libEyebrow: 'Unified Literature Hub · Core Catalogue + L0–L4 References',
-      libTitle: `Explore all ${DATA.total_sources} core sources (${TOTAL_SURVEY_WORKS} survey works)`,
-      libDesc: 'Search across all L0–L4 paradigms, 3 code-substrate families, benchmarks, GUI worlds, and full-survey comparators.',
-      masterSearchPlaceholder: `Master search across L0–L4 systems, ${DATA.total_sources} core papers + ${EXTRA_REFS.length} survey comparators, authors, arXiv IDs, tags...`,
-      scopeCoreLabel: `Core (${DATA.total_sources})`,
-      scopeAllLabel: `All L0–L4 (${TOTAL_SURVEY_WORKS})`,
+      fDesc: `Alongside the Sec 2–7 functional breakdown, every paper in our ${TOTAL_SOURCES}-source bibliography is indexed by its primary substrate role—three mutually exclusive code-world families plus GUI worlds, benchmarks, comparators, and adjacent surveys.`,
+      oEyebrow: 'Technical Synthesis · Sec 5–6 Interfaces, Sec 7 B1–B4 & Sec 1–10 Outline',
+      oTitle: 'Conditioning interfaces, B1–B4 hierarchy & manuscript map',
+      oDesc: 'Inspect how world state compiles into rendering signals and gated feedback (Sec 5–6), how benchmarks divide across B1–B4 and five evidence obligations (Sec 7), and the 10-chapter survey blueprint.',
+      mEyebrow: 'Mechanism Audit · Sec 3–6 System Matrix',
+      mTitle: 'Compare representative systems across Sec 3–6 & Stages 1–3',
+      mDesc: 'Side-by-side comparison of audited Code World Model exemplars (CWM, PWM, State World Models, Oneira, WorldRuler, Matrix-Game 4.0), Stage 2/3 component systems, and Stage 1 video world model baselines. Click any system to inspect its record and BibTeX.',
+      matrixSearchPlaceholder: 'Search system, Sec 3 state, Sec 4 dynamics, Sec 5 rendering, Sec 6 loop...',
+      libEyebrow: `Unified Shared Bibliography · Sec 2–7 Parts + Full ${TOTAL_SOURCES}-Source Library`,
+      libTitle: `Explore all ${TOTAL_SOURCES} verified sources (${ORGANIZED_COUNT} in Sec 2–7)`,
+      libDesc: 'Filter across Sec 2–7 repository parts, B1–B4 evaluation tiers, Stages 1–3, and code-substrate families.',
+      masterSearchPlaceholder: `Master search across ${TOTAL_SOURCES} verified sources, Sec 2–7 parts, B1–B4 benchmarks, authors, arXiv IDs, tags...`,
+      scopeCoreLabel: `Full Library (${TOTAL_SOURCES})`,
+      scopeAllLabel: `Sec 2–7 Mapped (${ORGANIZED_COUNT})`,
       reset_filters: 'Reset filters',
       export_bibtex: 'Export filtered BibTeX',
       sort_newest: 'Newest first',
@@ -113,51 +144,51 @@
       view_cards: 'Cards',
       view_table: 'Table',
       searchPlaceholder: 'Filter title, alias, author, tag...',
-      cmdPlaceholder: `Jump to L0–L4 paradigm, system matrix, or search ${TOTAL_SURVEY_WORKS} works...`,
+      cmdPlaceholder: `Jump to Sec 2–7 part, mechanism matrix, or search ${TOTAL_SOURCES} sources...`,
     },
     zh: {
       search_short: '检索...',
       style_prefix: '风格:',
       download_bib: '下载全部 BibTeX',
-      atlas_by_family: '按三类主线',
-      atlas_by_paradigm: '按 L0–L4',
+      atlas_by_family: '按载体主线',
+      atlas_by_paradigm: '按 Sec 2–7',
       atlas_replay: '重播',
-      heroPillText: '可执行动力学 · 持久状态世界 · 可渲染视觉观测 →',
+      heroPillText: '可执行状态载体 · 权威动力学推进 · 条件神经渲染 →',
       heroTitle: '以可执行代码构建交互世界。',
-      heroSub: `汇合“面向规划的程序归纳智能体”与“由权威代码状态驱动的生成式视觉世界”两大脉络——围绕 L0–L4 五层状态转移范式与三类代码载体框架，系统梳理 ${DATA.total_sources} 篇核实文献。`,
-      heroPrimaryCta: `浏览 ${DATA.total_sources} 篇文献`,
-      heroSecondaryCta: 'L0–L4 系统总表',
-      stat_sources: '核实文献记录',
-      stat_paradigms: '状态转移范式',
-      stat_families: '核心主线 + 外围分组',
+      heroSub: `沿着“端到端视频预测（Stage 1）→ 代码世界模型（Stage 2 核心聚焦）→ 原生 3D/4D 与神经协同（Stage 3 目标方向）”三阶段演化脉络，按 Sec 2–7 六大技术模块系统组织 ${TOTAL_SOURCES} 篇核实文献（其中 ${ORGANIZED_COUNT} 篇纳入正文模块对比）。`,
+      heroPrimaryCta: `浏览 ${TOTAL_SOURCES} 篇文献`,
+      heroSecondaryCta: 'Code WM 机制矩阵',
+      stat_sources: '统一文献库来源',
+      stat_paradigms: `六大模块 · ${ORGANIZED_COUNT} 篇归档`,
+      stat_families: '三阶段演化框架',
       stat_cutoff: '文献截止日期',
-      pEyebrow: '综述第 3 章 · 五层状态转移范式',
-      pTitle: '一个核心问题厘清五层模拟器谱系',
-      pDesc: '当智能体采取动作时，由哪个组件计算下一状态 s_{t+1}，其规则又从何而来？从手写物理引擎（L0）到纯学习神经动力学（L4），五层范式并非高低排名，而是可验证性、构建成本与开放视觉覆盖面之间的权衡。',
-      axisLeft: '← 人工编写确定性规则 · 强可验证',
-      axisRight: '神经网络学习动力学 · 开放视觉覆盖 →',
-      cEyebrow: '综述第 2 章 · 贯穿式诊断案例',
-      cTitle: '同一交互动作，可执行的本质差异',
-      cDesc: '拖动中间滑块，直观对比纯像素视频推演（L4）与“权威代码状态 + 条件神经渲染”（L2/L3）在穿墙约束、跨遮挡持久性与运行时改规则上的行为差异。',
-      cmpLeftBadge: 'L4 · 纯帧空间视频预测',
+      pEyebrow: '综述主框架 · 三阶段演化与 Sec 2–7 六大技术模块',
+      pTitle: '六个核心问题拆解交互式世界引擎',
+      pDesc: 'Sec 2 建立三阶段演化叙事与双时间尺度引擎形式化；Sec 3–6 逐层剖析持久状态载体、权威动力学执行、生成式神经渲染与闭环回写门控；Sec 7 按 B1–B4 审视评测体系。',
+      axisLeft: '← Sec 2–4 · 基础形式化、持久状态载体与权威规则执行',
+      axisRight: 'Sec 5–7 · 条件神经渲染、闭环回写门控与 B1–B4 评测 →',
+      cEyebrow: 'Sec 2.1 行为探针 · Stage 1 与 Stage 2 对照',
+      cTitle: '同一交互干预，可执行的本质差异',
+      cDesc: '拖动中间滑块，直观对比依赖帧历史的视频世界模型（Stage 1）与“权威程序状态 + 条件神经渲染”（Stage 2 代码世界模型）在碰撞不变量、跨视野持久性与在线规则编辑上的差异。',
+      cmpLeftBadge: 'Stage 1 · 帧历史视频世界模型',
       cmpHint: '← 左右拖动滑块对比 →',
-      cmpRightBadge: 'L2 / L3 · 代码世界模型',
-      fEyebrow: '文献目录主轴 · 聚焦 L2 与 L3 内部结构',
+      cmpRightBadge: 'Stage 2 · 代码世界模型',
+      fEyebrow: `辅助文献分面 · ${TOTAL_SOURCES} 篇共享书目的代码承载轴`,
       fTitle: '可执行代码承担了世界的多少部分',
-      fDesc: `在代码世界模型内部，${DATA.total_sources} 篇文献沿单一主轴划分为三类主线：纯状态程序化动力学、白模/Proxy + 生成式渲染、以及完整 3D 世界代码构建。`,
-      oEyebrow: '综述核心图表 · 第 5 章观测契约、第 7 章评测义务与章节蓝图',
-      oTitle: '观测条件接口与评测证据链',
-      oDesc: '对比上游状态如何编译为视觉渲染条件（表 1 三种反馈机制）、五项评测义务各自能证明与不能证明的边界（表 2），以及 9 章综述全文结构。',
-      mEyebrow: '跨范式全景对比 · L0–L4 代表系统矩阵',
-      mTitle: '一表横跨 L0–L4 全谱系代表系统',
-      mDesc: '支持按手写引擎（L0）、提示词直推（L1）、代码世界模型（L2）、共享状态写回（L3）、纯学习神经世界模型（L4）及实时流式系统快速筛选；点击任意系统即可查看详情与复制 BibTeX。',
-      matrixSearchPlaceholder: '检索系统名、执行器、权威状态、条件接口 Π(s_t) 或反馈路径...',
-      libEyebrow: '统一文献检索台 · 核心目录 + L0–L4 综述全谱系引用',
-      libTitle: `全量交互检索（${DATA.total_sources} 篇核心 + ${EXTRA_REFS.length} 篇 L0–L4 对照）`,
-      libDesc: '支持一键切换核心目录或综述全量引用，按 L0–L4 五层范式、三类主线、评测靶点与代码职责联合检索并导出 BibTeX。',
-      masterSearchPlaceholder: `总检索：输入 L0–L4 任意系统、标题、别名、作者、arXiv 编号或标签（共 ${TOTAL_SURVEY_WORKS} 篇）...`,
-      scopeCoreLabel: `核心目录 (${DATA.total_sources})`,
-      scopeAllLabel: `全谱系 L0–L4 (${TOTAL_SURVEY_WORKS})`,
+      fDesc: `除 Sec 2–7 功能模块组织外，全部 ${TOTAL_SOURCES} 篇文献同时按代码承载角色建立互斥索引——涵盖三类代码世界主线及 GUI 世界、评测基准、跨阶段对照与相邻综述。`,
+      oEyebrow: '技术专题对照 · Sec 5–6 接口回写、Sec 7 B1–B4 层级与 Sec 1–10 全文蓝图',
+      oTitle: '渲染回写契约、B1–B4 评测层级与十章结构',
+      oDesc: '深入查看上游世界状态如何编译为视觉渲染条件与门控回写（Sec 5–6）、评测基准如何按 B1–B4 与五项证据义务分层（Sec 7），以及十章综述全文蓝图。',
+      mEyebrow: '机制深读对照 · Sec 3–6 代表系统矩阵',
+      mTitle: '跨 Sec 3–6 四层机制与三阶段代表系统总表',
+      mDesc: '并列展示经定向正文核查的 6 个 Code WM 核心样例（CWM、PWM、State World Models、Oneira、WorldRuler、Matrix-Game 4.0）、Stage 2/3 关键系统与 Stage 1 对照基线；点击任意系统即可查看记录与复制 BibTeX。',
+      matrixSearchPlaceholder: '检索系统名、Sec 3 状态载体、Sec 4 执行机制、Sec 5 渲染接口或 Sec 6 闭环...',
+      libEyebrow: `统一共享文献库 · Sec 2–7 模块归档 + ${TOTAL_SOURCES} 篇全量检索`,
+      libTitle: `交互式检索全部 ${TOTAL_SOURCES} 篇核实来源（Sec 2–7 归档 ${ORGANIZED_COUNT} 篇）`,
+      libDesc: '支持按 Sec 2–7 仓库模块、B1–B4 评测层级、Stage 1–3 演化阶段、三类代码载体与核查深度联合筛选并导出 BibTeX。',
+      masterSearchPlaceholder: `总检索：输入系统名、标题、别名、作者、arXiv 编号或标签（共 ${TOTAL_SOURCES} 篇核实文献）...`,
+      scopeCoreLabel: `全量文献库 (${TOTAL_SOURCES})`,
+      scopeAllLabel: `Sec 2–7 归档 (${ORGANIZED_COUNT})`,
       reset_filters: '重置筛选',
       export_bibtex: '导出当前筛选 BibTeX',
       sort_newest: '按日期最新排序',
@@ -166,349 +197,425 @@
       view_cards: '卡片视图',
       view_table: '紧凑表格',
       searchPlaceholder: '搜索标题、方法别名、作者、标签...',
-      cmdPlaceholder: `跳转 L0–L4 范式、系统矩阵或检索 ${TOTAL_SURVEY_WORKS} 篇工作...`,
+      cmdPlaceholder: `跳转 Sec 2–7 模块、系统机制矩阵或检索 ${TOTAL_SOURCES} 篇文献...`,
     },
   };
 
-  // 5-Layer Transition Paradigms (Verbatim fidelity to Overleaf sections/03-paradigms.tex)
-  const PARADIGMS = [
+  const STAGE_EVOLUTION = [
     {
-      id: 'L0',
-      core: false,
-      name_en: 'Hand-written engines',
-      name_zh: '手写游戏与物理引擎',
-      mini_en: 'Human-authored physics & game rules',
-      mini_zh: '人工预先编写的物理定律与游戏逻辑',
-      summary_en: 'Game and physics engines execute rules authored by humans in advance. They are exact, repeatable, fast, and enforce constraints reliably—their limitation is that every object and rule must be hand-engineered, so they cannot induce how an unfamiliar environment works.',
-      summary_zh: '游戏与物理引擎运行人工预先编写好的确定性规则。它们精确、可复现、速度快且严格执行几何/物理约束；局限在于每个实体和交互规则都需手工建模，无法自主学习未知环境的运行规律。',
-      executor_en: 'Deterministic C++/physics runtime',
-      executor_zh: '确定性游戏/物理引擎运行时',
-      rule_source_en: 'Authored in advance by human engineers',
-      rule_source_zh: '由人类工程师预先手工编写',
-      state_en: 'Explicit engine scene graph & rigid-body state',
-      state_zh: '显式引擎场景图与刚体状态',
-      boundary_en: 'If a coding agent writes or edits the scene/simulator automatically, it moves from L0 to L2.',
-      boundary_zh: '一旦由编码智能体根据指令或观测自动编写/修改模拟程序，即从 L0 进入 L2。',
-      case_en: 'Case A (Wall): Character stops cleanly at the wall every step. Case B (Boulder): Contact impulse & resting pose follow exact solver equations, but novel materials must be coded manually.',
-      case_zh: '案例 A（墙壁）：角色每一步都严格停在墙前绝不穿模。案例 B（推石）：碰撞冲量与静止位置严格遵循物理求解器，但未预先建模的新交互无法自动泛化。',
-      pipe: ['(s_t, a_t)', 'Human Rules', 'Engine Step', 's_{t+1}', 'Raster / Shader'],
-      highlightIdx: 2,
-      metrics: [98, 8, 98, 35, 96],
-      anchors: [
-        { label: 'MuJoCo', id: 'ref_todorov2012mujoco' },
-        { label: 'Unity', id: 'ref_juliani2018unity' },
-        { label: 'Isaac Gym', id: 'ref_makoviychuk2021isaacgym' },
-        { label: 'DOOM Engine', id: 'ref_kempka2016vizdoom' },
-      ],
+      id: 'Stage 1',
+      badge: 'Stage 1 · Background & Comparisons',
+      badge_zh: 'Stage 1 · 背景与对照基线',
+      focus: false,
+      title_en: 'End-to-End Video World Models',
+      title_zh: '端到端视频世界模型',
+      desc_en: 'What can observation history alone preserve and predict? Strong open-domain visual priors, but fragile off-screen persistence and uneditable latent rules.',
+      desc_zh: '仅凭帧历史与潜状态能保留和预测什么？具备强开放视觉生成先验，但视野外实体易漂移、离散规则难以精确审计或局部编辑。',
     },
     {
-      id: 'L1',
-      core: false,
-      name_en: 'LLM predicting next state',
-      name_zh: '语言模型直接预测下一状态',
-      mini_en: 'Prompted symbolic transition, no code runtime',
-      mini_zh: '提示词直接生成下一状态，无中间可执行程序',
-      summary_en: 'A language model receives a text or JSON description of (s_t, a_t) and directly writes the next state s_{t+1} with no executable program in between. Highly flexible with minimal engineering for open-ended text worlds, but requires an LLM call every step and accumulates arithmetic, spatial, and causal drift over long horizons.',
-      summary_zh: '语言模型接收当前状态与动作的文本或 JSON 描述，直接输出下一状态 s_{t+1}，中间没有任何可执行程序。无需复杂工程即可适配开放文本世界，但每一步演化都需调用大模型，且长程计数、空间关系与因果链极易累积漂移。',
-      executor_en: 'Autoregressive LLM token decoding per step',
-      executor_zh: '每步直接通过 LLM 采样解码输出状态',
-      rule_source_en: 'Pretrained LLM world knowledge + prompt context',
-      rule_source_zh: '大模型预训练常识与上下文提示',
-      state_en: 'Textual or JSON symbolic state buffer',
-      state_zh: '文本或 JSON 符号状态缓冲区',
-      boundary_en: 'Separated from L4 by its prompted symbolic-state interface rather than learned latent/frame weights.',
-      boundary_zh: '与 L4 的核心区别在于接口：L1 是在符号/文本状态上做提示推理，而非训练端到端状态转移网络。',
-      case_en: 'Case A (Wall): Often respects semantic rules initially, but coordinate arithmetic drifts across 20+ steps. Case B (Boulder): Qualitative effects described plausibly, metric geometry ungrounded.',
-      case_zh: '案例 A（墙壁）：短程能理解“墙不可穿过”的语义，但多步坐标加减易出错。案例 B（推石）：能写出定性后果描述，缺乏精确几何与动量守恒约束。',
-      pipe: ['(s_t, a_t)', 'Prompt Context', 'LLM Call', 'JSON s_{t+1}', 'Text / UI'],
-      highlightIdx: 2,
-      metrics: [38, 88, 45, 30, 22],
-      anchors: [
-        { label: 'RAP', id: 'ref_hao2023rap' },
-        { label: 'ByteSized32-State-Prediction', id: 'ref_wang2024bytesized32' },
-        { label: 'GlobeBench (Eval)', id: '2610.22708' },
-      ],
+      id: 'Stage 2',
+      badge: 'Stage 2 · Primary Survey Focus',
+      badge_zh: 'Stage 2 · 本综述核心聚焦',
+      focus: true,
+      title_en: 'Code World Models',
+      title_zh: '代码世界模型（Code World Models）',
+      desc_en: 'How do executable state substrates and rule runtimes connect to generative neural rendering and gated closed-loop feedback across Sec 3–6?',
+      desc_zh: '可执行状态载体与规则运行时如何连接生成式神经渲染与门控回写闭环（Sec 3–6 四大技术模块核心研究对象）？',
     },
     {
-      id: 'L2',
-      core: true,
-      name_en: 'Agent-built code world models',
-      name_zh: '智能体构建的代码世界模型',
-      mini_en: 'Synthesized world program + deterministic executor',
-      mini_zh: '自动合成世界程序 + 执行器权威推演（综述核心）',
-      summary_en: 'The core subject of this survey. An LLM, coding agent, or program-induction loop writes an executable world program (from specifications, trajectories, or active exploration), and an executor runs it to compute s_{t+1}. Adding a neural video renderer on top stays L2 whenever the program alone decides s_{t+1} and the video model only renders it.',
-      summary_zh: '本综述最核心的研究对象。由 LLM、编码智能体或程序归纳算法从文本规格、历史轨迹或交互探索中自动写出可执行世界程序，交由执行器算出每一帧新状态 s_{t+1}。即使上层叠加神经视频渲染器，只要程序单独决定下一状态、视频模型只负责绘制画面，系统仍属于 L2。',
-      executor_en: 'Python / DSL / Physics / Whitebox runtime',
-      executor_zh: 'Python / 领域 DSL / 物理或白模沙箱执行器',
-      rule_source_en: 'Induced from interaction/video or synthesized from specs by coding agents',
-      rule_source_zh: '编码智能体从交互轨迹归纳或从多模态规格合成',
-      state_en: 'Authoritative programmatic variables, entities & 3D proxies',
-      state_zh: '权威程序变量、持久实体账本与 3D 几何代理',
-      boundary_en: 'One-way neural video rendering (o_t = R_θ(Π(s_t, v_t))) remains L2 because rendering errors cannot mutate state.',
-      boundary_zh: '单向神经渲染（o_t = R_θ(Π(s_t, v_t))）仍属 L2，因为渲染误差不会反向篡改程序持有的权威状态。',
-      case_en: 'Case A (Wall): Synthesized collision check blocks wall penetration across arbitrary horizons. Case B (Boulder): Displaced boulder coordinates persist in program memory across camera turns and drive consistent re-rendering.',
-      case_zh: '案例 A（墙壁）：合成的碰撞逻辑在任意长步数内严格阻挡穿墙。案例 B（推石）：巨石位移后的精确三维坐标持久保存在程序状态中，相机移开再回看依然原位重现。',
-      pipe: ['(s_t, a_t)', 'Agent-Synthesized Code', 'Executor F', 'Authoritative s_{t+1}', 'Π(s) → R_θ'],
-      highlightIdx: 1,
-      metrics: [92, 80, 95, 84, 86],
+      id: 'Stage 3',
+      badge: 'Stage 3 · Target Direction',
+      badge_zh: 'Stage 3 · 目标演进方向',
+      focus: false,
+      title_en: 'Native 3D/4D + Neural Cooperation',
+      title_zh: '原生 3D/4D 表示与神经协同架构',
+      desc_en: 'How can native 3D/4D spatial memory, learned physical dynamics, neural rendering, and semantic controllers cooperate? Tracks maturing components without overclaiming solved integration.',
+      desc_zh: '原生 3D/4D 空间记忆、学习型物理动力学、神经渲染与高层语义控制如何协同？追踪日趋成熟的组件与早期原型，不夸大端到端完备性。',
+    },
+  ];
+
+  // Canonical Sec 2 – Sec 7 Technical Parts (aligned 1-to-1 with Awesome-Code-World-Model reading-view.json)
+  const PARTS_META = [
+    {
+      id: '02',
+      code: 'Sec 2',
+      core: false,
+      name_en: 'Foundations & Paradigm Evolution',
+      name_zh: '基础与范式演化',
+      mini_en: 'Behavioral probes, Stage 1→2→3 & two-timescale loop',
+      mini_zh: '行为探针、三阶段演化与双时间尺度形式化',
+      summary_en: 'Defines state s_t, transition execution F, conditioning projection Π, and behavioral probes (wall invariants, revisit persistence, counterfactual rule edits), situating Stage 2 Code World Models between Stage 1 video predictors and Stage 3 spatial-neural designs under a fast-tick / slow-edit two-timescale formulation.',
+      summary_zh: '界定世界状态、转移执行、条件投影与行为探针（碰撞不变量、跨视野重访、反事实规则干预），在双时间尺度引擎形式化下串联 Stage 1 端到端视频模型、Stage 2 代码世界模型与 Stage 3 原生空间—神经协同组件。',
+      pipe: ['Behavioral Probes', 'Stage 1 Video', 'Stage 2 Code WM', 'Stage 3 3D/4D', 'Fast/Slow Loop'],
+      highlightIdx: 2,
+      metrics: [88, 92, 80, 84, 78],
+      probe_en: 'Establishes why single-shot clip realism does not imply persistent state ownership or lawful counterfactual intervention.',
+      probe_zh: '阐明为何单段视频逼真度不等于跨视野持久状态持有能力或反事实规则可控性。',
       anchors: [
-        { label: 'WorldCoder', id: '2402.12275' },
-        { label: 'GIF-MCTS', id: '2405.15383' },
-        { label: 'Twin', id: '2608.14490' },
-        { label: 'Code World Model', id: '2608.25927' },
+        { label: 'Code World Model (CWM)', id: '2608.25927' },
         { label: 'Programmable WM', id: '2609.10540' },
         { label: 'State World Models', id: '2610.26811' },
-        { label: 'AgentGarten', id: '2610.12374' },
-        { label: 'Zing-1.0', id: '2611.27336' },
-        { label: 'VibeWorlding', id: '2608.15265' },
+        { label: 'WorldCoder', id: '2402.12275' },
+        { label: 'Matrix-Game 4.0', id: '2610.27999' },
+        { label: 'GameNGen (Stage 1)', id: '2408.14837' },
+        { label: 'Genie (Stage 1)', id: '2402.15391' },
       ],
     },
     {
-      id: 'L3',
+      id: '03',
+      code: 'Sec 3',
       core: true,
-      name_en: 'Shared code + learned dynamics',
-      name_zh: '代码与学习模型共享动力学',
-      mini_en: 'Co-governed s_{t+1} with persistent state writeback',
-      mini_zh: '代码与神经模型共同演化状态并持久写回（核心前沿）',
-      summary_en: 'A system belongs to L3 only when executable code and a learned model each decide part of what happens next, AND those learned decisions carry forward into future persistent state—for instance, code governs high-level rules while a generative model resolves complex motion or newly generated visual entities are registered back into the code state table.',
-      summary_zh: '仅当可执行代码与学习模型各自决定下一状态的一部分，且学习模型产生的变化被写回持久状态并影响后续步骤时，系统才属于 L3。例如：代码管理规则与事件，学习模型补全复杂接触或新涌现的视觉物体，并将其注册回代码维护的世界状态表。',
-      executor_en: 'Coupled code runtime + generative model with writeback',
-      executor_zh: '代码执行器 + 带状态写回通道的生成式模型',
-      rule_source_en: 'Programmatic rules + learned generative priors with registration',
-      rule_source_zh: '显式程序规则 + 生成式先验联合演化与写回',
-      state_en: 'Extensible hybrid state table / 3D memory updated by both sides',
-      state_zh: '由代码推演与观测反注册共同更新的可扩展持久状态',
-      boundary_en: 'Strict bar: candidate systems must verify that learned outputs actually mutate persistent state (Genie 4 is kept unlabeled).',
-      boundary_zh: '严格判据：必须确认生成侧输出真正改变了后续持久状态（内部表示未公开的 Genie 4 不靠猜测归入此类）。',
-      case_en: 'Case A (Wall): Code enforces hard wall bounds while learned dynamics can introduce destructible debris if written back. Case B (Boulder): Code tracks object identity while learned model resolves fine granular/fluid interaction and writes updated pose back.',
-      case_zh: '案例 A（墙壁）：代码保证硬边界约束，同时允许生成侧产生受控局部变化并写回。案例 B（推石）：代码维护持久对象身份，生成模型解析细粒度接触或新出现实体并同步回状态账本。',
-      pipe: ['(s_t, a_t)', 'Code Rules ⇄ Gen Model', 'Writeback', 'Hybrid s_{t+1}', 'Interactive o_{t+1}'],
+      name_en: 'World State Substrates',
+      name_zh: '世界状态载体',
+      mini_en: 'What persists beyond the frame, and at what granularity?',
+      mini_zh: '哪些事实跨帧持久存在，以什么粒度承诺？',
+      summary_en: 'Compares symbolic state tables, 3D oriented bounding boxes (OBBs), executable whitebox/scene-graph proxies, and native 3D/4D spatial memories—separating authoritative world facts and off-screen simulation from surface appearance caches.',
+      summary_zh: '系统比较符号状态账本、三维有向包围盒（3D OBB）、可执行白模/场景图代理与原生 3D/4D 空间表示，严格区分跨视野持久事实、后台持续仿真与表观纹理缓存。',
+      pipe: ['Entity Ledger', '3D OBB / Whitebox', 'Spatial Memory', 'Commitment Scope', 'Off-Screen State'],
       highlightIdx: 1,
-      metrics: [72, 86, 82, 94, 68],
+      metrics: [95, 86, 96, 82, 84],
+      probe_en: 'Boulder Probe: When the camera turns 180° away for 20s, an explicit 3D OBB or entity ledger preserves exact coordinates and path-blocking constraints.',
+      probe_zh: '推石重访探针：相机转开 20 秒再回看时，显式三维包围盒或实体账本能精确保持坐标并持续阻断该处通行。',
       anchors: [
-        { label: 'Oneira (Writeback)', id: '2610.01614' },
-        { label: 'UniState', id: 'ref_jeong2026unistate' },
+        { label: 'PWM (3D OBBs)', id: '2609.10540' },
+        { label: 'Mundo', id: 'mundo' },
+        { label: 'Oneira', id: '2610.01614' },
         { label: 'WorldRuler', id: '2611.24869' },
-        { label: 'GameWM (Candidate)', id: '2611.19247' },
+        { label: 'M2R', id: '2611.32445' },
+        { label: 'VibeWorlding', id: '2608.15265' },
+        { label: 'Marble (Stage 3)', id: 'marble' },
       ],
     },
     {
-      id: 'L4',
-      core: false,
-      name_en: 'Learned neural dynamics',
-      name_zh: '纯学习型神经动力学',
-      mini_en: 'Neural net computes s_{t+1} over frames or structured state',
-      mini_zh: '神经网络直接在帧空间或显式结构状态上预测转移',
-      summary_en: 'A neural network computes the next state directly—working either over frame history (GameNGen) or over explicit structured state such as 3D occupancy grids (PlayGen2) or shared multi-player typed tensors (MASS). Not equivalent to “no state”, and valuable where hand-coding rules is impractical, though harder to audit or steer under out-of-distribution interventions.',
-      summary_zh: '由神经网络直接计算下一状态——既包括在图像帧历史上的自回归/扩散模型（如 GameNGen），也包括在显式结构化状态（如 PlayGen2 的 3D 占据网格、MASS 的多人类型化状态）上用神经网络更新状态的方法。L4 不等于“无状态”，但在分布外干预下较难审计与精确编辑规则。',
-      executor_en: 'End-to-end neural forward pass (diffusion / transformer)',
-      executor_zh: '神经网络前向推理（扩散模型 / 自回归 Transformer）',
-      rule_source_en: 'Implicitly fit from large-scale video or state-action datasets',
-      rule_source_zh: '从大规模交互录像或轨迹数据中端到端拟合',
-      state_en: 'Frame KV-cache / latent tokens OR explicit neural-updated 3D/typed state',
-      state_zh: '帧历史隐状态，或由神经网络更新的显式 3D/类型化状态',
-      boundary_en: 'Explicit state ≠ code: PlayGen2 and MASS maintain explicit state but update it with neural networks, so they sit in L4.',
-      boundary_zh: '显式状态 ≠ 代码：PlayGen2 与 MASS 虽维护显式状态，但状态转移由神经网络计算，故属于 L4。',
-      case_en: 'Case A (Wall): Under unusual camera angles or sustained pressing, character may clip through walls or morph geometry. Case B (Boulder): Pushed boulder can vanish or change size after leaving and re-entering the camera frustum.',
-      case_zh: '案例 A（墙壁）：在非常规视角或持续推挤下可能穿墙或场景形变。案例 B（推石）：巨石移出视野再转回时容易发生位置漂移、尺寸突变或凭空消失。',
-      pipe: ['(h_t, a_t)', 'Learned Weights θ', 'Neural Step', 'Latent / Grid s_{t+1}', 'Decoded Frame'],
+      id: '04',
+      code: 'Sec 4',
+      core: true,
+      name_en: 'World Dynamics and Control',
+      name_zh: '世界动力学与控制',
+      mini_en: 'Who computes consequences, and which state is authoritative?',
+      mini_zh: '谁计算动作后果，冲突时哪个状态具有权威性？',
+      summary_en: 'Examines how world programs are synthesized from specs or induced from interaction, how engines and scripts execute high-frequency state updates alongside MLLM semantic controllers, how learned 3D/4D dynamics compare, and how authoritative state ownership resolves visual conflicts.',
+      summary_zh: '剖析世界程序如何从规格合成或从轨迹归纳、轻量引擎与代码运行时如何配合高层 MLLM 控制器推进逐步状态、与学习型 3D/4D 动力学的边界对照，以及视觉与程序冲突时的权威状态裁决准则。',
+      pipe: ['(s_t, a_t)', 'Code / Engine Step', 'MLLM Controller', 'Conflict Check', 'Authoritative s_{t+1}'],
       highlightIdx: 1,
-      metrics: [20, 95, 42, 96, 74],
+      metrics: [98, 84, 94, 78, 92],
+      probe_en: 'Wall & Lock Probes: Deterministic guard checks enforce collision invariants and discrete state locks across hundreds of steps with zero drift.',
+      probe_zh: '穿墙与离散锁探针：可执行前置条件检查在数百步连续交互中保持零几何漂移与严格因果门控。',
       anchors: [
-        { label: 'GameNGen', id: 'ref_valevski2024gamengen' },
-        { label: 'PlayGen2', id: 'ref_zhang2026playgen2' },
-        { label: 'MASS', id: 'ref_cai2026mass' },
-        { label: 'Genie', id: 'ref_bruce2024genie' },
-        { label: 'FlipTest (Eval)', id: '2611.19822' },
-        { label: 'WorldProbe (Eval)', id: '2610.39721' },
+        { label: 'WorldCoder', id: '2402.12275' },
+        { label: 'PoE-World', id: '2505.10819' },
+        { label: 'Twin', id: '2608.14490' },
+        { label: 'State World Models', id: '2610.26811' },
+        { label: 'CWM', id: '2608.25927' },
+        { label: 'GameWM', id: '2611.19247' },
+        { label: 'PlayGen2 (Comp.)', id: '2611.07867' },
+        { label: 'MASS (Comp.)', id: '2608.06257' },
+      ],
+    },
+    {
+      id: '05',
+      code: 'Sec 5',
+      core: true,
+      name_en: 'Generative Neural Rendering',
+      name_zh: '生成式神经渲染',
+      mini_en: 'How does world state constrain appearance over time?',
+      mini_zh: '世界状态如何跨时间步约束生成外观？',
+      summary_en: 'Analyzes conditioning interfaces c_t = Π(s_t, v_t) (coarse RGB proxies, depth/normals, semantic/ID maps, 3D-aligned appearance memory), sim-to-real paired training, block-causal real-time streaming, and the trade-off between structural adherence and proxy appearance leakage.',
+      summary_zh: '深入分析条件投影接口 Π(s_t, v_t)（粗粒度白模视频、深度/法线、语义身份图、几何对齐外观记忆）、Sim-to-Real 训练配对、少步因果实时流式生成，以及结构遵循度与白模外观泄漏（Proxy Leakage）之间的张力。',
+      pipe: ['Committed s_{t+1}', 'Projection Π(s, v)', '3D Appearance Mem', 'Causal DiT R_θ', 'Streamed o_{t+1}'],
+      highlightIdx: 3,
+      metrics: [84, 88, 86, 96, 90],
+      probe_en: 'Cross-Proxy Invariance: Renderer must obey proxy motion and geometry without copying flat whitebox textures into photorealistic frames.',
+      probe_zh: '跨代理不变性：神经渲染器必须严格服从几何与运动轨迹，同时避免将粗糙白模材质泄漏进生成画面。',
+      anchors: [
+        { label: 'ContextRenderer', id: '2611.25838' },
+        { label: 'CWM 2.0 (18 FPS)', id: '2611.22925' },
+        { label: 'AgentGarten (36.5 FPS)', id: '2610.12374' },
+        { label: 'MemoRenderer', id: '2611.37359' },
+        { label: 'M2R', id: '2611.32445' },
+        { label: 'CoDeR', id: '2609.26458' },
+        { label: 'WorldDraft', id: '2611.16217' },
+      ],
+    },
+    {
+      id: '06',
+      code: 'Sec 6',
+      core: true,
+      name_en: 'Closing the Loop',
+      name_zh: '闭环反馈与在线编辑',
+      mini_en: 'What can observations and live edits change in a running world?',
+      mini_zh: '观测回写与在线编辑能改变运行中世界的哪些部分？',
+      summary_en: 'Separates passive visual history, coordinate-indexed appearance caches, gated entity/state writeback (accepting new visual facts without overturning authoritative rules), surgical world editing with save-load serialization, and two-timescale live steering.',
+      summary_zh: '严格区分视觉历史缓冲、坐标索引外观缓存与门控状态回写（允许注册新涌现视觉事实但不推翻既定权威规则），并梳理局部规则热补丁、存取档序列化一致性与双时间尺度在线操控。',
+      pipe: ['Rendered o_{t+1}', 'Writeback Gate Γ', 'State / Cache Sync', 'Surgical Rule Edit', 'Save / Load Resume'],
+      highlightIdx: 1,
+      metrics: [86, 85, 92, 90, 80],
+      probe_en: 'Gated Writeback & Save/Load: Newly generated objects register once settled, while rule patches modify target mechanics without corrupting unaffected state.',
+      probe_zh: '门控回写与存取档：新涌现物体经校验后注册入表，局部规则补丁仅更新目标逻辑而不破坏其余持久状态。',
+      anchors: [
+        { label: 'Oneira (Entity Reg.)', id: '2610.01614' },
+        { label: 'WorldRuler', id: '2611.24869' },
+        { label: 'State World Models', id: '2610.26811' },
+        { label: 'Matrix-Game 4.0', id: '2610.27999' },
+        { label: 'Zing-1.0', id: '2611.27336' },
+        { label: 'UniState (Stage 3)', id: '2610.25414' },
+        { label: 'PersistWorld', id: '2611.30573' },
+      ],
+    },
+    {
+      id: '07',
+      code: 'Sec 7',
+      core: false,
+      name_en: 'Evaluation and Benchmarks',
+      name_zh: '评测体系与基准（B1–B4）',
+      mini_en: 'Which layer does a benchmark test, under what protocol?',
+      mini_zh: '基准测试哪一层能力，使用什么实验条件与指标？',
+      summary_en: 'Organizes 52 evaluation sources across the four-level functional hierarchy—B1 executable 3D/code construction (16), B2 structure-to-video fidelity (9), B3 persistence, revisit consistency & causal dynamics (21), and B4 downstream embodied utility (3)—while auditing VLM judge bias, matched budgets, and changed-field metrics.',
+      summary_zh: '将 52 篇评测与诊断工作纳入 B1–B4 四级功能评测体系：B1 可执行 3D/代码构建与编辑（16）、B2 结构到视频保真度（9）、B3 持久性、重访一致性与因果动力学（21）、B4 下游具身决策收益（3），并审视裁判偏差与等预算公平比较。',
+      pipe: ['B1 Code/3D Exec', 'B2 Proxy→Video', 'B3 Persistence/Causal', 'B4 Embodied Utility', 'Protocol Audit'],
+      highlightIdx: 2,
+      metrics: [96, 82, 92, 76, 88],
+      probe_en: 'Audit Rule: Tick-level changed-field assertions and counterfactual pairs separate genuine state tracking from static-frame copy bias.',
+      probe_zh: '评测铁律：用变化字段（changed-field）逐帧断言与反事实配对，剔除未变化静态字段带来的虚高准确率。',
+      anchors: [
+        { label: 'ExeWorldBench (B1)', id: '2610.15166' },
+        { label: 'WorldDraft (B2)', id: '2611.16217' },
+        { label: 'GameLogicBench (B3)', id: '2609.21562' },
+        { label: 'WRBench (B3)', id: '2606.20545' },
+        { label: 'FlipTest (B3)', id: '2611.19822' },
+        { label: 'StateAliasBench (B3)', id: '2609.32679' },
+        { label: 'CodeMemBench (B3)', id: '2611.37359' },
       ],
     },
   ];
 
   const TELEMETRY_LABELS = {
-    en: ['Rule Verifiability', 'Zero Hand-Authoring', 'Long-Horizon Persistence', 'Open Visual Coverage', 'Runtime Step Speed'],
-    zh: ['规则可验证性', '免人工手写规则', '长程状态持久性', '开放视觉表现力', '单步运行效率'],
+    en: ['Rule & State Auditability', 'Agentic Programmability', 'Off-Screen Persistence', 'Open Visual Richness', 'Interactive Throughput'],
+    zh: ['状态与规则可审计性', '智能体可编程度', '跨视野持久一致性', '开放视觉表现力', '交互运行效率'],
   };
 
-  const PITFALLS = [
+  const GUARDRAILS = [
     {
-      badge: 'Pitfall 01 · L2 vs. L3',
-      title_en: 'Code + Video Model ≠ L3',
-      title_zh: '“代码 + 视频渲染模型”不等于 L3',
-      desc_en: 'Systems like CWM, PWM, and AgentGarten pair executable code with a neural video model yet belong to L2: the program alone computes s_{t+1}, while the video model only renders observations.',
-      desc_zh: 'CWM、PWM、AgentGarten 虽然结合了代码与视频生成模型，但仍属于 L2：只要代码单独决定下一状态 s_{t+1}、视频模型只负责单向渲染，就不构成共享动力学。',
+      badge: 'Guardrail 01 · Sec 4 vs. Sec 6',
+      title_en: 'One-Way Neural Rendering ≠ State Writeback',
+      title_zh: '“代码驱动视频渲染”不等于状态双向回写',
+      desc_en: 'Pairing executable state with a video renderer keeps state authority strictly in code unless observations pass a writeback gate (Sec 6.1) that mutates future persistent world facts.',
+      desc_zh: '将可执行代码与视频生成模型串联时，只要程序单独决定下一状态且渲染画面仅作单向输出，就不构成感知状态回写；Sec 6 专门按字段审计回写门控。',
     },
     {
-      badge: 'Pitfall 02 · L2 vs. L4',
-      title_en: 'Explicit State ≠ Executable Code',
-      title_zh: '“维护显式状态”不等于运行代码',
-      desc_en: 'PlayGen2 (3D occupancy + entities) and MASS (shared typed state) maintain explicit structured state, but compute state updates via learned neural networks—placing them in L4, not L2.',
-      desc_zh: 'PlayGen2（3D 体素网格与实体）和 MASS（多人共享类型化状态）都持有显式结构化状态，但状态更新由神经网络计算而非执行程序，因此属于 L4。',
+      badge: 'Guardrail 02 · Stage 2 vs. Stage 3',
+      title_en: 'Explicit Spatial State ≠ Executable Program',
+      title_zh: '“显式三维/类型化状态”不等于可执行程序',
+      desc_en: 'Systems like PlayGen2 (3D voxel grids), MASS (shared typed tensors), and Marble (3D worlds) hold explicit spatial state updated or reconstructed neurally—recorded as Stage 3 components / comparisons rather than Code WMs.',
+      desc_zh: 'PlayGen2（三维占据网格）、MASS（多人类型化张量）与 Marble 虽持有显式空间状态，但由神经网络更新或重建，故作为 Stage 3 组件与机制对照收录。',
     },
     {
-      badge: 'Pitfall 03 · Epistemic Discipline',
-      title_en: 'No Guesswork on Closed Systems',
-      title_zh: '不对闭源内部机制做猜测归类',
-      desc_en: 'When public descriptions do not disclose internal state representation (e.g., Genie 4 pairing live Gemini reasoning with video generation), we treat the system as an unlabeled external reference.',
-      desc_zh: '对于未公开内部状态表示与转移机制的系统（如结合实时指令推理与视频生成的 Genie 4），综述将其作为无标签外部对照，拒绝靠猜测贴标签。',
+      badge: 'Guardrail 03 · Epistemic Discipline',
+      title_en: 'Stage 3 Component Scope & Closed Systems',
+      title_zh: '不夸大 Stage 3 完备性，不对闭源内部做猜测',
+      desc_en: 'Placement in Stage 3 records a component contribution rather than a solved unified system; closed project releases (e.g., Genie 4) are cited strictly by disclosed behavior without guessing internal state.',
+      desc_zh: '归入 Stage 3 代表贡献了某层关键组件而非已建成完备统一系统；对未公开内部架构的项目发布（如 Genie 4），严格按官方已披露能力著录，绝不猜测内部表征。',
     },
   ];
 
-  // Interactive Split-Comparison Cases
+  // Interactive Split-Comparison Cases (Sec 2.1 Behavioral Probes: Stage 1 vs Stage 2)
   const CASES = {
     caseA: {
-      tab_en: 'Case A · Character & Wall',
-      tab_zh: '案例 A · 角色与墙壁碰撞',
-      url: 'sim://interactive-rollout/case-a-wall-collision',
-      left_title_en: 'L4 Pixel-Only Rollout (t = 24)',
-      left_title_zh: 'L4 纯像素帧预测（第 24 步）',
+      tab_en: 'Probe A · Wall Collision Invariant',
+      tab_zh: '探针 A · 墙壁碰撞硬约束',
+      url: 'sim://behavioral-probe/case-a-wall-collision',
+      left_title_en: 'Stage 1 Video World Model (t = 24)',
+      left_title_zh: 'Stage 1 帧历史视频世界模型（第 24 步）',
       left_status_en: 'Constraint Violation · Wall Clipping',
-      left_status_zh: '几何约束失效 · 持续前推导致穿墙',
-      left_desc_en: 'When the player repeatedly presses FORWARD against a solid wall, pixel-history diffusion lacks an explicit collision invariant: texture blurs and the character hallucinates through into an invented corridor.',
-      left_desc_zh: '当玩家对着墙壁连续输入前进动作时，纯像素模型缺少硬几何不变量：局部纹理在重绘中模糊变形，角色穿墙进入幻觉生成的走廊。',
-      left_code: `// Implicit latent history h_24\naction = "MOVE_FORWARD" (x12)\nlatent_drift = 0.41  // high!\n// No explicit wall boundary check:\nframe_24 = DiffusionStep(h_23, action)\n// Result: wall dissolves, pos aliased`,
-      right_title_en: 'L2 Code World Model (t = 24)',
-      right_title_zh: 'L2 代码世界模型（第 24 步）',
-      right_status_en: 'Invariant Preserved · Exact Stop',
-      right_status_zh: '可执行碰撞不变量 · 零累积漂移',
-      right_desc_en: 'The executor checks tile/mesh occupancy before updating player_pos. Even after 100 blocked actions, authoritative state stays exact while Π(s_t) anchors the neural renderer.',
-      right_desc_zh: '执行器在更新坐标前运行确定性碰撞检测；即使连续 100 次撞墙动作，权威状态零漂移，导出的几何代理 Π(s_t) 稳稳锚定神经渲染画面。',
-      right_code: `state.tick = 24\ncandidate = state.pos + Vec3(0, 0, 1)\nif not world.collides(candidate):\n    state.pos = candidate  # blocked!\nproxy = emit_depth_normal(state, cam)\nframe_24 = Renderer(proxy, ref_x0)  # crisp ✓`,
+      left_status_zh: '几何不变量失效 · 持续前推穿墙',
+      left_desc_en: 'When pressing FORWARD repeatedly against a solid wall, observation-history diffusion lacks an authoritative collision check: local textures blur and hallucinate through into an invented corridor.',
+      left_desc_zh: '对着实心墙壁连续输入前进动作时，纯帧历史扩散模型缺少显式碰撞不变量：局部墙面在重绘中模糊融化，角色穿模进入幻觉走廊。',
+      left_code: `// Stage 1: observation-history rollout\naction = "MOVE_FORWARD" (x12)\nlatent_drift = 0.41  // high!\n// No authoritative collision guard:\nframe_24 = VideoDiffusion(h_23, action)\n// Result: wall dissolves, pose aliased`,
+      right_title_en: 'Stage 2 Code World Model (t = 24)',
+      right_title_zh: 'Stage 2 代码世界模型（第 24 步）',
+      right_status_en: 'Sec 4 Invariant Preserved · Zero Drift',
+      right_status_zh: 'Sec 4 权威碰撞校验 · 零累积漂移',
+      right_desc_en: 'The Sec 4 runtime checks mesh/OBB occupancy before committing player_pos. Even after 100 blocked inputs, Sec 3 state stays exact while Sec 5 Π(s_t) anchors neural rendering.',
+      right_desc_zh: 'Sec 4 执行器在提交坐标前运行确定性碰撞检测；即使连续 100 次撞墙输入，Sec 3 权威状态零漂移，导出的 Π(s_t) 稳稳锚定神经渲染。',
+      right_code: `state.tick = 24\ncandidate = state.pos + Vec3(0, 0, 1)\nif not world.collides(candidate):\n    state.pos = candidate  # blocked!\nproxy = emit_depth_obb(state, cam)\nframe_24 = Renderer(proxy, mem_bank)  # crisp ✓`,
     },
     caseB: {
-      tab_en: 'Case B · Bulldozer & Boulder',
-      tab_zh: '案例 B · 推土机推石与跨遮挡回看',
-      url: 'sim://interactive-rollout/case-b-occlusion-persistence',
-      left_title_en: 'L4 Pixel-Only Rollout (t = 40)',
-      left_title_zh: 'L4 纯像素帧预测（第 40 步回看）',
-      left_status_en: 'Object Permanence Lost on Revisit',
-      left_status_zh: '跨视野遗忘 · 转头回看巨石消失',
-      left_desc_en: 'After pushing a boulder to (x=6.2, z=-3.0), panning the camera 180° away for 15 seconds evicts the boulder from visual context; turning back yields empty ground or a rescaled rock.',
-      left_desc_zh: '推土机将巨石推至新位置并阻止后续通行，但当相机转开 15 秒再转回时，超出注意力窗口的巨石从画面中消失或尺寸剧变。',
-      left_code: `// KV-cache window = 16 frames\n// Boulder left frustum at t = 19\ncam_yaw = +180° -> -180° (t = 40)\n// Boulder absent from recent frames:\nframe_40 = DiffusionStep(recent_frames)\n// Result: boulder forgotten!`,
-      right_title_en: 'L2 / L3 Code World Model (t = 40)',
-      right_title_zh: 'L2 / L3 代码世界模型（第 40 步回看）',
-      right_status_en: 'Persistent Entity Ledger + Future Constraint',
-      right_status_zh: '持久实体账本 · 遮挡再现与路径阻断一致',
-      right_desc_en: 'The displaced boulder pose (6.2, 0.0, -3.0) persists in authoritative state regardless of camera view, blocking future paths there and re-projecting accurately whenever revisited.',
-      right_desc_zh: '巨石被推开后的三维位姿持久存储在代码状态账本中，既真实阻断后续经过该处的动作，也能在任意时刻转回相机时精确重投影渲染。',
-      right_code: `state.entities["boulder_01"] = {\n  "pos": (6.20, 0.00, -3.00),\n  "mass": 450.0, "blocking": True\n}\n# At t = 40, camera turns back:\nproxy = project_obb(state.entities, cam_40)\nframe_40 = Renderer(proxy, memory_bank) # exact ✓`,
+      tab_en: 'Probe B · Off-Screen Persistence & Revisit',
+      tab_zh: '探针 B · 推石出视野与重访一致性',
+      url: 'sim://behavioral-probe/case-b-offscreen-revisit',
+      left_title_en: 'Stage 1 Video World Model (t = 40)',
+      left_title_zh: 'Stage 1 帧历史视频世界模型（第 40 步回看）',
+      left_status_en: 'Off-Screen Eviction on Camera Return',
+      left_status_zh: '超出上下文窗口 · 转头回看实体消失',
+      left_desc_en: 'After pushing a boulder to (x=6.2, z=-3.0), panning the camera 180° away evicts it from the recent frame window; turning back yields empty ground or an altered rock.',
+      left_desc_zh: '将巨石推至新坐标后相机转开 180° 持续十余秒，超出帧上下文窗口的巨石被遗忘；再转回时地面空空如也或物体尺寸突变。',
+      left_code: `// Context window = 16 recent frames\n// Boulder left frustum at t = 19\ncam_yaw = +180° -> -180° (t = 40)\n// Absent from recent observation window:\nframe_40 = VideoDiffusion(recent_frames)\n// Result: displaced boulder forgotten!`,
+      right_title_en: 'Stage 2 Code World Model (t = 40)',
+      right_title_zh: 'Stage 2 代码世界模型（第 40 步回看）',
+      right_status_en: 'Sec 3 OBB Ledger + Sec 5 Geo-Memory',
+      right_status_zh: 'Sec 3 持久账本 + Sec 5 几何记忆重投影',
+      right_desc_en: 'The displaced boulder pose (6.2, 0.0, -3.0) persists in the Sec 3 entity ledger regardless of frustum visibility, blocking paths there and re-projecting cleanly on revisit.',
+      right_desc_zh: '巨石位移后的三维位姿持久保存在 Sec 3 实体状态表中，既在视野外持续阻断路径，也能在任意时刻回看时结合几何外观记忆精确重现。',
+      right_code: `state.entities["boulder_01"] = {\n  "pos": (6.20, 0.00, -3.00),\n  "obb": (1.4, 1.2, 1.4), "blocking": True\n}\n# At t = 40, camera turns back:\nproxy = project_obb(state.entities, cam_40)\nframe_40 = Renderer(proxy, mesh_mem)  # exact ✓`,
     },
     caseC: {
-      tab_en: 'Runtime Rule Intervention',
-      tab_zh: '运行时反事实规则编辑',
-      url: 'sim://interactive-rollout/counterfactual-rule-edit',
-      left_title_en: 'L4 Prompted Video Edit',
-      left_title_zh: 'L4 文本提示改规则',
-      left_status_en: 'Visual Prior Overrides New Rule',
+      tab_en: 'Probe C · Two-Timescale Live Rule Edit',
+      tab_zh: '探针 C · 双时间尺度在线规则编辑',
+      url: 'sim://behavioral-probe/case-c-live-rule-edit',
+      left_title_en: 'Stage 1 Prompted Video Steering',
+      left_title_zh: 'Stage 1 文本提示改规则',
+      left_status_en: 'Visual Prior Overrides Discrete Rule',
       left_status_zh: '预训练视觉先验压制反事实规则',
-      left_desc_en: 'Prompting “switches now invert gravity” or “red doors require two lever pulls” fails to override strong visual training priors—doors open on the first pull or appearance leaks.',
-      left_desc_zh: '用文本提示要求“拉杆需拉两次才开门”或“反转局部重力”时，视频模型的预训练视觉先验往往直接无视离散计数或反事实物理参数。',
-      left_code: `prompt = "Door opens only on 2nd pull"\npull_count = ??? // unrepresented in pixels\n// Video prior sees lever pulled -> opens door\n// Strict counterfactual pair: FAILS`,
-      right_title_en: 'L2 Editable World Program',
-      right_title_zh: 'L2 可编辑世界程序',
-      right_status_en: 'Surgical Rule Patch · Unaffected State Intact',
-      right_status_zh: '精准修改规则代码 · 其余世界状态完整保留',
-      right_desc_en: 'Editing one condition in step() updates causal mechanics immediately while preserving unaffected entities, layouts, and appearance memory.',
-      right_desc_zh: '直接对世界程序的 step() 施加局部补丁即可立即切换隐藏计数锁或反事实重力，同时完整保留其余实体状态与外观记忆。',
-      right_code: ` patch(world.rules, "door_unlock"):\n-  if state.lever_pulls >= 1:\n+  if state.lever_pulls >= 2:\n       state.door_open = True\n# Counterfactual twin A/B verified ✓`,
+      left_desc_en: 'Prompting “the vault door opens only on the second lever pull” fails to override visual training priors: hidden counters are unrepresented and the door opens prematurely.',
+      left_desc_zh: '用自然语言提示要求“拉杆拉满两次才开门”时，像素空间缺乏隐藏计数器表征，视频先验往往在第一次拉动时便提前开门。',
+      left_code: `prompt = "Door opens only on 2nd pull"\npull_count = ??? // unrepresented in pixels\n// Video prior sees lever pulled -> opens door\n// Counterfactual A/B pair: FAILS`,
+      right_title_en: 'Stage 2 Staged Semantic Patch (Sec 6.2–6.3)',
+      right_title_zh: 'Stage 2 分阶段规则热补丁（Sec 6.2–6.3）',
+      right_status_en: 'Surgical Rule Commit · State Preserved',
+      right_status_zh: '精准提交规则补丁 · 未受影响状态完整保留',
+      right_desc_en: 'Under the two-timescale loop (Sec 2.3 & Sec 6.3), the coding agent stages and validates a rule patch on step() while fast ticks and unaffected entities continue seamlessly.',
+      right_desc_zh: '在双时间尺度机制（Sec 2.3 / Sec 6.3）下，编码智能体对 step() 校验并提交局部规则补丁，未受影响的场景布局与外观记忆完整保留。',
+      right_code: `commit_patch(world.rules, "door_unlock"):\n-  if state.lever_pulls >= 1:\n+  if state.lever_pulls >= 2:\n       state.door_open = True\n# Unaffected entities & save-state intact ✓`,
     },
   };
 
-  // Observation Contracts (Verbatim from Overleaf sections/05-observation.tex Table 1)
+  // Conditioning & Feedback Regimes (Sec 5 & Sec 6)
   const OBS_REGIMES = [
     {
-      group_en: 'I. One-Way Rendering from Programmatic or Engine State (L2 Core)',
-      group_zh: 'I. 由程序或引擎权威状态驱动的单向渲染（主体属 L2）',
+      group_en: 'I. Authoritative Code / Engine State → One-Way Conditioning & Geo-Memory (Sec 5)',
+      group_zh: 'I. 权威程序/引擎状态 → 条件接口与几何外观记忆（Sec 5）',
       rows: [
-        { method: 'Code World Model (CWM)', id: '2608.25927', upstream: 'Executable code', cond: 'Coarse RGB proxy', role: 'Appearance & motion', fb: 'Visual history' },
-        { method: 'Programmable WM (PWM)', id: '2609.10540', upstream: 'Engine 3D OBBs', cond: 'Projected 3D maps', role: 'Motion completion', fb: 'Appearance memory' },
-        { method: 'GameWM', id: '2611.19247', upstream: 'Game engine', cond: 'Depth / semantic proxy', role: 'Motion completion', fb: 'Visual history' },
-        { method: 'BoxWorld', id: '2610.36371', upstream: 'Async. engine', cond: '2D boxes & status', role: 'State rendering', fb: 'Visual history' },
-        { method: 'CWM 2.0 (Invoker-Render)', id: '2611.22925', upstream: 'Structured scene', cond: 'Multi-scale proxy', role: 'Motion completion', fb: 'Visual history' },
-        { method: 'AgentGarten', id: '2610.12374', upstream: 'Code worlds', cond: 'Depth / surface normals', role: 'State rendering (36.5 fps)', fb: 'Action-mediated' },
-        { method: 'Zing-1.0', id: '2611.27336', upstream: 'Rule engine', cond: 'Synced proxy chunks', role: 'Block-causal DiT stream', fb: 'Action-mediated' },
+        { method: 'Code World Model (CWM)', id: '2608.25927', upstream: 'Executable state (Sec 3.1)', cond: 'Coarse RGB proxy + text', role: 'Appearance & motion synthesis', fb: 'Frequency-split loop' },
+        { method: 'Programmable WM (PWM)', id: '2609.10540', upstream: '3D OBBs & rule engine', cond: 'Projected ID/semantic/motion', role: 'Motion & appearance completion', fb: 'Geo-aligned memory' },
+        { method: 'ContextRenderer', id: '2611.25838', upstream: 'Upstream game engine', cond: 'Dynamic multi-view context', role: 'Long-horizon game video', fb: 'Context retrieval' },
+        { method: 'CWM 2.0 (Invoker-Render)', id: '2611.22925', upstream: 'Multi-scale scene state', cond: 'Multi-scale structural proxy', role: '4-step causal DiT (18 FPS)', fb: 'Self-gen history' },
+        { method: 'AgentGarten', id: '2610.12374', upstream: 'Code sim backends', cond: 'Depth + surface normals', role: 'Real-time render (36.5 FPS)', fb: 'Action-mediated' },
+        { method: 'GameWM', id: '2611.19247', upstream: 'Game rule engine', cond: 'Depth/semantic + ref sheet', role: 'Fine-grained motion', fb: 'Engine-authoritative' },
       ],
     },
     {
-      group_en: 'II. Learned Explicit-State Rendering (Neural Dynamics · L4)',
-      group_zh: 'II. 显式结构化状态的神经动力学渲染（L4 对照）',
+      group_en: 'II. Closed-Loop Gated Writeback, Appearance Baking & Live Steering (Sec 6)',
+      group_zh: 'II. 闭环回写门控、三维网格外观回写与双时间尺度操控（Sec 6）',
       rows: [
-        { method: 'MASS', id: 'ref_cai2026mass', upstream: 'Learned typed state', cond: 'Camera-local tensor', role: 'Feed-forward RGB', fb: 'None' },
-        { method: 'PlayGen2', id: 'ref_zhang2026playgen2', upstream: 'Learned 3D grid', cond: 'Depth / semantic maps', role: 'State rendering', fb: 'Visual history' },
+        { method: 'State World Models', id: '2610.26811', upstream: 'Typed rule runtime', cond: 'Rule-constrained anchor', role: 'Frozen video renderer', fb: 'Rule-compatible gate' },
+        { method: 'Oneira', id: '2610.01614', upstream: 'Agent world-state table', cond: 'Coarse box-edit proxy', role: 'Motion & emergent entities', fb: 'Entity registration' },
+        { method: 'WorldRuler', id: '2611.24869', upstream: '3D rule dependency graph', cond: 'Geometry, masks & attrs', role: 'Rule-linked video gen', fb: 'Binding & save/load' },
+        { method: 'Matrix-Game 4.0', id: '2610.27999', upstream: 'Editable game engine', cond: 'Low-poly proxy + semantics', role: 'Real-time AR stream', fb: 'Live agent scene edits' },
+        { method: 'M2R (Mesh to Remember)', id: '2611.32445', upstream: '3D scene mesh', cond: 'Mesh-projected cache', role: 'View-consistent video', fb: '3D mesh color bake' },
+        { method: 'CoDeR', id: '2609.26458', upstream: 'Three.js whitebox code', cond: 'Whitebox RGB + depth', role: 'Appearance painting', fb: 'Surface texture mem' },
       ],
     },
     {
-      group_en: 'III. Observation-to-World Feedback (Registration & Writeback · L2/L3)',
-      group_zh: 'III. 观测到世界状态的反馈注册与写回（L2 外观回写 / L3 状态写回）',
+      group_en: 'III. Stage 3 Explicit Spatial & Learned Dynamics Comparisons (Sec 3.2 & Sec 4.2)',
+      group_zh: 'III. Stage 3 原生空间状态与神经动力学对照（Sec 3.2 / Sec 4.2）',
       rows: [
-        { method: 'CoDeR', id: '2609.26458', upstream: 'Three.js whitebox', cond: 'Whitebox & depth', role: 'Appearance painting', fb: 'Surface color memory' },
-        { method: 'UniState', id: 'ref_jeong2026unistate', upstream: '3D latent memory', cond: '3D latents & edits', role: 'Motion & contact', fb: 'State writeback (L3)' },
-        { method: 'Oneira', id: '2610.01614', upstream: 'Agent world table', cond: 'Box-edit proxy', role: 'Motion & new objects', fb: 'State writeback (L3)' },
-        { method: 'WorldRuler', id: '2611.24869', upstream: '3D rule graph', cond: 'Geometry & masks', role: 'Local attribute control', fb: 'State writeback (L3)' },
+        { method: 'UniState', id: '2610.25414', upstream: '3D spatial latent memory', cond: '3D latents + 6-DoF edits', role: 'Contact & motion response', fb: '3D geometry writeback' },
+        { method: 'PlayGen2', id: '2611.07867', upstream: 'Learned 3D voxel grid', cond: 'Ray-cast depth & semantics', role: 'Playable world render', fb: 'Neural 3D (one-way)' },
+        { method: 'MASS', id: '2608.06257', upstream: 'Multiplayer typed tensor', cond: 'Camera-local state tensor', role: 'Feed-forward RGB view', fb: 'Zero RGB history' },
       ],
     },
   ];
 
-  // Evaluation Obligations (Verbatim from Overleaf tables/evaluation-obligations.tex + §7 B1-B4)
+  // Evaluation Tiers B1-B4 (Exact counts & definitions from Awesome-Code-World-Model reading-view.json)
+  const EVAL_TIERS = [
+    {
+      tier: 'B1',
+      badgeClass: 'blue',
+      count: (DATA.eval_tier_counts && DATA.eval_tier_counts.B1) || 16,
+      title_en: 'Executable 3D/Code Construction & Editing',
+      title_zh: '可执行 3D/代码构建与编辑',
+      desc_en: 'Tests whether generated scene programs, assets, and edits compile, execute cleanly, and satisfy geometric/runtime contracts (ExeWorldBench, VibePrevisBench, OCTAVE, UnityBench-Mini3D).',
+      desc_zh: '检验生成的三维场景代码、物理资产与编辑指令能否无错运行并满足几何与契约检查（如 ExeWorldBench、VibePrevisBench、OCTAVE）。',
+    },
+    {
+      tier: 'B2',
+      badgeClass: 'teal',
+      count: (DATA.eval_tier_counts && DATA.eval_tier_counts.B2) || 9,
+      title_en: 'Structure-to-Video Fidelity',
+      title_zh: '结构条件到视频保真度',
+      desc_en: 'Measures whether neural renderers obey upstream trajectories, camera paths, and events without proxy appearance leakage (WorldDraft, PROWBench).',
+      desc_zh: '评测神经渲染器是否忠实遵循上游代理几何、相机轨迹与事件时序，并抑制白模外观泄漏（如 WorldDraft、PROWBench）。',
+    },
+    {
+      tier: 'B3',
+      badgeClass: 'sand',
+      count: (DATA.eval_tier_counts && DATA.eval_tier_counts.B3) || 21,
+      title_en: 'Persistence, Revisit Consistency & Causal Dynamics',
+      title_zh: '持久性、重访一致性与因果动力学',
+      desc_en: 'Audits changed-field tick assertions, off-screen object retention, state aliasing, and counterfactual boundary flips (GameLogicBench, WRBench, FlipTest, StateAliasBench, CodeMemBench).',
+      desc_zh: '采用变化字段逐帧断言、视野外重访与反事实边界翻转检验持久状态与因果规则（如 GameLogicBench、WRBench、FlipTest、CodeMemBench）。',
+    },
+    {
+      tier: 'B4',
+      badgeClass: 'purple',
+      count: (DATA.eval_tier_counts && DATA.eval_tier_counts.B4) || 3,
+      title_en: 'Downstream Embodied & Planning Utility',
+      title_zh: '下游具身控制与规划决策收益',
+      desc_en: 'Evaluates whether using the induced or executable world model improves agent planning, adaptation, or policy learning under matched interaction budgets (WorldTest / AutumnBench).',
+      desc_zh: '在同等交互与算力预算下，检验引入世界模型是否真正提升下游智能体规划、探索适应或策略学习表现（如 WorldTest / AutumnBench）。',
+    },
+  ];
+
   const EVAL_OBLIGATIONS = [
     {
-      name_en: '1. Executable validity',
-      name_zh: '1. 可执行合法性（Executable validity）',
-      proves_en: 'Does the generated artifact run and respect its interface? Checked via sandbox execution tests and local state invariants.',
-      proves_zh: '生成的程序能否在沙箱中无错运行并满足接口契约？通过执行测试与局部状态不变量检验。',
-      not_en: 'Correct domain rules or correspondence to any external target environment.',
-      not_zh: '规则本身是否正确，或是否与目标外部环境一致。',
-      target: 'worldcoder',
+      name_en: '1. Executable & structural validity (B1)',
+      name_zh: '1. 可执行与结构合法性（对应 B1）',
+      proves_en: 'Does the synthesized scene/world program execute in sandbox and satisfy schema, collision, and layout invariants?',
+      proves_zh: '生成的世界或三维场景代码能否在沙箱中无错运行并满足接口、布局与几何不变量？',
+      not_en: 'Correspondence to unknown empirical environment dynamics or photorealistic rendering fidelity.',
+      not_zh: '未观测外部环境的动力学归纳能力，或生成式渲染器的视觉保真度。',
+      tier: 'B1',
     },
     {
-      name_en: '2. Mechanism fidelity',
-      name_zh: '2. 机制保真度（Mechanism fidelity）',
-      proves_en: 'Does modeled behavior match empirical evidence or specifications across held-out transitions, multi-step rollouts, and interventions?',
-      proves_zh: '模型在留出状态转移、多步推演与反事实干预下是否符合真实环境证据或给定规格？',
-      not_en: 'A faithful generated visual observation of that underlying behavior.',
-      not_zh: '神经渲染器生成的视觉画面是否忠实呈现了该状态变化。',
-      target: 'worldcoder',
+      name_en: '2. Conditioning adherence vs. proxy leakage (B2)',
+      name_zh: '2. 结构遵循度与抗代理泄漏（对应 B2）',
+      proves_en: 'Does rendered video follow proxy kinematics and events across clean vs. appearance-conflicted proxies?',
+      proves_zh: '在精细或粗糙/冲突外观白模下，渲染视频是否忠实呈现指定运动与事件且不泄漏白模纹理？',
+      not_en: 'Upstream state persistence or rule correctness when the engine itself is flawed.',
+      not_zh: '上游引擎自身的状态持久性或规则推演正确性。',
+      tier: 'B2',
     },
     {
-      name_en: '3. Observation adherence',
-      name_zh: '3. 观测遵循度（Observation adherence）',
-      proves_en: 'Does rendered output depict executed states and events? Checked via synchronized program logs and calibrated view-aware readouts.',
-      proves_zh: '渲染出的视频是否如实呈现了程序执行的状态与事件？通过同步事件日志与视角感知读出检验。',
-      not_en: 'Identification or discovery of unknown environment dynamics.',
-      not_zh: '系统能否自主归纳未知环境的底层动力学。',
-      target: 'code_as_world',
+      name_en: '3. Persistence & causal mechanism fidelity (B3)',
+      name_zh: '3. 跨视野持久性与因果机制保真度（对应 B3）',
+      proves_en: 'Do off-screen entities survive camera revisits, and do counterfactual action/rule flips produce exact state deltas on changed fields?',
+      proves_zh: '视野外实体重访是否保持一致？反事实动作/规则干预下变化字段（changed-field）是否精确吻合？',
+      not_en: 'Unqueried state variables or end-to-end latency suitability for 24+ FPS play.',
+      not_zh: '未探测状态字段的完备性或端到端实时流式交互延迟。',
+      tier: 'B3',
     },
     {
-      name_en: '4. Decision utility',
-      name_zh: '4. 决策与学习收益（Decision utility）',
-      proves_en: 'Does using the world model improve planning, control, or agent training under a matched total compute/interaction budget?',
-      proves_zh: '在同等算力与交互预算下，引入该世界模型是否真正提升了下游智能体的规划、控制或训练表现？',
-      not_en: 'Accuracy on unqueried state variables or untested horizons (see Play-Adequacy vs. Prediction-Accuracy).',
-      not_zh: '未涉及状态字段的预测精度或超长未测步数下的全局精确性。',
-      target: 'vibeworlding',
+      name_en: '4. Matched-budget downstream utility (B4)',
+      name_zh: '4. 等预算下游决策与具身收益（对应 B4）',
+      proves_en: 'Does planning or training inside the world model beat model-free / direct-LLM baselines under equal environment steps and compute?',
+      proves_zh: '在严格对齐环境交互步数与总算力预算下，引入该世界模型是否显著优于基线智能体？',
+      not_en: 'Global simulation fidelity outside task-relevant state variables.',
+      not_zh: '任务无关维度上的全局物理仿真精度。',
+      tier: 'B4',
     },
     {
-      name_en: '5. Revision reliability',
-      name_zh: '5. 修订可靠性（Revision reliability）',
-      proves_en: 'Does a runtime edit or counterexample patch satisfy its new requirement while preserving previously validated behaviors?',
-      proves_zh: '面对新反例或指令编辑时，局部程序修订在满足新需求的同时是否不破坏已验证的旧行为（无回归退化）？',
-      not_en: 'Correctness on every future edit or unseen structural shift.',
-      not_zh: '未来任意编辑或未见结构剧变下的普适正确性。',
-      target: 'vibeworlding',
+      name_en: '5. Surgical edit & save-load reliability (Sec 6 & 7.2)',
+      name_zh: '5. 局部编辑无退化与存取档一致性（Sec 6 / 7.2）',
+      proves_en: 'Does a live rule/scene patch satisfy the new specification while preserving unaffected entities and serialized state?',
+      proves_zh: '在线规则/场景热补丁在满足新指令的同时，是否完整保留未受影响实体及存取档恢复一致性？',
+      not_en: 'Robustness under arbitrary unbounded structural rewrites.',
+      not_zh: '无界结构重构下的普适零冲突保证。',
+      tier: 'B1',
     },
   ];
 
+  // 10-Chapter Manuscript Blueprint (Verbatim alignment with tex-alignment.md Sec 1–10)
   const CHAPTERS = [
-    { num: '01', en: 'Introduction — Beyond Short Video Generation', zh: '第 1 章 · 引言：从短视频生成走向持久交互世界', desc_en: 'Frames why interactive simulation requires persistence, lawful response to interventions, and consequences that constrain future actions—motivating executable code as world substrate.', desc_zh: '阐明开放交互世界为何不仅需要单帧逼真，更要求持久性、干预一致性与后果约束未来，引出以可执行代码为载体的世界模型。' },
-    { num: '02', en: 'Foundations & Dual Research Genealogy', zh: '第 2 章 · 形式化基础与双脉络谱系', desc_en: 'Defines s_{t+1} ~ F(s_t, a_t) and o_t = R_θ(Π(s_t, v_t)), four core primitives (world program, executor, program source, authoritative state), Case A/B diagnostics, and unites planning-agent program induction with visual world engines.', desc_zh: '定义状态转移与条件渲染方程、四个核心原语（世界程序、执行器、程序来源、权威状态）及诊断案例 A/B，弥合规划程序归纳与视觉世界生成两条传统。' },
-    { num: '03', en: 'World Modeling Paradigms (L0–L4 Spectrum)', zh: '第 3 章 · 世界建模五层范式（L0–L4）', desc_en: 'Sorts simulators from hand-written engines (L0) and direct LLM predictors (L1) to agent-built code world models (L2), shared code+learned dynamics (L3), and learned neural dynamics (L4), clarifying three boundary pitfalls.', desc_zh: '按“谁计算下一状态及规则来源”划分 L0–L4 五层范式，并澄清“代码+视频≠L3”“显式状态≠代码”等三大分类边界误区。' },
-    { num: '04', en: 'World Representation and Execution', zh: '第 4 章 · 世界表示与程序执行机制', desc_en: 'Compares implicit, explicit, and programmatic representations (Python, PDDL, scene graphs, USD/Blender/MuJoCo DSLs), hybrid execution loops, and state authority conflict resolution.', desc_zh: '深入比较隐式、显式与程序化状态表示（Python、PDDL、场景图、三维引擎 DSL），以及混合系统中的状态权威与冲突消解。' },
-    { num: '05', en: 'Observation Models and Rendering Interfaces', zh: '第 5 章 · 观测模型与条件神经渲染接口', desc_en: 'Analyzes projection c_t = Π(s_t, v_t), generative motion/appearance completion, structural fidelity failure modes (source leakage, scaffolding paradox), and Regimes I–III feedback paths.', desc_zh: '剖析代理投影 Π(s_t, v_t)、运动与外观补全、脚手架悖论与源泄漏等失真模式，以及单向渲染到状态写回的三类反馈体制。' },
-    { num: '06', en: 'State Update, Program Learning & Revision', zh: '第 6 章 · 状态更新、程序获取与迭代修订', desc_en: 'Covers specification-driven synthesis, trajectory/video induction, active identifiability experiments, counterexample-guided patching, and wake-sleep / RL training.', desc_zh: '涵盖从文本规格合成、从观测轨迹归纳、主动消歧实验、反例驱动补丁修复以及执行/渲染反馈强化学习。' },
-    { num: '07', en: 'Evaluation Hierarchy (B1–B4) & Obligations', zh: '第 7 章 · 评测层级（B1–B4）与五项证据义务', desc_en: 'Organizes 26 benchmarks across B1 (visual realization), B2 (executable interactive worlds), B3 (causal dynamics), and B4 (online adaptation), auditing changed-field metrics and judge calibration.', desc_zh: '按视觉实现（B1）、可执行交互世界（B2）、因果动力学（B3）与在线适应（B4）梳理评测基准，审视静态字段虚高与视觉裁判校准问题。' },
-    { num: '08', en: 'Open Challenges & Future Directions', zh: '第 8 章 · 开放挑战与未来方向', desc_en: 'Examines deciding what to write as code vs. learn, visual program induction without ground-truth states, open-ended world expansion, code–video co-adaptation, and sub-100ms real-time interaction.', desc_zh: '探讨代码与学习边界划分、无真值视觉程序归纳、开放世界持续扩展、代码—渲染器双向共适应与实时交互缩放。' },
-    { num: '09', en: 'Conclusion', zh: '第 9 章 · 结语', desc_en: 'Synthesizes design principles for controllable, auditable, and visually rich interactive world models.', desc_zh: '总结可控、可审计且兼具高表现力的交互式代码世界模型设计原则。' },
+    { num: '01', en: 'Introduction — From Short Video Clips to Persistent Interactive Worlds', zh: '第 1 章 · 引言：从短视频生成走向持久可交互世界', desc_en: 'Motivates why interactive simulation demands off-screen persistence, lawful action consequences, and editable rules—introducing executable code as a principled world substrate (35 cited sources).', desc_zh: '阐明交互式世界为何不仅需要局部帧逼真，更需要跨视野持久性、动作因果一致性与规则可编辑性，引出以可执行代码为载体的世界模型路线。' },
+    { num: '02', en: 'Foundations and Paradigm Evolution (Stage 1 → Stage 2 → Stage 3)', zh: '第 2 章 · 基础形式化与三阶段范式演化（Sec 2）', desc_en: 'Formulates state transitions, behavioral probes (2.1), the evolution from end-to-end video models (Stage 1) to Code World Models (Stage 2) and native 3D/4D + neural designs (Stage 3) (2.2), and the two-timescale engine loop (2.3).', desc_zh: '定义状态转移、观测投影与行为探针（2.1），梳理 Stage 1 → Stage 2 → Stage 3 演化框架（2.2），并提出快执行/慢编辑双时间尺度引擎形式化（2.3）。' },
+    { num: '03', en: 'World State Substrates', zh: '第 3 章 · 世界状态载体（Sec 3）', desc_en: 'Compares symbolic ledgers, 3D OBBs, and whitebox proxies (3.1), native 3D/4D spatial representations (3.2), and commitment granularity vs. off-screen persistence and continued simulation (3.3).', desc_zh: '比较符号状态表、包围盒与白模代理（3.1）、原生 3D/4D 空间表示（3.2），以及状态承诺粒度、外观缓存与视野外持续仿真（3.3）。' },
+    { num: '04', en: 'World Dynamics and Control', zh: '第 4 章 · 世界动力学与控制（Sec 4）', desc_en: 'Analyzes program synthesis, induction, and engine execution in Code WMs (4.1), learned 3D/4D physical dynamics as mechanism comparisons (4.2), MLLM hierarchical controllers (4.3), and authoritative state ownership (4.4).', desc_zh: '剖析代码获取、引擎复用与规则执行（4.1）、学习型 3D/4D 物理动力学对照（4.2）、MLLM 分层语义控制（4.3）以及状态冲突时的权威决定权（4.4）。' },
+    { num: '05', en: 'Generative Neural Rendering', zh: '第 5 章 · 生成式神经渲染（Sec 5）', desc_en: 'Covers conditioning interfaces Π(s_t, v_t) and coordinate-indexed geometric memory (5.1), sim-to-real pairing and causal real-time streaming (5.2), and proxy appearance leakage vs. cross-proxy invariance (5.3).', desc_zh: '涵盖投影条件接口与坐标索引几何外观记忆（5.1）、Sim-to-Real 配对训练与少步因果实时流式生成（5.2），以及白模泄漏与跨代理不变性（5.3）。' },
+    { num: '06', en: 'Closing the Loop', zh: '第 6 章 · 闭环：反馈、编辑与实时操控（Sec 6）', desc_en: 'Dissects observation feedback and writeback gating (6.1), surgical world editing and save-load serialization consistency (6.2), and live steering under two-timescale execution (6.3).', desc_zh: '拆解观测反馈与回写门控（6.1）、局部世界编辑与存取档序列化一致性（6.2），以及双时间尺度下的实时语义操控（6.3）。' },
+    { num: '07', en: 'Evaluation and Benchmarks (B1–B4 Hierarchy)', zh: '第 7 章 · 评测体系与基准（Sec 7 · B1–B4）', desc_en: 'Structures benchmarks into B1 executable 3D/code construction, B2 structure-to-video fidelity, B3 persistence & causal dynamics, and B4 embodied utility (7.1), auditing judge disagreement and budget matching (7.2).', desc_zh: '按 B1–B4 四级功能评测体系梳理基准协议与指标（7.1），并集中审视评判器偏差、静态字段虚高与等预算公平比较陷阱（7.2）。' },
+    { num: '08', en: 'Downstream Applications', zh: '第 8 章 · 下游应用场景（Sec 8）', desc_en: 'Reviews playable generative game worlds, embodied robotic simulation & policy verification, interactive film/3D previsualization, and scientific/GUI sandbox environments.', desc_zh: '综述可交互游戏世界生成、具身机器人仿真与策略验证、三维影视预演以及软件/GUI 交互沙箱等下游应用。' },
+    { num: '09', en: 'Open Challenges and Future Directions', zh: '第 9 章 · 开放挑战与未来方向（Sec 9）', desc_en: 'Examines the boundary between symbolic code and learned priors, open-world program induction from raw video, verified writeback gates, and sub-100ms end-to-end interactive scaling toward Stage 3.', desc_zh: '探讨代码与神经先验职责划分、无特权状态下的开放视觉程序归纳、可验证回写门控，以及迈向 Stage 3 的低时延实时闭环缩放。' },
+    { num: '10', en: 'Conclusion', zh: '第 10 章 · 结语（Sec 10）', desc_en: 'Synthesizes architectural takeaways for building persistent, controllable, auditable, and visually expressive world models.', desc_zh: '凝练兼具持久一致性、可审计规则、可编程干预与高视觉表现力的世界模型构建准则。' },
   ];
 
   function t(key) {
@@ -615,7 +722,6 @@
     `;
   }
 
-  // Apply Theme, Style, Language
   function applyRootPrefs() {
     document.documentElement.setAttribute('data-theme', STATE.theme);
     document.documentElement.setAttribute('data-style', STATE.style);
@@ -667,27 +773,54 @@
     if (cmdInputEl) cmdInputEl.placeholder = t('cmdPlaceholder');
 
     const statTotalEl = document.getElementById('statTotal');
-    if (statTotalEl) statTotalEl.textContent = DATA.total_sources;
+    if (statTotalEl) statTotalEl.textContent = TOTAL_SOURCES;
 
     const statCutoffEl = document.getElementById('statCutoff');
     if (statCutoffEl) statCutoffEl.textContent = DATA.literature_cutoff;
   }
 
-  // Render Section 1: L0-L4 Spectrum
+  // Render Section 1: Three-Stage Evolution + Sec 2–7 Explorer
   function renderParadigms() {
     const zh = STATE.lang === 'zh';
+
+    const trioEl = document.getElementById('stageTrioGrid');
+    if (trioEl) {
+      trioEl.innerHTML = STAGE_EVOLUTION.map((st) => `
+        <div class="stage-trio-card ${st.focus ? 'is-focus' : ''}">
+          <div class="stage-trio-top">
+            <span class="badge ${st.focus ? 'sand' : 'blue'} mono">${escapeHtml(zh ? st.badge_zh : st.badge)}</span>
+            <button type="button" class="pill-btn" style="height:22px;padding:0 8px;font-size:11px;" data-filter-stage="${escapeHtml(st.id)}">
+              ${zh ? '筛选文献 →' : 'Filter →'}
+            </button>
+          </div>
+          <div class="stage-trio-title">${escapeHtml(zh ? st.title_zh : st.title_en)}</div>
+          <p class="stage-trio-desc">${escapeHtml(zh ? st.desc_zh : st.desc_en)}</p>
+        </div>
+      `).join('');
+
+      trioEl.querySelectorAll('[data-filter-stage]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const stVal = btn.getAttribute('data-filter-stage');
+          clearFilterState();
+          STATE.stageFilter = stVal;
+          renderLibrary();
+          document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
     const rail = document.getElementById('spectrumRail');
-    rail.innerHTML = PARADIGMS.map((p) => {
+    rail.innerHTML = PARTS_META.map((p) => {
+      const sp = SURVEY_PARTS_BY_ID[p.id];
+      const cnt = sp ? sp.count : ((DATA.part_counts && DATA.part_counts[p.id]) || 0);
       const active = p.id === STATE.activeLayer ? 'active' : '';
       const coreClass = p.core ? 'is-core' : '';
-      const coreBadge = p.core
-        ? `<span class="badge sand">${zh ? '核心范畴' : 'Survey Core'}</span>`
-        : `<span class="badge">${zh ? '谱系参照' : 'Spectrum'}</span>`;
+      const cntBadge = `<span class="badge ${p.core ? 'sand' : ''} mono tabular">${cnt} ${zh ? '篇' : 'src'}</span>`;
       return `
         <button type="button" role="tab" aria-selected="${p.id === STATE.activeLayer}" class="layer-tab ${active} ${coreClass}" data-layer="${p.id}">
           <div class="layer-tab-top">
-            <span class="layer-code">${p.id}</span>
-            ${coreBadge}
+            <span class="layer-code">${escapeHtml(p.code)}</span>
+            ${cntBadge}
           </div>
           <div class="layer-name">${escapeHtml(zh ? p.name_zh : p.name_en)}</div>
           <div class="layer-mini">${escapeHtml(zh ? p.mini_zh : p.mini_en)}</div>
@@ -702,13 +835,31 @@
       });
     });
 
-    const cur = PARADIGMS.find((p) => p.id === STATE.activeLayer) || PARADIGMS[2];
+    const cur = PARTS_META.find((p) => p.id === STATE.activeLayer) || PARTS_META[2];
+    const spData = SURVEY_PARTS_BY_ID[cur.id] || {
+      count: (DATA.part_counts && DATA.part_counts[cur.id]) || 0,
+      primary_count: 0,
+      comparison_count: 0,
+      question_en: cur.mini_en,
+      question_zh: cur.mini_zh,
+      subsections: [],
+    };
     const labels = TELEMETRY_LABELS[STATE.lang];
     const stage = document.getElementById('inspectorStage');
 
+    const subsecsHtml = (spData.subsections || []).map((sub) => `
+      <div class="subsec-row">
+        <div class="subsec-row-head">
+          <span class="subsec-row-title"><span class="mono" style="color:var(--aui-sand);margin-right:6px;">§${escapeHtml(sub.key)}</span>${escapeHtml(zh ? sub.title_zh : sub.title_en)}</span>
+          <span class="badge mono tabular">${sub.primary_count}${sub.comparison_count ? ` + ${sub.comparison_count} comp` : ''}</span>
+        </div>
+        <div class="subsec-row-focus">${escapeHtml(zh ? sub.focus_zh : sub.focus_en)}</div>
+      </div>
+    `).join('');
+
     const anchorsHtml = cur.anchors.map((a) => {
       if (a.id && PAPERS_BY_ID[a.id]) {
-        return `<button type="button" class="anchor-chip clickable" data-open-paper="${a.id}"><span>${escapeHtml(a.label)}</span><span style="opacity:0.55">↗</span></button>`;
+        return `<button type="button" class="anchor-chip clickable" data-open-paper="${escapeHtml(a.id)}"><span>${escapeHtml(a.label)}</span><span style="opacity:0.55">↗</span></button>`;
       }
       return `<span class="anchor-chip">${escapeHtml(a.label)}</span>`;
     }).join('');
@@ -716,7 +867,7 @@
     const pipeHtml = cur.pipe.map((step, i) => {
       const node = `
         <div class="pipe-node ${i === cur.highlightIdx ? 'highlight' : ''}">
-          <div class="pipe-node-lbl">${i === 0 ? 'Input' : i === 1 ? 'Rules' : i === 2 ? 'Compute' : i === 3 ? 'State' : 'View'}</div>
+          <div class="pipe-node-lbl">0${i + 1}</div>
           <div class="pipe-node-val">${escapeHtml(step)}</div>
         </div>
       `;
@@ -732,37 +883,24 @@
     `).join('');
 
     const jumpBtn = `<div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button type="button" class="pill-btn primary" data-filter-paradigm="${cur.id}">${zh ? `在文献库中筛选 ${cur.id} 相关工作 →` : `Filter ${cur.id} works in library →`}</button>
-      <button type="button" class="pill-btn" data-jump-matrix="${cur.id}">${zh ? `在系统矩阵对比 ${cur.id} →` : `Compare ${cur.id} in matrix →`}</button>
+      <button type="button" class="pill-btn primary" data-filter-part="${cur.id}">${zh ? `在文献库筛选 ${cur.code}（${spData.count} 篇）→` : `Filter ${cur.code} (${spData.count} sources) in library →`}</button>
+      <button type="button" class="pill-btn" data-jump-matrix="all">${zh ? '对照系统机制矩阵 →' : 'Compare in Mechanism Matrix →'}</button>
     </div>`;
 
     stage.innerHTML = `
       <div>
         <div class="stage-title-row">
-          <span class="badge ${cur.core ? 'sand' : 'blue'} mono">${cur.id}</span>
+          <span class="badge ${cur.core ? 'sand' : 'blue'} mono">${escapeHtml(cur.code)}</span>
           <h3 class="stage-h3">${escapeHtml(zh ? cur.name_zh : cur.name_en)}</h3>
+          <span class="badge mono tabular">${spData.primary_count} ${zh ? '主条目' : 'primary'}${spData.comparison_count ? ` · ${spData.comparison_count} ${zh ? '对照' : 'comparisons'}` : ''}</span>
+        </div>
+        <div style="font-size:12.5px;font-weight:600;color:var(--aui-sand);margin-bottom:6px;">
+          ${escapeHtml(zh ? spData.question_zh : spData.question_en)}
         </div>
         <p class="stage-summary">${escapeHtml(zh ? cur.summary_zh : cur.summary_en)}</p>
-        <div class="kv-grid">
-          <div class="kv-box">
-            <div class="kv-label">${zh ? '谁计算 s_{t+1}（执行器）' : 'Transition Executor'}</div>
-            <div class="kv-val">${escapeHtml(zh ? cur.executor_zh : cur.executor_en)}</div>
-          </div>
-          <div class="kv-box">
-            <div class="kv-label">${zh ? '规则来源（Program Source）' : 'Rule / Program Source'}</div>
-            <div class="kv-val">${escapeHtml(zh ? cur.rule_source_zh : cur.rule_source_en)}</div>
-          </div>
-          <div class="kv-box">
-            <div class="kv-label">${zh ? '状态表示（Authoritative State）' : 'State Representation'}</div>
-            <div class="kv-val">${escapeHtml(zh ? cur.state_zh : cur.state_en)}</div>
-          </div>
-          <div class="kv-box">
-            <div class="kv-label">${zh ? '关键分类边界' : 'Key Classification Boundary'}</div>
-            <div class="kv-val">${escapeHtml(zh ? cur.boundary_zh : cur.boundary_en)}</div>
-          </div>
-        </div>
+        <div class="subsec-stack">${subsecsHtml}</div>
         <div style="margin-bottom:12px;">
-          <div style="font-size:11.5px;color:var(--aui-muted);margin-bottom:6px;">${zh ? '代表性系统与基准（点击条目查看文献详情与 BibTeX）：' : 'Representative systems & anchors (click entries to inspect record & BibTeX):'}</div>
+          <div style="font-size:11.5px;color:var(--aui-muted);margin-bottom:6px;">${zh ? '代表性系统与基准（点击条目查看文献详情与 BibTeX）：' : 'Representative systems & benchmarks (click entries to inspect record & BibTeX):'}</div>
           <div class="anchor-row">${anchorsHtml}</div>
         </div>
         ${jumpBtn}
@@ -771,21 +909,21 @@
       <div class="stage-right">
         <div>
           <div style="font-size:11px;font-weight:600;color:var(--aui-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">
-            ${zh ? '单步因果数据流' : 'Step Transition Dataflow'}
+            ${zh ? '模块关键机制链路' : 'Section Mechanism Pipeline'}
           </div>
           <div class="pipeline-diagram">${pipeHtml}</div>
         </div>
 
         <div>
           <div style="font-size:11px;font-weight:600;color:var(--aui-muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">
-            ${zh ? '范式特性权衡剖面（示意）' : 'Design Trade-off Profile'}
+            ${zh ? '技术维度关注剖面（示意）' : 'Capability & Audit Emphasis'}
           </div>
           <div class="telemetry-bars">${barsHtml}</div>
         </div>
 
         <div class="case-callout">
-          <strong style="color:var(--aui-ink)">${zh ? '诊断案例表现：' : 'Diagnostic Cases: '}</strong>
-          ${escapeHtml(zh ? cur.case_zh : cur.case_en)}
+          <strong style="color:var(--aui-ink)">${zh ? '行为探针与审校要点：' : 'Diagnostic Probe Takeaway: '}</strong>
+          ${escapeHtml(zh ? cur.probe_zh : cur.probe_en)}
         </div>
       </div>
     `;
@@ -793,21 +931,18 @@
     stage.querySelectorAll('[data-open-paper]').forEach((btn) => {
       btn.addEventListener('click', () => openPaperModal(btn.getAttribute('data-open-paper')));
     });
-    stage.querySelectorAll('[data-filter-paradigm]').forEach((btn) => {
+    stage.querySelectorAll('[data-filter-part]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const val = btn.getAttribute('data-filter-paradigm');
+        const val = btn.getAttribute('data-filter-part');
         clearFilterState();
-        STATE.paradigmFilter = val;
-        if (EXTRA_ONLY_PARADIGMS.has(val) || val === 'L3') {
-          STATE.corpusScope = 'all';
-        }
+        STATE.partFilter = val;
         renderLibrary();
         document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
       });
     });
     stage.querySelectorAll('[data-jump-matrix]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        STATE.matrixFilter = btn.getAttribute('data-jump-matrix');
+        STATE.matrixFilter = cur.id === '06' ? 'loop' : 'all';
         renderSystemMatrix();
         const mEl = document.getElementById('matrix');
         if (mEl) mEl.scrollIntoView({ behavior: 'smooth' });
@@ -815,7 +950,7 @@
     });
 
     const pitfallsGrid = document.getElementById('pitfallsGrid');
-    pitfallsGrid.innerHTML = PITFALLS.map((pf) => `
+    pitfallsGrid.innerHTML = GUARDRAILS.map((pf) => `
       <div class="bento-card">
         <div><span class="badge mono">${escapeHtml(pf.badge)}</span></div>
         <h4>${escapeHtml(zh ? pf.title_zh : pf.title_en)}</h4>
@@ -824,7 +959,7 @@
     `).join('');
   }
 
-  // Render Section 2: Split Comparison
+  // Render Section 2: Split Comparison (Stage 1 vs Stage 2)
   function renderComparison() {
     const zh = STATE.lang === 'zh';
     const tabsEl = document.getElementById('caseTabs');
@@ -857,7 +992,7 @@
           <rect x="90" y="29" width="32" height="26" rx="4" fill="#d97706"/>
           <line x1="130" y1="42" x2="430" y2="42" stroke="#d97706" stroke-width="2"/>
           <circle cx="465" cy="42" r="15" stroke="#f04438" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <text x="492" y="46" fill="#c4320a" font-size="11" font-family="monospace">t=40 revisit: boulder evicted from KV window</text>
+          <text x="492" y="46" fill="#c4320a" font-size="11" font-family="monospace">t=40 revisit: boulder evicted from frame window</text>
         </svg>`
       : `<svg width="100%" height="84" viewBox="0 0 760 84" fill="none">
           <rect x="120" y="24" width="120" height="36" rx="6" stroke="#d97706" stroke-width="1.5"/>
@@ -915,53 +1050,53 @@
     `;
   }
 
-  // Render Section 3: 3-Family Showcase
+  // Render Section 3: 3-Family Showcase + 4 Peripheral Library Groups
   function renderFamilies() {
     const zh = STATE.lang === 'zh';
     const meta = {
       worldcoder: {
         num: '01',
-        paradigm: 'L2 · State-Only Dynamics',
+        paradigm: 'Sec 4 · State-Only Dynamics',
         badgeClass: 'blue',
         diagram: `
           <div class="flank-code" style="font-size:10.5px;">
             s_{t+1}, r_t = prog.step(s_t, a_t)<br>
-            <span style="color:var(--aui-muted)"># Transition, planning &amp; repair · No pixel synthesis</span>
+            <span style="color:var(--aui-muted)"># Program induction, planning &amp; repair · Symbolic state</span>
           </div>`,
-        anchors: ['WorldCoder', 'GIF-MCTS', 'TheoryCoder', 'OneLife', 'EMPIRIC'],
+        anchors: ['WorldCoder', 'GIF-MCTS', 'PoE-World', 'Twin', 'OneLife'],
       },
       code_as_world: {
         num: '02',
-        paradigm: 'L2 & L3 · Proxy + Neural Render',
+        paradigm: 'Sec 3–6 · Proxy + Neural Render',
         badgeClass: 'sand',
         diagram: `
           <div class="flank-code" style="font-size:10.5px;">
             s_{t+1} = engine.step(s_t, a_t)<br>
-            o_{t+1} = VideoModel(Π(s_{t+1}), x_0)
+            o_{t+1} = R_θ(Π(s_{t+1}, v_t), mem)
           </div>`,
-        anchors: ['Code World Model', 'PWM', 'AgentGarten', 'Oneira', 'State World Models'],
+        anchors: ['CWM', 'PWM', 'State World Models', 'Oneira', 'Matrix-Game 4.0'],
       },
       vibeworlding: {
         num: '03',
-        paradigm: 'L2 · Full 3D Scene Code',
+        paradigm: 'Sec 3–4 · Full 3D Scene Code',
         badgeClass: 'teal',
         diagram: `
           <div class="flank-code" style="font-size:10.5px;">
             scene = agent.build_3d(spec, assets)<br>
             <span style="color:var(--aui-muted)"># Blender / USD / MuJoCo / Unreal execution</span>
           </div>`,
-        anchors: ['VibeWorlding', 'WorldClaw', 'USDCraft', 'SceneRig', 'Code2Worlds-2'],
+        anchors: ['VibeWorlding', 'WorldClaw', 'USDCraft', 'SceneRig', 'MeshAxiom'],
       },
     };
 
     const grid = document.getElementById('familyGrid');
-    grid.innerHTML = DATA.sections.map((sec) => {
+    grid.innerHTML = (DATA.sections || []).map((sec) => {
       const m = meta[sec.id];
       return `
         <article class="family-card">
           <div class="family-preview">
             <div style="display:flex;align-items:center;justify-content:space-between;">
-              <span class="badge ${m.badgeClass} mono">${m.num} · ${m.paradigm}</span>
+              <span class="badge ${m.badgeClass} mono">${m.num} · ${escapeHtml(m.paradigm)}</span>
               <span class="badge mono tabular">${sec.count} ${zh ? '篇' : 'sources'}</span>
             </div>
             ${m.diagram}
@@ -973,7 +1108,7 @@
             <h3>${escapeHtml(zh ? sec.title_zh : sec.title_en)}</h3>
             <p>${escapeHtml(zh ? sec.description_zh : sec.description_en)}</p>
             <div class="family-footer">
-              <span style="font-size:11.5px;color:var(--aui-muted)">${zh ? '单主类互斥归属' : 'Mutually exclusive primary family'}</span>
+              <span style="font-size:11.5px;color:var(--aui-muted)">${zh ? '主库代码承载分面' : 'Primary code-substrate facet'}</span>
               <button type="button" class="pill-btn" data-jump-section="${sec.id}">${zh ? '浏览该类 →' : 'Filter family →'}</button>
             </div>
           </div>
@@ -984,30 +1119,39 @@
     const others = [
       {
         key: 'gui',
-        badge: 'Other · GUI',
-        count: DATA.group_counts.gui || 21,
-        title_en: 'GUI & Computer-Use World Models',
-        title_zh: 'GUI 与电脑操作世界模型',
-        desc_en: 'Screen, web, and renderable-HTML predictors (Code2World, gWorld, AppDeltaWorld) plus synthesized tool worlds. Kept separate because code carries single-step screens rather than persistent world dynamics.',
-        desc_zh: '手机/桌面/网页与可渲染 HTML 下一屏预测（如 Code2World、gWorld）及合成软件环境。因代码承载的是界面观测而非持久物理/游戏状态，独立于三类主线之外。',
+        badge: 'Group · GUI',
+        count: DATA.group_counts.gui || 26,
+        title_en: 'GUI & Software World Models',
+        title_zh: 'GUI 与软件交互世界模型',
+        desc_en: 'Screen, web, and renderable HTML/DOM state predictors (Web World Models, Code2World, gWorld) plus synthesized tool sandboxes.',
+        desc_zh: '网页、桌面与可渲染 HTML/DOM 状态预测（如 Web World Models、Code2World、gWorld）及合成软件交互沙箱。',
       },
       {
         key: 'benchmark',
-        badge: 'Other · Benchmarks',
-        count: DATA.group_counts.benchmark || 26,
-        title_en: 'Benchmarks & Diagnostic Studies',
-        title_zh: '评测基准与诊断研究',
-        desc_en: 'Grouped into 4 evaluation targets: state-level dynamics (ScratchWorld, GameLogicBench), program-to-video rendering (WorldDraft, PROWBench), 3D world construction (ExeWorldBench), and non-code video WMs (FlipTest).',
-        desc_zh: '按评测靶点分为四组：纯状态动力学、程序到视频渲染（WorldDraft、PROWBench）、3D 世界构建（ExeWorldBench）以及非代码视频世界模型诊断（FlipTest）。',
+        badge: 'Group · Benchmarks',
+        count: DATA.group_counts.benchmark || 49,
+        title_en: 'Benchmarks & Behavioral Probes',
+        title_zh: '评测基准与行为探针（Sec 7）',
+        desc_en: 'Dedicated evaluation suites across B1–B4: executable 3D worlds (ExeWorldBench), proxy-to-video (WorldDraft), and causal persistence (GameLogicBench, WRBench).',
+        desc_zh: '覆盖 B1–B4 四级评测基准与探针：可执行 3D 构建、结构到视频保真度及状态持久性与反事实动力学诊断。',
+      },
+      {
+        key: 'comparator',
+        badge: 'Group · Comparators',
+        count: DATA.group_counts.comparator || 46,
+        title_en: 'Stage 1 & Stage 3 Comparators',
+        title_zh: 'Stage 1 / Stage 3 跨阶段对照',
+        desc_en: 'End-to-end video world models (Sora, Genie, GameNGen, WorldMem) and native 3D/4D + learned-dynamics systems (Marble, PlayGen2, MASS, UniState).',
+        desc_zh: '收录端到端视频世界模型（Sora、Genie、GameNGen、WorldMem）与原生空间/神经动力学代表工作（Marble、PlayGen2、MASS、UniState）。',
       },
       {
         key: 'survey',
         badge: 'Related Surveys',
-        count: DATA.group_counts.survey || 8,
-        title_en: 'Related Surveys & Scope Contrasts',
-        title_zh: '相邻综述与边界对比',
-        desc_en: `${DATA.group_counts.survey || 8} adjacent surveys on video generation harnesses, game AI, text world models, and planning formalizers—each paired with an explicit “How we differ” scope note.`,
-        desc_zh: `收录 ${DATA.group_counts.survey || 8} 篇围绕视频生成智能体框架、游戏 AI、文本世界模型与规划形式化的相邻综述，并逐篇附有明确的边界差异说明。`,
+        count: DATA.group_counts.survey || 15,
+        title_en: 'Adjacent Surveys & Scope Contrasts',
+        title_zh: '相邻综述与边界说明',
+        desc_en: `${DATA.group_counts.survey || 15} adjacent surveys on video world models, 3D scene generation, game AI, and LLM planning—each paired with an explicit scope contrast.`,
+        desc_zh: `收录 ${DATA.group_counts.survey || 15} 篇围绕视频世界模型、三维场景生成、游戏 AI 与规划形式化的相邻综述，逐篇附有边界差异说明。`,
       },
     ];
 
@@ -1015,7 +1159,7 @@
     otherGrid.innerHTML = others.map((o) => `
       <div class="bento-card">
         <div style="display:flex;align-items:center;justify-content:space-between;">
-          <span class="badge mono">${o.badge}</span>
+          <span class="badge mono">${escapeHtml(o.badge)}</span>
           <span class="badge mono tabular">${o.count}</span>
         </div>
         <h4>${escapeHtml(zh ? o.title_zh : o.title_en)}</h4>
@@ -1037,13 +1181,13 @@
     });
   }
 
-  // Render Section 4: Observation Contracts, Evaluation Obligations, Survey Outline
+  // Render Section 4: Conditioning Interfaces, B1–B4 Evaluation Hierarchy, 10-Chapter Blueprint
   function renderFrameworkSection() {
     const zh = STATE.lang === 'zh';
     const tabs = [
-      { id: 'obs', en: 'Observation Contracts (Table 1)', zh: '观测条件契约（综述表 1）' },
-      { id: 'eval', en: 'Evaluation Obligations & B1–B4 (Table 2)', zh: '五项评测义务与 B1–B4 层级（综述表 2）' },
-      { id: 'outline', en: '9-Chapter Survey Blueprint (§1–§9)', zh: '综述九章全文蓝图（§1–§9）' },
+      { id: 'obs', en: 'Sec 5–6 Conditioning & Writeback Regimes', zh: 'Sec 5–6 渲染条件接口与回写门控' },
+      { id: 'eval', en: 'Sec 7 Hierarchy (B1–B4) & Obligations', zh: 'Sec 7 功能评测层级（B1–B4）与证据义务' },
+      { id: 'outline', en: '10-Chapter Manuscript Blueprint (§1–§10)', zh: '综述十章全文蓝图（§1–§10）' },
     ];
     const tabsEl = document.getElementById('frameworkTabs');
     tabsEl.innerHTML = tabs.map((tab) => `
@@ -1065,7 +1209,7 @@
         const header = `<tr class="group-row"><td colspan="5">${escapeHtml(zh ? reg.group_zh : reg.group_en)}</td></tr>`;
         const body = reg.rows.map((r) => {
           const nameCell = r.id && PAPERS_BY_ID[r.id]
-            ? `<button type="button" class="anchor-chip clickable" data-open-paper="${r.id}"><strong>${escapeHtml(r.method)}</strong> ↗</button>`
+            ? `<button type="button" class="anchor-chip clickable" data-open-paper="${escapeHtml(r.id)}"><strong>${escapeHtml(r.method)}</strong> ↗</button>`
             : `<strong>${escapeHtml(r.method)}</strong>`;
           return `
             <tr>
@@ -1073,7 +1217,7 @@
               <td>${escapeHtml(r.upstream)}</td>
               <td class="mono" style="font-size:11.5px;">${escapeHtml(r.cond)}</td>
               <td>${escapeHtml(r.role)}</td>
-              <td><span class="badge ${r.fb.includes('L3') ? 'sand' : ''}">${escapeHtml(r.fb)}</span></td>
+              <td><span class="badge ${/writeback|registration|gate|edits|bake/i.test(r.fb) ? 'sand' : ''}">${escapeHtml(r.fb)}</span></td>
             </tr>
           `;
         }).join('');
@@ -1085,11 +1229,11 @@
           <table class="aui-table">
             <thead>
               <tr>
-                <th>${zh ? '代表系统' : 'Method'}</th>
-                <th>${zh ? '上游权威状态（Upstream State）' : 'Upstream State'}</th>
-                <th>${zh ? '条件接口 Π(s_t, v_t)' : 'Condition Interface Π(s_t, v_t)'}</th>
-                <th>${zh ? '生成渲染器职责 R_θ' : 'Generator Role R_θ'}</th>
-                <th>${zh ? '反馈路径（Feedback Path）' : 'Feedback Path'}</th>
+                <th>${zh ? '代表系统' : 'System'}</th>
+                <th>${zh ? '上游状态载体（Sec 3–4）' : 'Upstream State (Sec 3–4)'}</th>
+                <th>${zh ? '条件投影接口 Π(s_t, v_t)' : 'Condition Interface Π(s_t, v_t)'}</th>
+                <th>${zh ? '生成式渲染职责 R_θ' : 'Generator Role R_θ'}</th>
+                <th>${zh ? '闭环与回写机制（Sec 6）' : 'Loop & Feedback (Sec 6)'}</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
@@ -1100,49 +1244,44 @@
         btn.addEventListener('click', () => openPaperModal(btn.getAttribute('data-open-paper')));
       });
     } else if (STATE.activeFrameworkTab === 'eval') {
+      const cardsHtml = EVAL_TIERS.map((et) => `
+        <div class="bento-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <span class="badge ${et.badgeClass} mono">${et.tier}</span>
+            <span class="badge mono tabular">${et.count} ${zh ? '篇基准' : 'benchmarks'}</span>
+          </div>
+          <h4>${escapeHtml(zh ? et.title_zh : et.title_en)}</h4>
+          <p style="flex:1;">${escapeHtml(zh ? et.desc_zh : et.desc_en)}</p>
+          <div>
+            <button type="button" class="pill-btn" data-jump-etier="${et.tier}">
+              ${zh ? `筛选 ${et.tier} (${et.count}) →` : `Filter ${et.tier} (${et.count}) →`}
+            </button>
+          </div>
+        </div>
+      `).join('');
+
       const rowsHtml = EVAL_OBLIGATIONS.map((ob) => `
         <tr>
           <td><strong>${escapeHtml(zh ? ob.name_zh : ob.name_en)}</strong></td>
           <td>${escapeHtml(zh ? ob.proves_zh : ob.proves_en)}</td>
           <td style="color:var(--aui-muted)">${escapeHtml(zh ? ob.not_zh : ob.not_en)}</td>
           <td>
-            <button type="button" class="pill-btn" data-jump-btarget="${ob.target}">
-              ${zh ? '对应基准 →' : 'Benchmarks →'}
+            <button type="button" class="pill-btn" data-jump-etier="${ob.tier}">
+              ${zh ? `${ob.tier} 基准 →` : `${ob.tier} Benches →`}
             </button>
           </td>
         </tr>
       `).join('');
 
       stage.innerHTML = `
-        <div class="bento-4">
-          <div class="bento-card">
-            <span class="badge blue mono">B1 · Visual Realization</span>
-            <h4>${zh ? '视觉与程序对齐评测' : 'Program-to-Video Rendering'}</h4>
-            <p>${zh ? '评测渲染器是否忠实呈现程序指定的运动、相机与属性（如 WorldDraft、PROWBench）。' : 'Tests whether video models render program-specified kinematics, events, and attributes (WorldDraft, PROWBench).'}</p>
-          </div>
-          <div class="bento-card">
-            <span class="badge teal mono">B2 · Executable Worlds</span>
-            <h4>${zh ? '可执行三维与游戏构建' : 'Executable 3D & Game Worlds'}</h4>
-            <p>${zh ? '通过隐藏契约与场景检查检验完整 3D/游戏世界构建（如 ExeWorldBench、VibePrevisBench、OCTAVE）。' : 'Checks executable 3D/game generation against runtime contracts (ExeWorldBench, VibePrevisBench, OCTAVE).'}</p>
-          </div>
-          <div class="bento-card">
-            <span class="badge sand mono">B3 · Causal Dynamics</span>
-            <h4>${zh ? '状态动力学与反事实推理' : 'Dynamics & Counterfactuals'}</h4>
-            <p>${zh ? '采用变化字段指标与严格配对测试状态演化（如 ScratchWorld、GameLogicBench、FlipTest）。' : 'Uses changed-field assertions and boundary flips to isolate causal state (ScratchWorld, GameLogicBench, FlipTest).'}</p>
-          </div>
-          <div class="bento-card">
-            <span class="badge purple mono">B4 · Online Adaptation</span>
-            <h4>${zh ? '主动探索与模型学习适应' : 'World-Model Learning & Repair'}</h4>
-            <p>${zh ? '在无奖励探索与交互预算下检验环境级查询与在线修订（如 WorldTest / AutumnBench）。' : 'Evaluates environment-level queries and belief revision after exploration (WorldTest / AutumnBench, StateAliasBench).'}</p>
-          </div>
-        </div>
+        <div class="bento-4">${cardsHtml}</div>
         <div class="table-wrap">
           <table class="aui-table">
             <thead>
               <tr>
                 <th>${zh ? '证据义务（Obligation）' : 'Evidence Obligation'}</th>
                 <th>${zh ? '核心检验问题与所需证据' : 'Question & Required Evidence'}</th>
-                <th>${zh ? '该指标不能证明什么（常见过度外推）' : 'What It Does NOT Establish'}</th>
+                <th>${zh ? '该指标不能证明什么（防止过度外推）' : 'What It Does NOT Establish'}</th>
                 <th>${zh ? '检索基准' : 'Explore'}</th>
               </tr>
             </thead>
@@ -1150,12 +1289,12 @@
           </table>
         </div>
       `;
-      stage.querySelectorAll('[data-jump-btarget]').forEach((btn) => {
+      stage.querySelectorAll('[data-jump-etier]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const targetB = btn.getAttribute('data-jump-btarget');
+          const targetTier = btn.getAttribute('data-jump-etier');
           clearFilterState();
-          STATE.sectionFilter = 'benchmark';
-          STATE.benchmarkSubFilter = targetB;
+          STATE.partFilter = '07';
+          STATE.evalTierFilter = targetTier;
           renderLibrary();
           document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
         });
@@ -1187,7 +1326,7 @@
     }
   }
 
-  // Render Section 4.5: GenRender-Style L0-L4 Master System Comparison Matrix
+  // Render Section 4.5: Code World Model & Cross-Stage Mechanism Matrix
   function renderSystemMatrix() {
     const pillsEl = document.getElementById('matrixPills');
     const theadEl = document.getElementById('matrixThead');
@@ -1196,25 +1335,26 @@
     if (!pillsEl || !theadEl || !tbodyEl) return;
 
     const zh = STATE.lang === 'zh';
-    const counts = { all: SYSTEM_MATRIX.length, rt: 0 };
+    const counts = { all: SYSTEM_MATRIX.length, audited: 0, loop: 0, rt: 0, 'Stage 2': 0, 'Stage 3': 0, 'Stage 1': 0 };
     SYSTEM_MATRIX.forEach((s) => {
-      counts[s.paradigm] = (counts[s.paradigm] || 0) + 1;
+      counts[s.stage] = (counts[s.stage] || 0) + 1;
+      if (s.audited) counts.audited += 1;
+      if (s.closed_loop) counts.loop += 1;
       if (s.realtime) counts.rt += 1;
     });
 
     const pillDefs = [
-      { id: 'all', label: zh ? '全部系统' : 'All Systems', cnt: counts.all },
-      { id: 'L0', label: zh ? 'L0 · 手写引擎' : 'L0 · Engines', cnt: counts.L0 || 0 },
-      { id: 'L1', label: zh ? 'L1 · 提示词直推' : 'L1 · Next-State LM', cnt: counts.L1 || 0 },
-      { id: 'L2', label: zh ? 'L2 · 代码世界模型' : 'L2 · Code WM', cnt: counts.L2 || 0 },
-      { id: 'L3', label: zh ? 'L3 · 共享/写回' : 'L3 · Shared / Writeback', cnt: counts.L3 || 0 },
-      { id: 'L4', label: zh ? 'L4 · 神经世界模型' : 'L4 · Neural WM', cnt: counts.L4 || 0 },
-      { id: 'Unlabeled', label: zh ? '无标签对照' : 'Unlabeled', cnt: counts.Unlabeled || 0 },
+      { id: 'all', label: zh ? '全部代表系统' : 'All Systems', cnt: counts.all },
+      { id: 'audited', label: zh ? '机制矩阵深读样例' : 'Audited Core', cnt: counts.audited },
+      { id: 'Stage 2', label: zh ? 'Stage 2 · 代码世界模型' : 'Stage 2 · Code WM', cnt: counts['Stage 2'] || 0 },
+      { id: 'Stage 3', label: zh ? 'Stage 3 · 3D/4D 与神经协同' : 'Stage 3 · 3D/4D + Neural', cnt: counts['Stage 3'] || 0 },
+      { id: 'Stage 1', label: zh ? 'Stage 1 · 视频模型对照' : 'Stage 1 · Video / Ref', cnt: counts['Stage 1'] || 0 },
+      { id: 'loop', label: zh ? 'Sec 6 · 闭环回写/编辑' : 'Sec 6 · Closed-Loop', cnt: counts.loop },
       { id: 'rt', label: zh ? '⚡ 实时 / 流式' : '⚡ Real-Time / Stream', cnt: counts.rt },
     ];
 
     pillsEl.innerHTML = pillDefs.map((p) => `
-      <button type="button" class="mpill ${STATE.matrixFilter === p.id ? 'active' : ''}" data-mfilter="${p.id}">
+      <button type="button" class="mpill ${STATE.matrixFilter === p.id ? 'active' : ''}" data-mfilter="${escapeHtml(p.id)}">
         <span>${escapeHtml(p.label)}</span>
         <span class="mpill-cnt">${p.cnt}</span>
       </button>
@@ -1230,26 +1370,30 @@
     theadEl.innerHTML = `
       <tr>
         <th>${zh ? '代表系统' : 'System'}</th>
-        <th>${zh ? '范式' : 'Paradigm'}</th>
-        <th>${zh ? '转移执行器 F' : 'Transition Executor'}</th>
-        <th>${zh ? '权威状态表示 s_t' : 'Authoritative State'}</th>
-        <th>${zh ? '观测条件接口 Π(s_t)' : 'Condition Π(s_t)'}</th>
-        <th>${zh ? '反馈路径' : 'Feedback Path'}</th>
-        <th>${zh ? '运行速率' : 'Mode / Speed'}</th>
+        <th>${zh ? '阶段 / 模块' : 'Stage & Parts'}</th>
+        <th>${zh ? 'Sec 3 · 持久状态载体' : 'Sec 3 · Persistent State'}</th>
+        <th>${zh ? 'Sec 4 · 程序获取与执行' : 'Sec 4 · Dynamics & Control'}</th>
+        <th>${zh ? 'Sec 5 · 神经渲染条件' : 'Sec 5 · Rendering Interface'}</th>
+        <th>${zh ? 'Sec 6 · 闭环回写与编辑' : 'Sec 6 · Loop & Writeback'}</th>
+        <th>${zh ? '运行模式' : 'Runtime Mode'}</th>
       </tr>
     `;
 
     const mq = STATE.matrixQuery.trim().toLowerCase();
     const rows = SYSTEM_MATRIX.filter((s) => {
-      if (STATE.matrixFilter === 'rt') {
+      if (STATE.matrixFilter === 'audited') {
+        if (!s.audited) return false;
+      } else if (STATE.matrixFilter === 'loop') {
+        if (!s.closed_loop) return false;
+      } else if (STATE.matrixFilter === 'rt') {
         if (!s.realtime) return false;
-      } else if (STATE.matrixFilter !== 'all' && s.paradigm !== STATE.matrixFilter) {
+      } else if (STATE.matrixFilter !== 'all' && s.stage !== STATE.matrixFilter) {
         return false;
       }
       if (mq) {
         const pRec = PAPERS_BY_ID[s.id];
         const hay = [
-          s.name, s.id, s.paradigm, s.executor_en, s.executor_zh,
+          s.name, s.id, s.stage, s.parts, s.executor_en, s.executor_zh,
           s.state_en, s.state_zh, s.cond_en, s.cond_zh, s.fb_en, s.fb_zh, s.speed,
           pRec ? `${pRec.title} ${pRec.authors.join(' ')} ${pRec.tags.join(' ')}` : '',
         ].join(' ').toLowerCase();
@@ -1266,32 +1410,35 @@
       tbodyEl.innerHTML = `
         <tr>
           <td colspan="7" style="text-align:center;padding:24px;color:var(--aui-muted);">
-            ${zh ? '无匹配系统，请清空矩阵检索词或切换上方标签。' : 'No matching systems in matrix. Try clearing the matrix filter.'}
+            ${zh ? '无匹配系统，请清空矩阵检索词或切换上方筛选标签。' : 'No matching systems in matrix. Try clearing the matrix filter.'}
           </td>
         </tr>
       `;
       return;
     }
 
-    const parBadge = (par) => {
-      if (par === 'L2' || par === 'L3') return 'sand';
-      if (par === 'L0') return 'teal';
-      if (par === 'L1') return 'amber';
-      if (par === 'L4') return 'blue';
+    const stageBadgeClass = (st) => {
+      if (st === 'Stage 2') return 'sand';
+      if (st === 'Stage 3') return 'teal';
+      if (st === 'Stage 1') return 'blue';
       return '';
     };
 
     tbodyEl.innerHTML = rows.map((s) => {
       const hasRec = Boolean(PAPERS_BY_ID[s.id]);
+      const auditMark = s.audited ? `<span class="badge sand mono" style="height:17px;font-size:10px;margin-left:4px;">FT</span>` : '';
       const sysCell = hasRec
-        ? `<button type="button" class="matrix-sys-btn" data-open-paper="${escapeHtml(s.id)}"><span>${escapeHtml(s.name)}</span><span style="font-size:10.5px;opacity:0.55;">↗</span></button>`
-        : `<strong>${escapeHtml(s.name)}</strong>`;
+        ? `<button type="button" class="matrix-sys-btn" data-open-paper="${escapeHtml(s.id)}"><span>${escapeHtml(s.name)}</span><span style="font-size:10.5px;opacity:0.55;">↗</span></button>${auditMark}`
+        : `<strong>${escapeHtml(s.name)}</strong>${auditMark}`;
       return `
         <tr>
           <td style="white-space:nowrap;">${sysCell}</td>
-          <td><span class="badge ${parBadge(s.paradigm)} mono">${escapeHtml(s.paradigm)}</span></td>
-          <td>${escapeHtml(zh ? s.executor_zh : s.executor_en)}</td>
+          <td style="white-space:nowrap;">
+            <span class="badge ${stageBadgeClass(s.stage)} mono">${escapeHtml(s.stage)}</span>
+            <span class="mono" style="font-size:10.5px;color:var(--aui-muted);margin-left:4px;">${escapeHtml(s.parts)}</span>
+          </td>
           <td>${escapeHtml(zh ? s.state_zh : s.state_en)}</td>
+          <td>${escapeHtml(zh ? s.executor_zh : s.executor_en)}</td>
           <td class="mono" style="font-size:11.5px;">${escapeHtml(zh ? s.cond_zh : s.cond_en)}</td>
           <td>${escapeHtml(zh ? s.fb_zh : s.fb_en)}</td>
           <td><span class="rt-chip ${s.realtime ? 'is-rt' : ''}">${escapeHtml(s.speed)}</span></td>
@@ -1306,12 +1453,21 @@
 
   // Filter & Sort Papers
   function getActivePool() {
-    return STATE.corpusScope === 'all' ? ALL_PAPERS : DATA.papers;
+    return STATE.corpusScope === 'organized' ? ORGANIZED_PAPERS : ALL_PAPERS;
   }
 
   function filterPaperPool(pool) {
     const q = STATE.search.trim().toLowerCase();
     return pool.filter((p) => {
+      if (STATE.partFilter !== 'all') {
+        if (!Array.isArray(p.repo_secs) || !p.repo_secs.includes(STATE.partFilter)) return false;
+      }
+      if (STATE.evalTierFilter !== 'all') {
+        if (p.eval_tier !== STATE.evalTierFilter) return false;
+      }
+      if (STATE.stageFilter !== 'all') {
+        if (p.stage !== STATE.stageFilter) return false;
+      }
       if (STATE.sectionFilter !== 'all') {
         if (['worldcoder', 'code_as_world', 'vibeworlding'].includes(STATE.sectionFilter)) {
           if (p.section !== STATE.sectionFilter) return false;
@@ -1321,13 +1477,6 @@
       }
       if (STATE.sectionFilter === 'benchmark' && STATE.benchmarkSubFilter !== 'all') {
         if (p.benchmark_target !== STATE.benchmarkSubFilter) return false;
-      }
-      if (STATE.paradigmFilter !== 'all') {
-        if (STATE.paradigmFilter === 'L3') {
-          if (p.paradigm !== 'L3' && p.paradigm !== 'L2-L3' && !p.feedback_regime) return false;
-        } else if (p.paradigm !== STATE.paradigmFilter) {
-          return false;
-        }
       }
       if (STATE.roleFilter !== 'all') {
         if (STATE.roleFilter === 'both') {
@@ -1348,8 +1497,21 @@
       }
       if (q) {
         const hay = [
-          p.title, p.alias || '', p.id, p.citation_key || '', p.authors.join(' '),
-          p.tags.join(' '), p.paradigm || '', p.summary_en, p.summary_zh, p.feedback_regime || '',
+          p.title,
+          p.alias || '',
+          p.id,
+          p.citation_key || '',
+          p.date_sort || '',
+          p.date_display || '',
+          p.authors.join(' '),
+          p.tags.join(' '),
+          p.stage || '',
+          (p.repo_secs || []).map((s) => `sec ${Number(s)} sec${s}`).join(' '),
+          (p.repo_subsecs || []).join(' '),
+          p.eval_tier || '',
+          p.summary_en,
+          p.summary_zh,
+          p.feedback_regime || '',
         ].join(' ').toLowerCase();
         if (!hay.includes(q)) return false;
       }
@@ -1374,16 +1536,11 @@
     if (p.section === 'worldcoder') return zh ? '01 · 程序化动力学' : '01 · WorldCoder-type';
     if (p.section === 'code_as_world') return zh ? '02 · 白模 + 神经渲染' : '02 · Code-as-World';
     if (p.section === 'vibeworlding') return zh ? '03 · 3D 世界构建' : '03 · VibeWorlding';
-    if (p.unassigned_group === 'gui') return zh ? '其他 · GUI 世界模型' : 'Other · GUI';
-    if (p.unassigned_group === 'benchmark') return zh ? `基准 · ${p.benchmark_target}` : `Benchmark · ${p.benchmark_target}`;
-    if (p.unassigned_group === 'comparator') return zh ? `范式对照 · ${p.paradigm}` : `Comparator · ${p.paradigm}`;
-    if (p.unassigned_group === 'survey') return zh ? '相关综述' : 'Related Survey';
-    if (p.unassigned_group === 'survey_ref') {
-      if (p.paradigm === 'Context') return zh ? '综述引用 · 条件渲染上下文' : 'Survey Ref · Context';
-      if (p.paradigm === 'Unlabeled') return zh ? '综述引用 · 无标签对照' : 'Survey Ref · Unlabeled';
-      return zh ? `综述谱系对照 · ${p.paradigm}` : `Survey Ref · ${p.paradigm}`;
-    }
-    return 'Other';
+    if (p.unassigned_group === 'gui') return zh ? '其他 · GUI 世界模型' : 'Group · GUI';
+    if (p.unassigned_group === 'benchmark') return zh ? `基准 · ${p.eval_tier || p.benchmark_target || 'Eval'}` : `Benchmark · ${p.eval_tier || p.benchmark_target || 'Eval'}`;
+    if (p.unassigned_group === 'comparator') return zh ? `对照 · ${p.stage}` : `Comparator · ${p.stage}`;
+    if (p.unassigned_group === 'survey') return zh ? '相邻综述' : 'Related Survey';
+    return 'Library';
   }
 
   function familyBadgeClass(p) {
@@ -1393,27 +1550,26 @@
     if (p.unassigned_group === 'benchmark') return 'amber';
     if (p.unassigned_group === 'gui') return 'purple';
     if (p.unassigned_group === 'comparator') {
-      if (p.paradigm === 'L1') return 'amber';
-      if (p.paradigm === 'L4') return 'blue';
-      return 'sand';
-    }
-    if (p.unassigned_group === 'survey_ref') {
-      if (p.paradigm === 'L3') return 'sand';
-      if (p.paradigm === 'L0') return 'teal';
-      if (p.paradigm === 'L1') return 'amber';
-      if (p.paradigm === 'L4') return 'blue';
+      return p.stage === 'Stage 3' ? 'teal' : 'blue';
     }
     return '';
   }
 
-  // Render Sidebar + Quick L0-L4 Bar + Paper List
+  function partsBadgeText(p) {
+    if (p.repo_secs && p.repo_secs.length) {
+      return p.repo_secs.map((s) => `Sec ${Number(s)}`).join(' · ');
+    }
+    return STATE.lang === 'zh' ? '扩展主库' : 'Ext. Library';
+  }
+
+  // Render Sidebar + Quick Sec 2–7 Bar + Paper List
   function renderLibrary() {
     const zh = STATE.lang === 'zh';
     const scopeCoreBtn = document.getElementById('scopeCoreBtn');
     const scopeAllBtn = document.getElementById('scopeAllBtn');
     if (scopeCoreBtn && scopeAllBtn) {
-      scopeCoreBtn.classList.toggle('active', STATE.corpusScope === 'core');
-      scopeAllBtn.classList.toggle('active', STATE.corpusScope === 'all');
+      scopeCoreBtn.classList.toggle('active', STATE.corpusScope === 'all');
+      scopeAllBtn.classList.toggle('active', STATE.corpusScope === 'organized');
     }
 
     const searchEl = document.getElementById('searchInput');
@@ -1421,29 +1577,29 @@
     const masterSearchEl = document.getElementById('masterSearchInput');
     if (masterSearchEl && masterSearchEl.value !== STATE.search) masterSearchEl.value = STATE.search;
 
+    const stageCounts = {};
+    ALL_PAPERS.forEach((p) => {
+      stageCounts[p.stage] = (stageCounts[p.stage] || 0) + 1;
+    });
+
     const quickBar = document.getElementById('quickParadigmBar');
     if (quickBar) {
-      const pCounts = {};
-      ALL_PAPERS.forEach((p) => {
-        pCounts[p.paradigm] = (pCounts[p.paradigm] || 0) + 1;
-      });
-      const l3Total = ALL_PAPERS.filter((p) => p.paradigm === 'L3' || p.paradigm === 'L2-L3' || p.feedback_regime).length;
-      const isCleanFilters = STATE.sectionFilter === 'all' && STATE.paradigmFilter === 'all' && STATE.roleFilter === 'all' && STATE.depthFilter === 'all' && STATE.yearFilter === 'all';
+      const isCleanFilters = STATE.partFilter === 'all' && STATE.evalTierFilter === 'all' && STATE.stageFilter === 'all' && STATE.sectionFilter === 'all' && STATE.roleFilter === 'all' && STATE.depthFilter === 'all' && STATE.yearFilter === 'all';
       const quickDefs = [
-        { id: 'core_all', label: zh ? '核心目录' : 'Core Corpus', cnt: DATA.total_sources, active: STATE.corpusScope === 'core' && isCleanFilters },
-        { id: 'survey_all', label: zh ? '综述全量' : 'All Survey Works', cnt: TOTAL_SURVEY_WORKS, active: STATE.corpusScope === 'all' && isCleanFilters },
-        { id: 'L0', label: zh ? 'L0 · 手写引擎' : 'L0 · Engines', cnt: pCounts.L0 || 0, active: STATE.paradigmFilter === 'L0' },
-        { id: 'L1', label: zh ? 'L1 · 提示词直推' : 'L1 · Prompted LM', cnt: pCounts.L1 || 0, active: STATE.paradigmFilter === 'L1' },
-        { id: 'L2', label: zh ? 'L2 · 代码世界' : 'L2 · Code WM', cnt: pCounts.L2 || 0, active: STATE.paradigmFilter === 'L2' },
-        { id: 'L3', label: zh ? 'L3 · 共享/写回' : 'L3 · Writeback', cnt: l3Total, active: STATE.paradigmFilter === 'L3' },
-        { id: 'L4', label: zh ? 'L4 · 神经动力学' : 'L4 · Neural WM', cnt: pCounts.L4 || 0, active: STATE.paradigmFilter === 'L4' },
-        { id: 'Unlabeled', label: zh ? '无标签对照' : 'Unlabeled', cnt: pCounts.Unlabeled || 0, active: STATE.paradigmFilter === 'Unlabeled' },
-        { id: 'sec:benchmark', label: zh ? '评测基准' : 'Benchmarks', cnt: DATA.group_counts.benchmark || 0, active: STATE.sectionFilter === 'benchmark' },
-        { id: 'GUI', label: 'GUI', cnt: DATA.group_counts.gui || 0, active: STATE.paradigmFilter === 'GUI' || STATE.sectionFilter === 'gui' },
-        { id: 'Context', label: zh ? '§5 渲染上下文' : '§5 Context', cnt: pCounts.Context || 0, active: STATE.paradigmFilter === 'Context' },
+        { id: 'scope:all', label: zh ? '全量文献库' : 'Full Library', cnt: TOTAL_SOURCES, active: STATE.corpusScope === 'all' && isCleanFilters },
+        { id: 'scope:organized', label: zh ? 'Sec 2–7 归档' : 'Sec 2–7 Core', cnt: ORGANIZED_COUNT, active: STATE.corpusScope === 'organized' && isCleanFilters },
+        { id: 'part:02', label: zh ? 'Sec 2 · 基础演化' : 'Sec 2 · Foundations', cnt: DATA.part_counts['02'] || 39, active: STATE.partFilter === '02' },
+        { id: 'part:03', label: zh ? 'Sec 3 · 状态载体' : 'Sec 3 · World State', cnt: DATA.part_counts['03'] || 44, active: STATE.partFilter === '03' },
+        { id: 'part:04', label: zh ? 'Sec 4 · 动力学控制' : 'Sec 4 · Dynamics', cnt: DATA.part_counts['04'] || 51, active: STATE.partFilter === '04' },
+        { id: 'part:05', label: zh ? 'Sec 5 · 神经渲染' : 'Sec 5 · Rendering', cnt: DATA.part_counts['05'] || 53, active: STATE.partFilter === '05' },
+        { id: 'part:06', label: zh ? 'Sec 6 · 闭环回写' : 'Sec 6 · Loop', cnt: DATA.part_counts['06'] || 35, active: STATE.partFilter === '06' },
+        { id: 'part:07', label: zh ? 'Sec 7 · 评测 B1–B4' : 'Sec 7 · Eval B1–B4', cnt: DATA.part_counts['07'] || 52, active: STATE.partFilter === '07' },
+        { id: 'stage:Stage 2', label: 'Stage 2', cnt: stageCounts['Stage 2'] || 0, active: STATE.stageFilter === 'Stage 2' },
+        { id: 'stage:Stage 3', label: 'Stage 3', cnt: stageCounts['Stage 3'] || 0, active: STATE.stageFilter === 'Stage 3' },
+        { id: 'stage:Stage 1', label: 'Stage 1', cnt: stageCounts['Stage 1'] || 0, active: STATE.stageFilter === 'Stage 1' },
       ];
       quickBar.innerHTML = quickDefs.map((q) => `
-        <button type="button" class="mpill ${q.active ? 'active' : ''}" data-qpar="${q.id}">
+        <button type="button" class="mpill ${q.active ? 'active' : ''}" data-qpar="${escapeHtml(q.id)}">
           <span>${escapeHtml(q.label)}</span>
           <span class="mpill-cnt">${q.cnt}</span>
         </button>
@@ -1457,54 +1613,103 @@
           STATE.search = keepSearch;
           if (searchEl) searchEl.value = keepSearch;
           if (masterSearchEl) masterSearchEl.value = keepSearch;
-          if (val === 'core_all') {
-            STATE.corpusScope = 'core';
-          } else if (val === 'survey_all') {
+          if (val === 'scope:all') {
             STATE.corpusScope = 'all';
-          } else if (val === 'sec:benchmark') {
-            STATE.corpusScope = 'core';
-            STATE.sectionFilter = 'benchmark';
-          } else if (val === 'GUI') {
-            STATE.corpusScope = 'core';
-            STATE.paradigmFilter = 'GUI';
-          } else {
-            STATE.paradigmFilter = val;
-            if (EXTRA_ONLY_PARADIGMS.has(val) || val === 'L3') {
-              STATE.corpusScope = 'all';
-            }
+          } else if (val === 'scope:organized') {
+            STATE.corpusScope = 'organized';
+          } else if (val.startsWith('part:')) {
+            STATE.partFilter = val.slice(5);
+          } else if (val.startsWith('stage:')) {
+            STATE.stageFilter = val.slice(6);
           }
           renderLibrary();
         });
       });
     }
 
-    const activeTotal = STATE.corpusScope === 'all' ? TOTAL_SURVEY_WORKS : DATA.total_sources;
+    // Sidebar Group 1: Sec 2–7 Repository Parts + B1–B4 + Stage 1–3
+    const partOptions = [
+      { id: 'all', label: zh ? '全部模块范围' : 'All library parts', count: STATE.corpusScope === 'organized' ? ORGANIZED_COUNT : TOTAL_SOURCES },
+      { id: '02', label: zh ? 'Sec 2 · 基础与范式演化' : 'Sec 2 · Foundations & Evolution', count: DATA.part_counts['02'] || 39 },
+      { id: '03', label: zh ? 'Sec 3 · 世界状态载体' : 'Sec 3 · World State Substrates', count: DATA.part_counts['03'] || 44 },
+      { id: '04', label: zh ? 'Sec 4 · 世界动力学与控制' : 'Sec 4 · Dynamics & Control', count: DATA.part_counts['04'] || 51 },
+      { id: '05', label: zh ? 'Sec 5 · 生成式神经渲染' : 'Sec 5 · Generative Rendering', count: DATA.part_counts['05'] || 53 },
+      { id: '06', label: zh ? 'Sec 6 · 闭环反馈与编辑' : 'Sec 6 · Closing the Loop', count: DATA.part_counts['06'] || 35 },
+      { id: '07', label: zh ? 'Sec 7 · 评测体系 B1–B4' : 'Sec 7 · Evaluation (B1–B4)', count: DATA.part_counts['07'] || 52 },
+    ];
+
+    let tierSubHtml = '';
+    if (STATE.partFilter === '07' || STATE.evalTierFilter !== 'all') {
+      const et = DATA.eval_tier_counts || {};
+      const tSubs = [
+        ['all', zh ? '全部 B1–B4 层级' : 'All B1–B4 tiers'],
+        ['B1', `→ B1 · 3D/Code Exec (${et.B1 || 16})`],
+        ['B2', `→ B2 · Proxy→Video (${et.B2 || 9})`],
+        ['B3', `→ B3 · Persistence & Causal (${et.B3 || 21})`],
+        ['B4', `→ B4 · Embodied Utility (${et.B4 || 3})`],
+      ];
+      tierSubHtml = `<div style="padding-left:10px;display:flex;flex-direction:column;gap:2px;margin-top:2px;">` +
+        tSubs.map(([val, lbl]) => `
+          <button type="button" class="filter-btn ${STATE.evalTierFilter === val ? 'active' : ''}" data-etier="${val}" style="font-size:11.5px;padding:4px 8px;">
+            <span>${escapeHtml(lbl)}</span>
+          </button>
+        `).join('') + `</div>`;
+    }
+
+    const stageOptions = [
+      ['all', zh ? '全部演化阶段' : 'All evolution stages', TOTAL_SOURCES],
+      ['Stage 2', zh ? 'Stage 2 · 代码世界模型' : 'Stage 2 · Code World Models', stageCounts['Stage 2'] || 0],
+      ['Stage 3', zh ? 'Stage 3 · 原生 3D/4D + 神经' : 'Stage 3 · 3D/4D + Neural', stageCounts['Stage 3'] || 0],
+      ['Stage 1', zh ? 'Stage 1 · 端到端视频模型' : 'Stage 1 · Video World Models', stageCounts['Stage 1'] || 0],
+      ['Evaluation', zh ? '评测基准与探针' : 'Evaluation & Probes', stageCounts.Evaluation || 0],
+      ['Survey', zh ? '相邻领域综述' : 'Related Surveys', stageCounts.Survey || 0],
+    ];
+
+    document.getElementById('paradigmFilterGroup').innerHTML = `
+      <div class="filter-heading">${zh ? '仓库技术模块 (Sec 2–7)' : 'Repository Part (Sec 2–7)'}</div>
+      ${partOptions.map((o) => `
+        <button type="button" class="filter-btn ${STATE.partFilter === o.id ? 'active' : ''}" data-part="${o.id}">
+          <span>${escapeHtml(o.label)}</span>
+          <span class="filter-count tabular">${o.count}</span>
+        </button>
+        ${o.id === '07' ? tierSubHtml : ''}
+      `).join('')}
+      <div class="filter-heading" style="margin-top:12px;">${zh ? '三阶段演化视角' : 'Evolution Stage'}</div>
+      ${stageOptions.map(([id, lbl, cnt]) => `
+        <button type="button" class="filter-btn ${STATE.stageFilter === id ? 'active' : ''}" data-stage="${escapeHtml(id)}">
+          <span>${escapeHtml(lbl)}</span>
+          <span class="filter-count tabular">${cnt}</span>
+        </button>
+      `).join('')}
+    `;
+
+    // Sidebar Group 2: Secondary Substrate Family & Group
+    const activeTotal = STATE.corpusScope === 'organized' ? ORGANIZED_COUNT : TOTAL_SOURCES;
     const secOptions = [
-      { id: 'all', label: zh ? '全部文献' : 'All sources', count: activeTotal },
+      { id: 'all', label: zh ? '全部载体分组' : 'All substrate groups', count: activeTotal },
       { id: 'worldcoder', label: zh ? '01 · 程序化动力学' : '01 · WorldCoder-type', count: DATA.section_counts.worldcoder },
       { id: 'code_as_world', label: zh ? '02 · 白模 + 神经渲染' : '02 · Code-as-World', count: DATA.section_counts.code_as_world },
       { id: 'vibeworlding', label: zh ? '03 · 3D 世界构建' : '03 · VibeWorlding-type', count: DATA.section_counts.vibeworlding },
-      { id: 'gui', label: zh ? '其他 · GUI 世界模型' : 'Other · GUI Models', count: DATA.group_counts.gui },
-      { id: 'benchmark', label: zh ? '其他 · 评测基准' : 'Other · Benchmarks', count: DATA.group_counts.benchmark },
-      { id: 'comparator', label: zh ? '其他 · 范式对照' : 'Other · Comparators', count: DATA.group_counts.comparator || 0 },
-      { id: 'survey', label: zh ? '相关综述对比' : 'Related Surveys', count: DATA.group_counts.survey },
-      { id: 'survey_ref', label: zh ? '综述 L0–L4 谱系参照' : 'Survey L0–L4 Refs', count: EXTRA_REFS.length },
+      { id: 'gui', label: zh ? '其他 · GUI 世界模型' : 'Group · GUI Models', count: DATA.group_counts.gui },
+      { id: 'benchmark', label: zh ? '其他 · 评测基准' : 'Group · Benchmarks', count: DATA.group_counts.benchmark },
+      { id: 'comparator', label: zh ? '其他 · 跨阶段对照' : 'Group · Comparators', count: DATA.group_counts.comparator || 0 },
+      { id: 'survey', label: zh ? '相邻综述对比' : 'Related Surveys', count: DATA.group_counts.survey },
     ];
 
     let benchSubHtml = '';
     if (STATE.sectionFilter === 'benchmark') {
       const btCounts = {};
-      DATA.papers.forEach((p) => {
+      ALL_PAPERS.forEach((p) => {
         if (p.unassigned_group === 'benchmark' && p.benchmark_target) {
           btCounts[p.benchmark_target] = (btCounts[p.benchmark_target] || 0) + 1;
         }
       });
       const subs = [
         ['all', zh ? '全部评测靶点' : 'All targets'],
-        ['worldcoder', `→ worldcoder (${btCounts.worldcoder || 0})`],
-        ['code_as_world', `→ code_as_world (${btCounts.code_as_world || 0})`],
-        ['vibeworlding', `→ vibeworlding (${btCounts.vibeworlding || 0})`],
-        ['video_wm', `→ video_wm / L4 (${btCounts.video_wm || 0})`],
+        ['worldcoder', `→ state / worldcoder (${btCounts.worldcoder || 0})`],
+        ['code_as_world', `→ proxy-to-video (${btCounts.code_as_world || 0})`],
+        ['vibeworlding', `→ 3d-construction (${btCounts.vibeworlding || 0})`],
+        ['video_wm', `→ video_wm probes (${btCounts.video_wm || 0})`],
       ];
       benchSubHtml = `<div style="padding-left:10px;display:flex;flex-direction:column;gap:2px;margin-top:2px;">` +
         subs.map(([val, lbl]) => `
@@ -1515,35 +1720,13 @@
     }
 
     document.getElementById('sectionFilterGroup').innerHTML = `
-      <div class="filter-heading">${zh ? '文献主线 / 分组' : 'Catalogue Family'}</div>
+      <div class="filter-heading">${zh ? '代码承载分面 (辅助轴)' : 'Substrate Family'}</div>
       ${secOptions.map((o) => `
         <button type="button" class="filter-btn ${STATE.sectionFilter === o.id ? 'active' : ''}" data-sec="${o.id}">
           <span>${escapeHtml(o.label)}</span>
           <span class="filter-count tabular">${o.count}</span>
         </button>
         ${o.id === 'benchmark' ? benchSubHtml : ''}
-      `).join('')}
-    `;
-
-    const paradigmOptions = [
-      { id: 'all', label: zh ? '全部范式视角' : 'All paradigms' },
-      { id: 'L0', label: zh ? 'L0 · 手写物理与游戏引擎' : 'L0 · Hand-Written Engines' },
-      { id: 'L1', label: zh ? 'L1 · 语言模型直接预测状态' : 'L1 · Next-State LM' },
-      { id: 'L2', label: zh ? 'L2 · 权威代码世界模型' : 'L2 · Authoritative Code' },
-      { id: 'L3', label: zh ? 'L3 / 观测反馈与表 1 锚点' : 'L3 / Writeback & Table 1' },
-      { id: 'L4', label: zh ? 'L4 · 纯学习神经动力学' : 'L4 · Learned Neural WM' },
-      { id: 'Unlabeled', label: zh ? 'Unlabeled · 闭源无标签对照' : 'Unlabeled · Closed Ref' },
-      { id: 'Eval-L2', label: zh ? '评测 · 代码世界基准' : 'Eval · Code World Benches' },
-      { id: 'Eval-L4', label: zh ? '评测 · 视频模型诊断 (L4)' : 'Eval · Video WM (L4)' },
-      { id: 'GUI', label: zh ? 'GUI · 界面预测与软件世界' : 'GUI · Screen & Software' },
-      { id: 'Context', label: zh ? 'Context · §5 条件渲染上下文' : 'Context · §5 Rendering' },
-    ];
-    document.getElementById('paradigmFilterGroup').innerHTML = `
-      <div class="filter-heading">${zh ? 'L0–L4 范式透镜' : 'Paradigm Lens'}</div>
-      ${paradigmOptions.map((o) => `
-        <button type="button" class="filter-btn ${STATE.paradigmFilter === o.id ? 'active' : ''}" data-par="${o.id}">
-          <span>${escapeHtml(o.label)}</span>
-        </button>
       `).join('')}
     `;
 
@@ -1567,7 +1750,6 @@
       ['FT', zh ? 'FT · 正文重点核查' : 'FT · Targeted full-text'],
       ['A', zh ? 'A · 摘要与元数据' : 'A · Abstract & metadata'],
       ['M', zh ? 'M · 书目元数据' : 'M · Bibliographic only'],
-      ...(STATE.corpusScope === 'all' ? [['REF', zh ? 'REF · 综述谱系参照' : 'REF · Survey comparator']] : []),
     ];
     document.getElementById('depthFilterGroup').innerHTML = `
       <div class="filter-heading">${zh ? '核查深度' : 'Review Depth'}</div>
@@ -1594,21 +1776,28 @@
     `;
 
     // Bind sidebar events
+    document.querySelectorAll('#paradigmFilterGroup [data-part]').forEach((b) => b.addEventListener('click', () => {
+      const pt = b.getAttribute('data-part');
+      STATE.partFilter = pt;
+      if (pt !== '07') STATE.evalTierFilter = 'all';
+      renderLibrary();
+    }));
+    document.querySelectorAll('[data-etier]').forEach((b) => b.addEventListener('click', () => {
+      STATE.evalTierFilter = b.getAttribute('data-etier');
+      if (STATE.evalTierFilter !== 'all') STATE.partFilter = '07';
+      renderLibrary();
+    }));
+    document.querySelectorAll('#paradigmFilterGroup [data-stage]').forEach((b) => b.addEventListener('click', () => {
+      STATE.stageFilter = b.getAttribute('data-stage');
+      renderLibrary();
+    }));
     document.querySelectorAll('[data-sec]').forEach((b) => b.addEventListener('click', () => {
-      const sec = b.getAttribute('data-sec');
-      STATE.sectionFilter = sec;
+      STATE.sectionFilter = b.getAttribute('data-sec');
       STATE.benchmarkSubFilter = 'all';
-      if (sec === 'survey_ref') STATE.corpusScope = 'all';
       renderLibrary();
     }));
     document.querySelectorAll('[data-bsub]').forEach((b) => b.addEventListener('click', () => {
       STATE.benchmarkSubFilter = b.getAttribute('data-bsub');
-      renderLibrary();
-    }));
-    document.querySelectorAll('#paradigmFilterGroup [data-par]').forEach((b) => b.addEventListener('click', () => {
-      const par = b.getAttribute('data-par');
-      STATE.paradigmFilter = par;
-      if (EXTRA_ONLY_PARADIGMS.has(par)) STATE.corpusScope = 'all';
       renderLibrary();
     }));
     document.querySelectorAll('[data-role]').forEach((b) => b.addEventListener('click', () => {
@@ -1616,9 +1805,7 @@
       renderLibrary();
     }));
     document.querySelectorAll('[data-depth]').forEach((b) => b.addEventListener('click', () => {
-      const dp = b.getAttribute('data-depth');
-      STATE.depthFilter = dp;
-      if (dp === 'REF') STATE.corpusScope = 'all';
+      STATE.depthFilter = b.getAttribute('data-depth');
       renderLibrary();
     }));
     document.querySelectorAll('[data-year]').forEach((b) => b.addEventListener('click', () => {
@@ -1627,28 +1814,28 @@
     }));
 
     const filtered = getFilteredPapers();
-    if (STATE.corpusScope === 'all') {
+    if (STATE.corpusScope === 'organized') {
       document.getElementById('resultsCounter').textContent = zh
-        ? `当前显示 ${filtered.length} / ${TOTAL_SURVEY_WORKS} 篇综述引用工作（${DATA.total_sources} 核心 + ${EXTRA_REFS.length} L0–L4 对照）`
-        : `Showing ${filtered.length} of ${TOTAL_SURVEY_WORKS} survey works (${DATA.total_sources} core + ${EXTRA_REFS.length} L0–L4 refs)`;
+        ? `当前显示 ${filtered.length} / ${ORGANIZED_COUNT} 篇 Sec 2–7 归档文献（全库共 ${TOTAL_SOURCES} 篇）`
+        : `Showing ${filtered.length} of ${ORGANIZED_COUNT} Sec 2–7 organized sources (${TOTAL_SOURCES} total library)`;
     } else {
       document.getElementById('resultsCounter').textContent = zh
-        ? `当前显示 ${filtered.length} / ${DATA.total_sources} 篇文献来源`
-        : `Showing ${filtered.length} of ${DATA.total_sources} sources`;
+        ? `当前显示 ${filtered.length} / ${TOTAL_SOURCES} 篇文献来源`
+        : `Showing ${filtered.length} of ${TOTAL_SOURCES} sources`;
     }
 
     const container = document.getElementById('papersContainer');
     if (!filtered.length) {
-      const extraMatches = STATE.corpusScope === 'core' ? filterPaperPool(EXTRA_REFS).length : 0;
+      const fullMatches = STATE.corpusScope === 'organized' ? filterPaperPool(ALL_PAPERS).length : 0;
       container.innerHTML = `
         <div style="padding:48px 20px;text-align:center;color:var(--aui-muted);">
           <div style="font-size:15px;font-weight:600;color:var(--aui-ink);margin-bottom:6px;">
-            ${zh ? '当前范围内没有匹配的文献记录' : 'No matching sources in current scope'}
+            ${zh ? '当前筛选范围内没有匹配的文献记录' : 'No matching sources in current scope'}
           </div>
-          <p style="margin:0 0 14px;">${zh ? '请尝试清空搜索词、切换至全谱系 L0–L4 引用，或重置筛选条件。' : 'Try clearing your search query, switching to All L0–L4 Survey Works, or resetting filters.'}</p>
+          <p style="margin:0 0 14px;">${zh ? '请尝试清空检索词、切换至全量 297 篇文献库，或重置筛选条件。' : 'Try clearing your search query, switching to the Full 297-Source Library, or resetting filters.'}</p>
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-            ${extraMatches > 0 ? `<button type="button" class="pill-btn primary" id="emptySwitchAllBtn">${zh ? `查看 L0–L4 综述引用中的 ${extraMatches} 条匹配 →` : `Show ${extraMatches} matching L0–L4 survey ref(s) →`}</button>` : ''}
-            <button type="button" class="pill-btn ${extraMatches > 0 ? '' : 'primary'}" id="emptyResetBtn">${zh ? '重置全部筛选' : 'Reset all filters'}</button>
+            ${fullMatches > 0 ? `<button type="button" class="pill-btn primary" id="emptySwitchAllBtn">${zh ? `在全量文献库中查看 ${fullMatches} 条匹配 →` : `Show ${fullMatches} match(es) in Full Library →`}</button>` : ''}
+            <button type="button" class="pill-btn ${fullMatches > 0 ? '' : 'primary'}" id="emptyResetBtn">${zh ? '重置全部筛选' : 'Reset all filters'}</button>
           </div>
         </div>
       `;
@@ -1699,12 +1886,18 @@
       ? `<div class="paper-note"><strong>${escapeHtml(p.feedback_regime)}: </strong>${escapeHtml(zh ? p.feedback_note_zh : p.feedback_note_en)}</div>`
       : '';
 
+    const partsBadge = p.in_repo_parts
+      ? `<span class="badge sand mono">${escapeHtml(partsBadgeText(p))}</span>`
+      : `<span class="badge mono">${escapeHtml(partsBadgeText(p))}</span>`;
+    const tierBadge = p.eval_tier ? `<span class="badge amber mono">${escapeHtml(p.eval_tier)}</span>` : '';
+
     return `
       <article class="paper-card">
         <div class="paper-top">
           <div class="paper-badges">
+            ${partsBadge}
             <span class="badge ${familyBadgeClass(p)}">${escapeHtml(familyLabel(p))}</span>
-            <span class="badge mono">${escapeHtml(p.paradigm)}</span>
+            ${tierBadge}
             <span class="badge ${p.review_badge === 'FT' ? 'sand' : ''} mono" title="Review depth: ${escapeHtml(p.review_depth)}">${p.review_badge}</span>
           </div>
           <span class="mono" style="font-size:11px;color:var(--aui-muted)">${escapeHtml(p.date_display)}</span>
@@ -1741,8 +1934,8 @@
             <tr>
               <th>${zh ? '日期' : 'Date'}</th>
               <th>${zh ? '论文 / 项目' : 'Work'}</th>
-              <th>${zh ? '分类' : 'Family / Group'}</th>
-              <th>${zh ? '范式' : 'Paradigm'}</th>
+              <th>${zh ? '模块 (Sec 2–7)' : 'Sec 2–7 Parts'}</th>
+              <th>${zh ? '阶段 / 载体' : 'Stage & Facet'}</th>
               <th>${zh ? '核查' : 'Rev'}</th>
               <th>Bib</th>
             </tr>
@@ -1757,8 +1950,11 @@
                   </button>
                   <div style="font-size:11.5px;color:var(--aui-muted);margin-top:2px;">${escapeHtml(zh ? p.summary_zh : p.summary_en)}</div>
                 </td>
-                <td><span class="badge ${familyBadgeClass(p)}">${escapeHtml(familyLabel(p))}</span></td>
-                <td><span class="badge mono">${escapeHtml(p.paradigm)}</span></td>
+                <td><span class="badge ${p.in_repo_parts ? 'sand' : ''} mono">${escapeHtml(partsBadgeText(p))}</span></td>
+                <td>
+                  <span class="badge ${familyBadgeClass(p)}">${escapeHtml(familyLabel(p))}</span>
+                  ${p.eval_tier ? `<span class="badge amber mono" style="margin-left:4px;">${escapeHtml(p.eval_tier)}</span>` : ''}
+                </td>
                 <td class="mono">${p.review_badge}</td>
                 <td><button type="button" class="icon-btn" data-copy-bib="${escapeHtml(p.id)}" title="Copy BibTeX">❝</button></td>
               </tr>
@@ -1775,8 +1971,9 @@
     if (!p) return;
     const zh = STATE.lang === 'zh';
     const dialog = document.getElementById('paperDialog');
-    document.getElementById('paperDialogHeader').textContent = `${p.id} · ${familyLabel(p)}`;
+    document.getElementById('paperDialogHeader').textContent = `${p.id} · ${partsBadgeText(p)} · ${familyLabel(p)}`;
 
+    const subsecBadges = (p.repo_subsecs || []).map((sb) => `<span class="badge sand mono">§${escapeHtml(sb)}</span>`).join('');
     const relatedHtml = (p.related_ids && p.related_ids.length)
       ? `<div style="margin-top:12px;">
           <div style="font-size:11.5px;color:var(--aui-muted);margin-bottom:6px;">${zh ? '关联文献记录：' : 'Related records in corpus:'}</div>
@@ -1791,8 +1988,11 @@
 
     document.getElementById('paperDialogBody').innerHTML = `
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+        <span class="badge ${p.in_repo_parts ? 'sand' : ''} mono">${escapeHtml(partsBadgeText(p))}</span>
+        ${subsecBadges}
         <span class="badge ${familyBadgeClass(p)}">${escapeHtml(familyLabel(p))}</span>
-        <span class="badge mono">${escapeHtml(p.paradigm)}</span>
+        <span class="badge mono">${escapeHtml(p.stage || 'Stage 2')}</span>
+        ${p.eval_tier ? `<span class="badge amber mono">tier: ${escapeHtml(p.eval_tier)}</span>` : ''}
         <span class="badge mono">scope: ${escapeHtml(p.scope)}</span>
         <span class="badge ${p.review_badge === 'FT' ? 'sand' : ''} mono">review: ${escapeHtml(p.review_depth)}</span>
         <span class="badge mono">${escapeHtml(p.date_display)}</span>
@@ -1852,12 +2052,12 @@
     const zh = STATE.lang === 'zh';
     const items = [];
 
-    PARADIGMS.forEach((l) => {
-      const text = `${l.id} ${l.name_en} ${l.name_zh} ${l.mini_en}`.toLowerCase();
+    PARTS_META.forEach((l) => {
+      const text = `${l.code} sec${l.id} ${l.name_en} ${l.name_zh} ${l.mini_en}`.toLowerCase();
       if (!q || text.includes(q)) {
         items.push({
-          kind: 'Paradigm',
-          title: `${l.id} · ${zh ? l.name_zh : l.name_en}`,
+          kind: l.code,
+          title: `${l.code} · ${zh ? l.name_zh : l.name_en}`,
           sub: zh ? l.mini_zh : l.mini_en,
           action: () => {
             STATE.activeLayer = l.id;
@@ -1868,11 +2068,11 @@
       }
     });
 
-    if (!q || 'matrix table l0 l1 l2 l3 l4 realtime streaming 系统矩阵 对比'.includes(q)) {
+    if (!q || 'matrix mechanism stage 1 2 3 realtime streaming 系统矩阵 机制 对比'.includes(q)) {
       items.push({
         kind: 'Matrix',
-        title: zh ? 'L0–L4 代表系统全景对比矩阵' : 'L0–L4 Master System Comparison Matrix',
-        sub: zh ? `对比 ${SYSTEM_MATRIX.length} 个跨范式代表系统与实时流式渲染` : `Compare ${SYSTEM_MATRIX.length} systems across executor, state, Π(s_t) & feedback`,
+        title: zh ? 'Sec 3–6 代表系统机制对比矩阵' : 'Code WM & Cross-Stage Mechanism Matrix',
+        sub: zh ? `对比 ${SYSTEM_MATRIX.length} 个代表系统的状态载体、动力学执行、渲染条件与闭环回写` : `Compare ${SYSTEM_MATRIX.length} systems across Sec 3 state, Sec 4 dynamics, Sec 5 rendering & Sec 6 loop`,
         action: () => {
           const mEl = document.getElementById('matrix');
           if (mEl) mEl.scrollIntoView({ behavior: 'smooth' });
@@ -1881,10 +2081,10 @@
     }
 
     ALL_PAPERS.forEach((p) => {
-      const text = `${p.title} ${p.alias || ''} ${p.id} ${p.citation_key || ''} ${p.paradigm || ''} ${p.authors.join(' ')} ${p.tags.join(' ')}`.toLowerCase();
+      const text = `${p.title} ${p.alias || ''} ${p.id} ${p.citation_key || ''} ${p.stage || ''} ${(p.repo_secs || []).map((s) => `sec${Number(s)}`).join(' ')} ${p.eval_tier || ''} ${p.authors.join(' ')} ${p.tags.join(' ')}`.toLowerCase();
       if (!q || text.includes(q)) {
         items.push({
-          kind: p.paradigm,
+          kind: p.in_repo_parts ? partsBadgeText(p) : (p.stage || 'Source'),
           title: p.alias ? `${p.alias} — ${p.title}` : p.title,
           sub: `${p.date_display} · ${familyLabel(p)}`,
           action: () => openPaperModal(p.id),
@@ -1916,11 +2116,13 @@
   }
 
   function clearFilterState() {
-    STATE.corpusScope = 'core';
+    STATE.corpusScope = 'all';
     STATE.search = '';
+    STATE.partFilter = 'all';
+    STATE.evalTierFilter = 'all';
+    STATE.stageFilter = 'all';
     STATE.sectionFilter = 'all';
     STATE.benchmarkSubFilter = 'all';
-    STATE.paradigmFilter = 'all';
     STATE.roleFilter = 'all';
     STATE.depthFilter = 'all';
     STATE.yearFilter = 'all';
@@ -1946,7 +2148,6 @@
     if (ATLAS.redraw) ATLAS.redraw();
   }
 
-  // Event Listeners Setup
   function init() {
     mountExtraNavControls();
 
@@ -1970,9 +2171,9 @@
     const downloadAllBibBtn = document.getElementById('downloadAllBibBtn');
     if (downloadAllBibBtn) {
       downloadAllBibBtn.addEventListener('click', () => {
-        const pool = STATE.corpusScope === 'all' ? ALL_PAPERS : DATA.papers;
+        const pool = getActivePool();
         const bib = pool.map((p) => p.bibtex).join('\n\n') + '\n';
-        downloadTextFile(STATE.corpusScope === 'all' ? 'code-world-models-full-survey.bib' : 'code-world-models.bib', bib);
+        downloadTextFile(STATE.corpusScope === 'organized' ? 'code-world-models-sec2-7.bib' : 'code-world-models-full.bib', bib);
         showToast(STATE.lang === 'zh' ? `已下载全部 ${pool.length} 篇 BibTeX` : `Downloaded ${pool.length}-entry BibTeX`);
       });
     }
@@ -2022,9 +2223,6 @@
       masterSearchInput.addEventListener('input', (e) => {
         STATE.search = e.target.value;
         if (searchInput) searchInput.value = STATE.search;
-        if (STATE.search.trim()) {
-          STATE.corpusScope = 'all';
-        }
         renderLibrary();
       });
     }
@@ -2033,16 +2231,13 @@
     const scopeAllBtn = document.getElementById('scopeAllBtn');
     if (scopeCoreBtn) {
       scopeCoreBtn.addEventListener('click', () => {
-        STATE.corpusScope = 'core';
-        if (STATE.sectionFilter === 'survey_ref') STATE.sectionFilter = 'all';
-        if (EXTRA_ONLY_PARADIGMS.has(STATE.paradigmFilter)) STATE.paradigmFilter = 'all';
-        if (STATE.depthFilter === 'REF') STATE.depthFilter = 'all';
+        STATE.corpusScope = 'all';
         renderLibrary();
       });
     }
     if (scopeAllBtn) {
       scopeAllBtn.addEventListener('click', () => {
-        STATE.corpusScope = 'all';
+        STATE.corpusScope = 'organized';
         renderLibrary();
       });
     }
@@ -2185,9 +2380,9 @@
     }
   }
 
-  // SurveyAtlas-inspired Interactive Chronological Dot Swimlane Canvas
+  // SurveyAtlas-inspired Interactive Chronological Dot Swimlane Canvas (By Sec 2–7 | By Family)
   const ATLAS = {
-    mode: 'family', // 'family' | 'paradigm'
+    mode: 'paradigm', // 'paradigm' (Sec 2–7) | 'family'
     redraw: null,
   };
 
@@ -2195,30 +2390,31 @@
     const cv = document.getElementById('atlasField');
     const tip = document.getElementById('atlasTip');
     const yearEl = document.getElementById('atlasYearWatermark');
-    if (!cv || !DATA.papers.length) return;
+    if (!cv || !ALL_PAPERS.length) return;
     const ctx = cv.getContext('2d');
     const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const PAL = {
-      light: ['#3b6ea8', '#9c8558', '#1f8a78', '#6e5ca8', '#c47b35', '#7b8191'],
-      dark: ['#62a4ed', '#d8c394', '#46c6ab', '#b19ce8', '#e8a864', '#9499ad'],
+      light: ['#3b6ea8', '#9c8558', '#1f8a78', '#6e5ca8', '#c47b35', '#52657a'],
+      dark: ['#62a4ed', '#d8c394', '#46c6ab', '#b19ce8', '#e8a864', '#90a4bd'],
     };
 
-    const FAMILY_LANES = [
-      { key: 'worldcoder', en: '01 · WORLDCODER-TYPE', zh: `01 · 程序化动力学 (${DATA.section_counts.worldcoder || 48})`, filter: { sec: 'worldcoder' }, colorIdx: 0 },
-      { key: 'code_as_world', en: '02 · CODE-AS-WORLD-TYPE', zh: `02 · 白模 + 生成式渲染 (${DATA.section_counts.code_as_world || 25})`, filter: { sec: 'code_as_world' }, colorIdx: 1 },
-      { key: 'vibeworlding', en: '03 · VIBEWORLDING-TYPE', zh: `03 · 3D 世界构建 (${DATA.section_counts.vibeworlding || 42})`, filter: { sec: 'vibeworlding' }, colorIdx: 2 },
-      { key: 'gui', en: 'OTHER · GUI WORLD MODELS', zh: `其他 · GUI 世界模型 (${DATA.group_counts.gui || 21})`, filter: { sec: 'gui' }, colorIdx: 3 },
-      { key: 'benchmark', en: 'OTHER · BENCHMARKS (B1–B4)', zh: `其他 · 评测基准 B1–B4 (${DATA.group_counts.benchmark || 26})`, filter: { sec: 'benchmark' }, colorIdx: 4 },
-      { key: 'survey', en: 'RELATED SURVEYS', zh: `相关综述对比 (${DATA.group_counts.survey || 8})`, filter: { sec: 'survey' }, colorIdx: 5 },
+    const PART_LANES = [
+      { key: '02', en: `SEC 2 · FOUNDATIONS & EVOLUTION (${DATA.part_counts['02'] || 39})`, zh: `Sec 2 · 基础与范式演化 (${DATA.part_counts['02'] || 39})`, filter: { part: '02' }, colorIdx: 5 },
+      { key: '03', en: `SEC 3 · WORLD STATE SUBSTRATES (${DATA.part_counts['03'] || 44})`, zh: `Sec 3 · 世界状态载体 (${DATA.part_counts['03'] || 44})`, filter: { part: '03' }, colorIdx: 1 },
+      { key: '04', en: `SEC 4 · DYNAMICS & CONTROL (${DATA.part_counts['04'] || 51})`, zh: `Sec 4 · 世界动力学与控制 (${DATA.part_counts['04'] || 51})`, filter: { part: '04' }, colorIdx: 0 },
+      { key: '05', en: `SEC 5 · NEURAL RENDERING (${DATA.part_counts['05'] || 53})`, zh: `Sec 5 · 生成式神经渲染 (${DATA.part_counts['05'] || 53})`, filter: { part: '05' }, colorIdx: 2 },
+      { key: '06', en: `SEC 6 · CLOSING THE LOOP (${DATA.part_counts['06'] || 35})`, zh: `Sec 6 · 闭环反馈与编辑 (${DATA.part_counts['06'] || 35})`, filter: { part: '06' }, colorIdx: 3 },
+      { key: '07', en: `SEC 7 · EVALUATION B1–B4 (${DATA.part_counts['07'] || 52})`, zh: `Sec 7 · 评测与基准 B1–B4 (${DATA.part_counts['07'] || 52})`, filter: { part: '07' }, colorIdx: 4 },
     ];
 
-    const PARADIGM_LANES = [
-      { key: 'L2', en: 'L2 · AUTHORITATIVE CODE DYNAMICS', zh: 'L2 · 权威代码状态世界模型', filter: { par: 'L2' }, colorIdx: 0 },
-      { key: 'L3', en: 'L3 & TABLE 1 · WRITEBACK / FEEDBACK', zh: 'L3 与表 1 · 状态写回与观测反馈', filter: { par: 'L3' }, colorIdx: 1 },
-      { key: 'Eval-L2', en: 'EVAL · CODE WORLD BENCHMARKS', zh: '评测 · 代码世界与渲染基准', filter: { par: 'Eval-L2' }, colorIdx: 2 },
-      { key: 'Eval-L4', en: 'EVAL · VIDEO WM DIAGNOSTICS (L4)', zh: '评测 · 视频模型状态诊断 (L4)', filter: { par: 'Eval-L4' }, colorIdx: 4 },
-      { key: 'GUI-Survey', en: 'GUI WORLDS & ADJACENT SURVEYS', zh: 'GUI 界面预测与相关综述', filter: { par: 'GUI' }, colorIdx: 3 },
+    const FAMILY_LANES = [
+      { key: 'worldcoder', en: `01 · WORLDCODER-TYPE (${DATA.section_counts.worldcoder || 56})`, zh: `01 · 程序化动力学 (${DATA.section_counts.worldcoder || 56})`, filter: { sec: 'worldcoder' }, colorIdx: 0 },
+      { key: 'code_as_world', en: `02 · CODE-AS-WORLD-TYPE (${DATA.section_counts.code_as_world || 49})`, zh: `02 · 白模 + 生成式渲染 (${DATA.section_counts.code_as_world || 49})`, filter: { sec: 'code_as_world' }, colorIdx: 1 },
+      { key: 'vibeworlding', en: `03 · VIBEWORLDING-TYPE (${DATA.section_counts.vibeworlding || 56})`, zh: `03 · 3D 世界构建 (${DATA.section_counts.vibeworlding || 56})`, filter: { sec: 'vibeworlding' }, colorIdx: 2 },
+      { key: 'gui', en: `GROUP · GUI WORLD MODELS (${DATA.group_counts.gui || 26})`, zh: `其他 · GUI 世界模型 (${DATA.group_counts.gui || 26})`, filter: { sec: 'gui' }, colorIdx: 3 },
+      { key: 'benchmark', en: `GROUP · BENCHMARKS (${DATA.group_counts.benchmark || 49})`, zh: `其他 · 评测基准 (${DATA.group_counts.benchmark || 49})`, filter: { sec: 'benchmark' }, colorIdx: 4 },
+      { key: 'comparator', en: `COMPARATORS & SURVEYS (${(DATA.group_counts.comparator || 46) + (DATA.group_counts.survey || 15)})`, zh: `跨阶段对照与综述 (${(DATA.group_counts.comparator || 46) + (DATA.group_counts.survey || 15)})`, filter: { sec: 'comparator' }, colorIdx: 5 },
     ];
 
     const TIME_TICKS = [
@@ -2242,13 +2438,12 @@
       return y + ((mo - 1) + (da - 1) / 30) / 12;
     }
 
-    // Piecewise time warp so 2013-2024 seeds and 2025-2026 surge both breathe organically
     function yearToU(yr) {
       if (yr <= 2022.0) return 0.02 + Math.max(0, (yr - 2013) / 9) * 0.08;
       if (yr <= 2023.999) return 0.10 + (yr - 2022.0) * 0.05;
       if (yr <= 2024.999) return 0.20 + (yr - 2024.0) * 0.12;
       if (yr <= 2025.999) return 0.32 + (yr - 2025.0) * 0.18;
-      return Math.min(0.985, 0.50 + ((yr - 2026.0) / 0.92) * 0.485);
+      return Math.min(0.985, 0.50 + ((yr - 2026.0) / 0.95) * 0.485);
     }
 
     function uToDisplayYear(u) {
@@ -2265,7 +2460,7 @@
     }
 
     function getLanes() {
-      return ATLAS.mode === 'family' ? FAMILY_LANES : PARADIGM_LANES;
+      return ATLAS.mode === 'family' ? FAMILY_LANES : PART_LANES;
     }
 
     function laneIndexForPaper(p) {
@@ -2277,11 +2472,9 @@
         if (p.unassigned_group === 'benchmark') return 4;
         return 5;
       }
-      if (p.paradigm === 'L3' || p.paradigm === 'L2-L3' || p.feedback_regime) return 1;
-      if (p.paradigm === 'L2') return 0;
-      if (p.paradigm === 'Eval-L2') return 2;
-      if (p.paradigm === 'Eval-L4') return 3;
-      return 4;
+      const pp = p.primary_part || '04';
+      const idx = ['02', '03', '04', '05', '06', '07'].indexOf(pp);
+      return idx >= 0 ? idx : 2;
     }
 
     let W = 0, H = 0, dpr = 1;
@@ -2294,8 +2487,7 @@
     const SWEEP_DUR = 4200;
     let morphAnimating = false;
 
-    // Sort chronologically so sweep reveals history in order
-    const chronological = [...DATA.papers].sort((a, b) => a.date_sort.localeCompare(b.date_sort));
+    const chronological = [...ALL_PAPERS].sort((a, b) => a.date_sort.localeCompare(b.date_sort));
     const nodes = chronological.map((p, i) => {
       const decYr = parseDecimalYear(p.date_sort, p.year);
       const u = yearToU(decYr);
@@ -2341,9 +2533,9 @@
         n.lane = li;
         n.colorIdx = lanes[li].colorIdx;
         const jx = (rnd(n.i, 1) - 0.5) * 14;
-        const jy = (rnd(n.i, 2) - 0.5) * (laneH * 0.62);
+        const jy = (rnd(n.i, 2) - 0.5) * (laneH * 0.46);
         n.tx = Math.min(right - 6, Math.max(left + 6, left + n.u * (right - left) + jx));
-        n.ty = top + laneH * (li + 0.56) + jy;
+        n.ty = top + laneH * (li + 0.62) + jy;
         if (snapImmediate || (!n.x && !n.y)) {
           n.x = n.tx;
           n.y = n.ty;
@@ -2359,7 +2551,6 @@
       const lanes = getLanes();
       const { left, right, top, bot, laneH } = bounds;
 
-      // 1. Vertical time grid & bottom labels
       ctx.font = '500 10.5px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
       TIME_TICKS.forEach((tk) => {
@@ -2375,7 +2566,6 @@
         ctx.fillText(tk.label, gx, bot + 20);
       });
 
-      // 2. Horizontal swimlane dividers & clickable lane titles
       ctx.textAlign = 'left';
       ctx.font = '600 10.5px "Inter", "Noto Sans SC", system-ui, sans-serif';
       lanes.forEach((ln, idx) => {
@@ -2393,7 +2583,6 @@
       });
       ctx.globalAlpha = 1;
 
-      // 3. Chronological sweep glow bar
       if (sweepClock < 1.0) {
         const sx = left + Math.min(1, sweepClock) * (right - left);
         const grad = ctx.createLinearGradient(sx - 72, 0, sx, 0);
@@ -2403,7 +2592,6 @@
         ctx.fillRect(Math.max(left, sx - 72), top - 8, Math.min(72, sx - left), bot - top + 12);
       }
 
-      // 4. Related-paper constellation arcs when hovering a dot
       if (hovered && hovered.p.related_ids && hovered.p.related_ids.length) {
         ctx.save();
         ctx.setLineDash([3, 3]);
@@ -2423,7 +2611,6 @@
         ctx.restore();
       }
 
-      // 5. Render paper dots with entrance bloom & cursor proximity field
       for (const n of nodes) {
         if (n.u > sweepClock) continue;
         const age = RM ? 1 : Math.min(1, (sweepClock - n.u) * 7.5);
@@ -2452,7 +2639,6 @@
       }
       ctx.globalAlpha = 1;
 
-      // 6. Active hover ring & halo (SurveyAtlas signature)
       if (hovered && hovered.u <= sweepClock) {
         const col = colors[hovered.colorIdx];
         ctx.save();
@@ -2523,7 +2709,6 @@
       }
     }
 
-    // Pointer interactions
     cv.addEventListener('mousemove', (e) => {
       const rect = cv.getBoundingClientRect();
       const mx = e.clientX - rect.left;
@@ -2533,7 +2718,7 @@
       mouse.active = true;
 
       let best = null;
-      let bestD2 = 256; // 16px hit radius
+      let bestD2 = 256;
       for (const n of nodes) {
         if (n.u > sweepClock) continue;
         const d2 = (n.x - mx) * (n.x - mx) + (n.y - my) * (n.y - my);
@@ -2543,9 +2728,8 @@
         }
       }
 
-      // Check lane header hover if no dot hit
       let laneHit = -1;
-      if (!best && mx >= bounds.left && mx <= bounds.left + 250 && my >= bounds.top && my <= bounds.bot) {
+      if (!best && mx >= bounds.left && mx <= bounds.left + 280 && my >= bounds.top && my <= bounds.bot) {
         const li = Math.floor((my - bounds.top) / bounds.laneH);
         const offsetInLane = (my - bounds.top) - li * bounds.laneH;
         if (li >= 0 && li < getLanes().length && offsetInLane <= 20) {
@@ -2565,9 +2749,9 @@
         tip.innerHTML = `
           <div class="atlas-ftip-head">
             <span class="atlas-ftip-title">${escapeHtml(shortName)}</span>
-            <span class="badge ${p.review_badge === 'FT' ? 'sand' : ''} mono" style="height:17px;font-size:10px;">${escapeHtml(p.paradigm)} · ${p.review_badge}</span>
+            <span class="badge ${p.review_badge === 'FT' ? 'sand' : ''} mono" style="height:17px;font-size:10px;">${escapeHtml(partsBadgeText(p))} · ${p.review_badge}</span>
           </div>
-          <div class="atlas-ftip-meta">${escapeHtml(p.date_display)} · ${escapeHtml(familyLabel(p))}</div>
+          <div class="atlas-ftip-meta">${escapeHtml(p.date_display)} · ${escapeHtml(p.stage || 'Stage 2')} · ${escapeHtml(familyLabel(p))}</div>
           <div class="atlas-ftip-hint">${zh ? '点击圆点查看论文详情与 BibTeX →' : 'Click dot to inspect paper & BibTeX →'}</div>
         `;
         const tx = Math.min(window.innerWidth - 324, Math.max(12, e.clientX + 14));
@@ -2594,9 +2778,9 @@
         openPaperModal(hovered.p.id);
       } else if (hoveredLane >= 0) {
         const ln = getLanes()[hoveredLane];
-        resetAllFilters();
+        clearFilterState();
+        if (ln.filter.part) STATE.partFilter = ln.filter.part;
         if (ln.filter.sec) STATE.sectionFilter = ln.filter.sec;
-        if (ln.filter.par) STATE.paradigmFilter = ln.filter.par;
         renderLibrary();
         document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
       }

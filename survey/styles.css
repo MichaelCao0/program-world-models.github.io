@@ -741,7 +741,89 @@ section[id] {
 .badge.purple { background: var(--aui-purple-soft); color: var(--aui-purple); border-color: transparent; }
 .badge.teal { background: var(--aui-teal-soft); color: var(--aui-teal); border-color: transparent; }
 
-/* L0-L4 5-Layer Spectrum Rail */
+/* Three-Stage Evolution Banner + Sec 2-7 6-Part Rail */
+.survey-stage-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.stage-trio-card {
+  padding: 13px 15px;
+  border-radius: var(--aui-radius-lg);
+  background: var(--aui-surface);
+  border: 0.5px solid var(--aui-border);
+  box-shadow: var(--aui-shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.stage-trio-card.is-focus {
+  border-color: var(--aui-sand-border);
+  background: linear-gradient(180deg, var(--aui-sand-soft), var(--aui-surface) 74%);
+}
+
+.stage-trio-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stage-trio-title {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--aui-ink);
+  letter-spacing: -0.01em;
+}
+
+.stage-trio-desc {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.48;
+  color: var(--aui-secondary);
+}
+
+.subsec-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.subsec-row {
+  padding: 9px 11px;
+  border-radius: var(--aui-radius);
+  background: var(--aui-subtle);
+  border: 0.5px solid var(--aui-border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.subsec-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.subsec-row-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--aui-ink);
+}
+
+.subsec-row-focus {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--aui-secondary);
+}
+
 .spectrum-meta-bar {
   display: flex;
   align-items: center;
@@ -756,8 +838,8 @@ section[id] {
 
 .spectrum-rail {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 9px;
   margin-bottom: 18px;
 }
 
@@ -928,22 +1010,23 @@ section[id] {
 .pipeline-diagram {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 12px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 10px;
   border-radius: var(--aui-radius);
   background: var(--aui-surface);
   box-shadow: var(--aui-shadow-card);
-  overflow-x: auto;
 }
 
 .pipe-node {
-  padding: 7px 10px;
+  padding: 6px 8px;
   border-radius: var(--aui-radius-sm);
   border: 0.5px solid var(--aui-border-strong);
   background: var(--aui-subtle);
   text-align: center;
-  min-width: 78px;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .pipe-node.highlight {
@@ -952,14 +1035,15 @@ section[id] {
 }
 
 .pipe-node-lbl {
-  font-size: 10px;
+  font-size: 9.5px;
   color: var(--aui-muted);
 }
 
 .pipe-node-val {
   font-family: var(--aui-font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .pipe-arrow {
@@ -1449,6 +1533,12 @@ section[id] {
   font-size: 11.5px;
   color: var(--aui-muted);
   white-space: nowrap;
+}
+
+.matrix-table th,
+.matrix-table td {
+  padding: 8px 9px;
+  font-size: 12px;
 }
 
 .matrix-sys-btn {
@@ -2011,8 +2101,13 @@ dialog.aui-dialog::backdrop {
   }
 }
 
+@media (max-width: 1180px) {
+  .spectrum-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 @media (max-width: 980px) {
-  .spectrum-rail { grid-template-columns: 1fr; }
+  .survey-stage-trio { grid-template-columns: 1fr; }
+  .spectrum-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .inspector-stage { grid-template-columns: 1fr; }
   .bento-3, .family-grid { grid-template-columns: 1fr; }
   .bento-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2025,6 +2120,7 @@ dialog.aui-dialog::backdrop {
 }
 
 @media (max-width: 680px) {
+  .spectrum-rail { grid-template-columns: 1fr; }
   .survey-subbar__inner { padding: 7px 14px; }
   .survey-subbar__kicker { display: none; }
   .bento-4 { grid-template-columns: 1fr; }
