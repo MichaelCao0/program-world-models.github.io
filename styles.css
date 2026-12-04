@@ -187,6 +187,28 @@ button {
   color: #ffffff;
 }
 
+.action--muted {
+  border-color: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.52);
+  background: rgba(255, 255, 255, 0.015);
+  cursor: default;
+}
+
+.action__icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.action__soon {
+  font-family: var(--pwm-font-mono);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.36);
+  padding-left: 4px;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
 .action__arrow {
   transition: transform 0.2s ease;
 }
