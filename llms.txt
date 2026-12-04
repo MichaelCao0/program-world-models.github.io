@@ -51,8 +51,9 @@ Within this space, **Code World Models** (such as CWM, PWM, BoxWorld, State Worl
 ## Citation
 
 ```bibtex
-@article{toward_programmable_world_models_2026,
+@article{freedomai2026programmable,
   title   = {Toward Programmable World Models: State, Dynamics, and Rendering Beyond Video Generation},
+  author  = {FreedomAI Team},
   year    = {2026},
   url     = {https://freedomintelligence.github.io/Awesome-Code-World-Model/}
 }

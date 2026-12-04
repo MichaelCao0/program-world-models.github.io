@@ -4,10 +4,11 @@
 (function () {
   'use strict';
 
-  const BIBTEX = `@article{toward_programmable_world_models_2026,
+  const BIBTEX = `@article{freedomai2026programmable,
   title   = {Toward Programmable World Models: State, Dynamics, and Rendering Beyond Video Generation},
+  author  = {FreedomAI Team},
   year    = {2026},
-  url     = {https://github.com/FreedomIntelligence/Awesome-Code-World-Model}
+  url     = {https://freedomintelligence.github.io/Awesome-Code-World-Model/}
 }`;
 
   function showToast(msg) {
@@ -38,7 +39,7 @@
     }
   }
 
-  ['copyBibBtn', 'footerCopyBibBtn'].forEach((id) => {
+  ['copyBibBtn', 'sectionCopyBibBtn', 'footerCopyBibBtn'].forEach((id) => {
     const btn = document.getElementById(id);
     if (btn) btn.addEventListener('click', copyBibTeX);
   });
