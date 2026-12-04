@@ -4,6 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" id="meta-theme-color" />
+    <script>
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search).get('theme');
+          var t = q === 'light' || q === 'dark' ? q : localStorage.getItem('pwm-theme');
+          if (t === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            var m = document.getElementById('meta-theme-color');
+            if (m) m.setAttribute('content', '#ffffff');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link
       rel="icon"
       type="image/svg+xml"
@@ -157,19 +170,49 @@
         <div class="hero__affils" aria-label="Participating institutions">
           <div class="affil-row">
             <button type="button" class="affil-btn" aria-label="The Chinese University of Hong Kong, Shenzhen">
-              <img class="affil-logo affil-logo--cuhk" src="assets/logos/cuhk-sz.png" alt="CUHK-Shenzhen" />
+              <img
+                class="affil-logo affil-logo--cuhk"
+                src="assets/logos/cuhk-sz.png"
+                data-src-dark="assets/logos/cuhk-sz.png"
+                data-src-light="assets/logos/cuhk-sz-light.png"
+                alt="CUHK-Shenzhen"
+              />
             </button>
             <button type="button" class="affil-btn" aria-label="Shenzhen Loop Area Institute">
-              <img class="affil-logo affil-logo--slai" src="assets/logos/slai.png" alt="SLAI" />
+              <img
+                class="affil-logo affil-logo--slai"
+                src="assets/logos/slai.png"
+                data-src-dark="assets/logos/slai.png"
+                data-src-light="assets/logos/slai-light.png"
+                alt="SLAI"
+              />
             </button>
             <button type="button" class="affil-btn" aria-label="Nanjing University">
-              <img class="affil-logo affil-logo--nju" src="assets/logos/nju.png" alt="Nanjing University" />
+              <img
+                class="affil-logo affil-logo--nju"
+                src="assets/logos/nju.png"
+                data-src-dark="assets/logos/nju.png"
+                data-src-light="assets/logos/nju-light.png"
+                alt="Nanjing University"
+              />
             </button>
             <button type="button" class="affil-btn" aria-label="Mohamed bin Zayed University of Artificial Intelligence">
-              <img class="affil-logo affil-logo--mbzuai" src="assets/logos/mbzuai.png" alt="MBZUAI" />
+              <img
+                class="affil-logo affil-logo--mbzuai"
+                src="assets/logos/mbzuai.png"
+                data-src-dark="assets/logos/mbzuai.png"
+                data-src-light="assets/logos/mbzuai-light.png"
+                alt="MBZUAI"
+              />
             </button>
             <button type="button" class="affil-btn" aria-label="McGill University">
-              <img class="affil-logo affil-logo--mcgill" src="assets/logos/mcgill.png" alt="McGill University" />
+              <img
+                class="affil-logo affil-logo--mcgill"
+                src="assets/logos/mcgill.png"
+                data-src-dark="assets/logos/mcgill.png"
+                data-src-light="assets/logos/mcgill-light.png"
+                alt="McGill University"
+              />
             </button>
           </div>
         </div>

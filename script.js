@@ -44,6 +44,23 @@
     if (btn) btn.addEventListener('click', copyBibTeX);
   });
 
+  // Sync theme-dependent institution logos (dark white-text vs. light dark-text)
+  function syncThemeLogos(theme) {
+    const isLight = theme === 'light';
+    document.querySelectorAll('.affil-logo[data-src-light]').forEach((img) => {
+      const target = isLight ? img.dataset.srcLight : img.dataset.srcDark;
+      if (target && img.getAttribute('src') !== target) {
+        img.setAttribute('src', target);
+      }
+    });
+  }
+
+  const initialTheme =
+    (window.PWM_SHELL && window.PWM_SHELL.theme) ||
+    document.documentElement.getAttribute('data-theme') ||
+    'dark';
+  syncThemeLogos(initialTheme);
+
   // Click-to-toggle illumination on institution logos
   document.querySelectorAll('.affil-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -98,8 +115,12 @@
       const horizonY = h * 0.52 + mouseY * 14;
       const vanishX = w * 0.5 + mouseX * 26;
 
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const strokeRgb = isLight ? '10, 10, 10' : '255, 255, 255';
+      const gridAlphaScale = isLight ? 1.15 : 1;
+
       ctx.save();
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
+      ctx.strokeStyle = `rgba(${strokeRgb}, ${(0.045 * gridAlphaScale).toFixed(3)})`;
       ctx.lineWidth = 1;
 
       const cols = 14;
@@ -116,7 +137,7 @@
       for (let r = 1; r <= rows; r++) {
         const p = Math.pow(r / rows, 2.05);
         const y = horizonY + p * (h - horizonY + 30);
-        ctx.strokeStyle = `rgba(255, 255, 255, ${(0.016 + p * 0.038).toFixed(3)})`;
+        ctx.strokeStyle = `rgba(${strokeRgb}, ${((0.016 + p * 0.038) * gridAlphaScale).toFixed(3)})`;
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(w, y);
@@ -128,7 +149,7 @@
         x: n.x * w + Math.sin(t * n.speed + n.phase) * 14 + mouseX * 16,
         y: n.y * h + Math.cos(t * n.speed + n.phase) * 10 + mouseY * 10,
         r: n.r,
-        alpha: 0.14 + 0.14 * Math.sin(t * 1.3 + n.phase),
+        alpha: (0.14 + 0.14 * Math.sin(t * 1.3 + n.phase)) * (isLight ? 0.9 : 1),
       }));
 
       ctx.lineWidth = 0.7;
@@ -136,8 +157,8 @@
         for (let j = i + 1; j < pts.length; j++) {
           const dist = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
           if (dist < 145) {
-            const a = (1 - dist / 145) * 0.075;
-            ctx.strokeStyle = `rgba(255, 255, 255, ${a.toFixed(3)})`;
+            const a = (1 - dist / 145) * (isLight ? 0.08 : 0.075);
+            ctx.strokeStyle = `rgba(${strokeRgb}, ${a.toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(pts[i].x, pts[i].y);
             ctx.lineTo(pts[j].x, pts[j].y);
@@ -147,7 +168,7 @@
       }
 
       for (const p of pts) {
-        ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha.toFixed(3)})`;
+        ctx.fillStyle = `rgba(${strokeRgb}, ${p.alpha.toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
@@ -165,6 +186,15 @@
 
     if (prefersReduced) draw(0);
     else requestAnimationFrame(draw);
+
+    if (window.PWM_SHELL && typeof window.PWM_SHELL.onChange === 'function') {
+      window.PWM_SHELL.onChange((sh) => {
+        syncThemeLogos(sh.theme);
+        if (prefersReduced) draw(0);
+      });
+    }
+  } else if (window.PWM_SHELL && typeof window.PWM_SHELL.onChange === 'function') {
+    window.PWM_SHELL.onChange((sh) => syncThemeLogos(sh.theme));
   }
 
   /* ------------------------------------------------------------------------

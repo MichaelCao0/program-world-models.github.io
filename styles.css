@@ -956,3 +956,218 @@ button {
     height: 22px;
   }
 }
+
+/* ==========================================================================
+   PURE WHITE MINIMALIST LIGHT THEME (html[data-theme="light"])
+   ========================================================================== */
+html[data-theme="light"],
+html[data-theme="light"] body,
+html[data-theme="light"] .hero,
+html[data-theme="light"] .wip-stage {
+  background: #ffffff;
+  color: #0a0a0a;
+}
+
+html[data-theme="light"] .hero__canvas {
+  opacity: 0.85;
+}
+
+html[data-theme="light"] .hero__vignette {
+  background:
+    radial-gradient(ellipse 64% 56% at 50% 42%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.86) 72%, #ffffff 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, transparent 25%, transparent 72%, #ffffff 100%);
+}
+
+html[data-theme="light"] .hero__meta,
+html[data-theme="light"] .section-index {
+  color: rgba(10, 10, 10, 0.48);
+}
+
+html[data-theme="light"] .hero__title,
+html[data-theme="light"] .section-heading,
+html[data-theme="light"] .loop-node__eq,
+html[data-theme="light"] .loop-node__eq .katex,
+html[data-theme="light"] .anchor-item__val,
+html[data-theme="light"] .bp-tab:hover .bp-tab__name,
+html[data-theme="light"] .bp-tab.is-active .bp-tab__name,
+html[data-theme="light"] .bp-tab.is-active .bp-tab__num,
+html[data-theme="light"] .blueprint-stage__title,
+html[data-theme="light"] .blueprint-stage__link,
+html[data-theme="light"] .probe-tag--bright,
+html[data-theme="light"] .series-row__main h3,
+html[data-theme="light"] .series-row:hover .series-row__arrow,
+html[data-theme="light"] .footer__title,
+html[data-theme="light"] .footer__links a:hover,
+html[data-theme="light"] .footer__btn:hover,
+html[data-theme="light"] .wip-title {
+  color: #0a0a0a;
+}
+
+html[data-theme="light"] .hero__subtitle {
+  color: rgba(10, 10, 10, 0.68);
+}
+
+html[data-theme="light"] .hero__tagline,
+html[data-theme="light"] .mono-muted,
+html[data-theme="light"] .loop-node__step,
+html[data-theme="light"] .anchor-item__label,
+html[data-theme="light"] .bp-tab__num,
+html[data-theme="light"] .blueprint-stage__meta,
+html[data-theme="light"] .probe-tag,
+html[data-theme="light"] .series-row__num,
+html[data-theme="light"] .series-row__status,
+html[data-theme="light"] .series-row__arrow,
+html[data-theme="light"] .footer__affils {
+  color: rgba(10, 10, 10, 0.48);
+}
+
+html[data-theme="light"] .mono-label,
+html[data-theme="light"] .loop-node__caption,
+html[data-theme="light"] .bp-tab__name,
+html[data-theme="light"] .blueprint-stage__systems span,
+html[data-theme="light"] .probe-tab,
+html[data-theme="light"] .probe-outcome__text,
+html[data-theme="light"] .series-row__main p,
+html[data-theme="light"] .footer__links,
+html[data-theme="light"] .wip-sub {
+  color: rgba(10, 10, 10, 0.62);
+}
+
+html[data-theme="light"] .action--primary {
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .action--primary:hover {
+  background: #27272a;
+}
+
+html[data-theme="light"] .action--ghost {
+  border-color: rgba(10, 10, 10, 0.16);
+  color: rgba(10, 10, 10, 0.88);
+  background: rgba(10, 10, 10, 0.015);
+}
+
+html[data-theme="light"] .action--ghost:hover {
+  border-color: rgba(10, 10, 10, 0.42);
+  color: #0a0a0a;
+  background: rgba(10, 10, 10, 0.045);
+}
+
+html[data-theme="light"] .action--text {
+  color: rgba(10, 10, 10, 0.56);
+}
+
+html[data-theme="light"] .action--text:hover {
+  color: #0a0a0a;
+}
+
+html[data-theme="light"] .action--muted {
+  border-color: rgba(10, 10, 10, 0.11);
+  color: rgba(10, 10, 10, 0.48);
+  background: rgba(10, 10, 10, 0.02);
+}
+
+html[data-theme="light"] .action__soon {
+  color: rgba(10, 10, 10, 0.42);
+  border-left-color: rgba(10, 10, 10, 0.14);
+}
+
+html[data-theme="light"] .hero__affils,
+html[data-theme="light"] .section--rule,
+html[data-theme="light"] .anchor-item,
+html[data-theme="light"] .blueprint-rail,
+html[data-theme="light"] .bp-tab,
+html[data-theme="light"] .series-list,
+html[data-theme="light"] .series-row,
+html[data-theme="light"] .footer,
+html[data-theme="light"] .loop-node,
+html[data-theme="light"] .probe-panel__bar,
+html[data-theme="light"] .probe-state {
+  border-color: rgba(10, 10, 10, 0.09);
+}
+
+html[data-theme="light"] .affil-logo {
+  opacity: 0.78;
+  filter: saturate(0.92);
+}
+
+html[data-theme="light"] .affil-logo--nju {
+  mix-blend-mode: multiply;
+}
+
+html[data-theme="light"] .affil-btn:hover .affil-logo,
+html[data-theme="light"] .affil-btn:focus-visible .affil-logo,
+html[data-theme="light"] .affil-btn.is-lit .affil-logo {
+  opacity: 1;
+  filter: saturate(1.1) contrast(1.04);
+  transform: translateY(-1px);
+}
+
+html[data-theme="light"] .loop-strip,
+html[data-theme="light"] .blueprint-stage,
+html[data-theme="light"] .probe-tabs,
+html[data-theme="light"] .probe-panel,
+html[data-theme="light"] .probe-outcome,
+html[data-theme="light"] .citation-box,
+html[data-theme="light"] .wip-card {
+  background: #fafafa;
+  border-color: rgba(10, 10, 10, 0.1);
+}
+
+html[data-theme="light"] .loop-node:hover {
+  background: rgba(10, 10, 10, 0.028);
+}
+
+html[data-theme="light"] .blueprint-stage__subsecs span {
+  color: rgba(10, 10, 10, 0.78);
+  background: rgba(10, 10, 10, 0.035);
+  border-color: rgba(10, 10, 10, 0.09);
+}
+
+html[data-theme="light"] .blueprint-stage__systems span {
+  border-color: rgba(10, 10, 10, 0.11);
+}
+
+html[data-theme="light"] .blueprint-stage__link {
+  border-bottom-color: rgba(10, 10, 10, 0.35);
+}
+
+html[data-theme="light"] .blueprint-stage__link:hover {
+  border-bottom-color: #0a0a0a;
+}
+
+html[data-theme="light"] .probe-tab.is-active {
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .probe-toggle {
+  border-color: rgba(10, 10, 10, 0.2);
+  background: #ffffff;
+  color: #0a0a0a;
+}
+
+html[data-theme="light"] .probe-toggle:hover {
+  background: rgba(10, 10, 10, 0.05);
+  border-color: rgba(10, 10, 10, 0.42);
+}
+
+html[data-theme="light"] .probe-code,
+html[data-theme="light"] .citation-box {
+  color: #18181b;
+}
+
+html[data-theme="light"] .probe-outcome--exec {
+  border-color: rgba(10, 10, 10, 0.26);
+}
+
+html[data-theme="light"] .probe-verdict--warn {
+  color: #b45309;
+}
+
+html[data-theme="light"] .toast {
+  background: #0a0a0a;
+  color: #ffffff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}

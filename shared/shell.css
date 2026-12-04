@@ -3,7 +3,8 @@
    Pure #000000 gallery ground, Geist + Geist Mono, no top bar.
    ========================================================================== */
 
-:root {
+:root,
+:root[data-theme="dark"] {
   --pwm-bg: #000000;
   --pwm-surface: #0a0a0c;
   --pwm-surface-2: #121216;
@@ -17,6 +18,19 @@
   --pwm-font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
   --pwm-font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
   --pwm-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root[data-theme="light"] {
+  --pwm-bg: #ffffff;
+  --pwm-surface: #fafafa;
+  --pwm-surface-2: #f3f4f6;
+  --pwm-ink: #0a0a0a;
+  --pwm-ink-2: #52525b;
+  --pwm-ink-3: #71717a;
+  --pwm-line: rgba(10, 10, 10, 0.09);
+  --pwm-line-strong: rgba(10, 10, 10, 0.18);
+  --pwm-accent: #18181b;
+  --pwm-live: #059669;
 }
 
 .skip-link {
@@ -112,7 +126,7 @@
 
 .pwm-corner-nav__link:hover,
 .pwm-corner-nav__link.is-active {
-  color: #ffffff;
+  color: var(--pwm-ink);
 }
 
 .pwm-corner-nav__link.is-active::after {
@@ -122,13 +136,50 @@
   right: 0;
   bottom: -6px;
   height: 1px;
-  background: rgba(255, 255, 255, 0.75);
+  background: var(--pwm-ink);
+  opacity: 0.72;
 }
 
 .pwm-corner-nav__ext {
   opacity: 0.5;
   margin-left: 2px;
   font-size: 11px;
+}
+
+.pwm-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--pwm-line-strong);
+  background: transparent;
+  color: var(--pwm-ink-2);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.pwm-theme-toggle:hover {
+  color: var(--pwm-ink);
+  border-color: var(--pwm-ink);
+  background: var(--pwm-surface);
+}
+
+.pwm-theme-toggle__icon {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+:root[data-theme="dark"] .pwm-theme-toggle__icon--moon,
+:root:not([data-theme="light"]) .pwm-theme-toggle__icon--moon {
+  display: none;
+}
+
+:root[data-theme="light"] .pwm-theme-toggle__icon--sun {
+  display: none;
 }
 
 @media (max-width: 680px) {
