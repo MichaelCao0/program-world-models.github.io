@@ -1,0 +1,59 @@
+# Toward Programmable World Models: State, Dynamics, and Rendering Beyond Video Generation
+
+> Open research survey, 297-source interactive literature atlas, and research program on Programmable World Models and Code World Models.
+
+- Project Page: https://freedomintelligence.github.io/Awesome-Code-World-Model/
+- Interactive Survey & Atlas (297 Sources): https://freedomintelligence.github.io/Awesome-Code-World-Model/survey/
+- GitHub Repository (Awesome List & Shared Bibliography): https://github.com/FreedomIntelligence/Awesome-Code-World-Model
+- Raw Papers JSON: https://raw.githubusercontent.com/FreedomIntelligence/Awesome-Code-World-Model/main/data/papers.json
+- BibTeX Library: https://raw.githubusercontent.com/FreedomIntelligence/Awesome-Code-World-Model/main/papers.bib
+- Participating Institutions: The Chinese University of Hong Kong, Shenzhen (CUHK-Shenzhen); Shenzhen Loop Area Institute (SLAI); Nanjing University; Mohamed bin Zayed University of Artificial Intelligence (MBZUAI); McGill University.
+
+## Definition
+
+Programmable world models are interactive visual simulators that make selected world state variables, spatial structures, and transition mechanisms explicit so that running worlds can be inspected, queried, and modified—while delegating photorealistic visual appearance and fine-scale motion to generative neural renderers.
+
+Within this space, **Code World Models** (such as CWM, PWM, BoxWorld, State World Models, and Matrix-Game 4.0) execute agent-authored programs or lightweight 3D proxy engines ahead of neural rendering.
+
+## Core Empirical Anchors
+
+- **297 curated sources** organized across Foundations (Sec 2), State Substrates (Sec 3), Dynamics & Control (Sec 4), Generative Neural Rendering (Sec 5), Closing the Loop (Sec 6), and Evaluation & Benchmarks (Sec 7).
+- **32% to 92% counterfactual pair compliance** on WorldState-Bench when pairing a deterministic rule harness with a frozen video generator, compared with rule-only prompting across eleven video backbones.
+- **6 of 163** surveyed world-model implementation papers expose a runtime interface for querying named entity states or physical parameters.
+
+## Two-Timescale Engine Formulation (Sec 2.3)
+
+1. Fast transition dynamics: `\tilde{s}_{t+1} ~ F_k(s_t, a_t)`
+2. Viewpoint projection: `c_t = \Pi(s_t, v_t)`
+3. Generative neural rendering: `o_t = R_\theta(c_t, h_t, r_t)`
+4. Guarded observation writeback: `s_{t+1} = \Gamma(\tilde{s}_{t+1}, \Phi(o_{t+1}))`
+5. Slow semantic reasoning: `M(F_k, H_{1:t}, \psi)` revises programs and rules when invariants break.
+
+## Three-Stage Functional Spectrum
+
+- **Stage 1 · End-to-End Video World Models**: Strong open-domain visual priors and short-horizon interactive rollouts (e.g., Genie 4, DreamDojo, LingBot-World 2.0, GameNGen).
+- **Stage 2 · Code World Models (Primary Focus)**: Explicit executable state substrates and rule runtimes paired with conditional neural rendering (e.g., CWM, PWM, BoxWorld, State World Models, Matrix-Game 4.0).
+- **Stage 3 · Native 3D/4D & Hybrid Cooperation**: Persistent 3D/4D spatial memories, learned physical dynamics, appearance anchors, and MLLM semantic controllers (e.g., PlayGen2, MemoRenderer, Spatia, PointWorld, PAN 2).
+
+## Survey Structure (Sec 1–10)
+
+- **Sec 1 · Introduction**: Limits of pixel-only world models and motivation for programmable world models.
+- **Sec 2 · Foundations and Paradigm Evolution** (39 sources): Behavioral probes (Case A counterfactual rule edits, Case B off-screen persistence), Stage 1–3 spectrum, two-timescale formulation.
+- **Sec 3 · World State Substrates** (44 sources): Symbolic tables, 3D rule graphs, whitebox proxies, native 3D/4D spatial memories, off-screen persistence.
+- **Sec 4 · World Dynamics and Control** (51 sources): Program/engine execution, learned 3D/4D dynamics, MLLM controllers, authoritative state ownership.
+- **Sec 5 · Generative Neural Rendering** (53 sources): Conditioning interfaces, geometric appearance memory, sim-to-real streaming, proxy leakage.
+- **Sec 6 · Closing the Loop** (35 sources): Observation feedback and writeback gating, localized runtime world editing, save/load consistency, live steering.
+- **Sec 7 · Evaluation and Benchmarks** (52 sources): Functional evaluation hierarchy (B1 executable 3D/code construction, B2 structure-to-video fidelity, B3 persistence & causal dynamics, B4 downstream embodied utility).
+- **Sec 8 · Downstream Applications**: Embodied robotics and real-to-sim transfer, autonomous driving, interactive games and multi-user sandboxes.
+- **Sec 9 · Open Challenges and Future Directions**: Adaptive code–neural boundaries, simulation-supervised learning, consistent 3D/4D runtime editing, real-world calibration.
+- **Sec 10 · Conclusion**.
+
+## Citation
+
+```bibtex
+@article{toward_programmable_world_models_2026,
+  title   = {Toward Programmable World Models: State, Dynamics, and Rendering Beyond Video Generation},
+  year    = {2026},
+  url     = {https://freedomintelligence.github.io/Awesome-Code-World-Model/}
+}
+```
