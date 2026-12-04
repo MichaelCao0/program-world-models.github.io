@@ -1,57 +1,33 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-style="clean">
+<html lang="en" data-theme="dark" data-style="clean">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#ffffff" id="meta-theme-color" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='5' fill='%230f0f10'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1' fill='%23ffffff'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1' fill='%23ffffff'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1' fill='%23ffffff' opacity='0.35'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1' fill='%23ffffff'/%3E%3C/svg%3E" />
-  <title>01 · Survey &amp; Dot Atlas — Program World Model</title>
+  <meta name="theme-color" content="#07080a" id="meta-theme-color" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='5' fill='%2307080a'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1' fill='%23f4f4f2'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1' fill='%23f4f4f2'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1' fill='%23f4f4f2' opacity='0.35'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1' fill='%23f4f4f2'/%3E%3C/svg%3E" />
+  <title>Survey &amp; Atlas — Toward Programmable World Models</title>
   <meta
     name="description"
-    content="Executable Dynamics, Persistent Worlds, and Renderable Observations: Three-Stage Evolution, Sec 2–7 Technical Architecture, Code WM Mechanism Matrix, and 297 Verified Library Sources."
+    content="Interactive Survey & 297-Source Atlas for Toward Programmable World Models: State, Dynamics, and Rendering Beyond Video Generation."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&amp;display=swap"
     rel="stylesheet"
-    media="print"
-    onload="this.media='all'"
   />
-  <noscript>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap"
-      rel="stylesheet"
-    />
-  </noscript>
   <link rel="stylesheet" href="../shared/shell.css" />
   <link rel="stylesheet" href="./styles.css" />
-  <script>(function(){try{var u=new URLSearchParams(location.search),t=u.get('theme')||localStorage.getItem('pwm-theme')||localStorage.getItem('cwm_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
 <body data-pwm-page="survey" data-pwm-base="..">
-  <a class="skip-link" href="#top" data-en="Skip to content" data-zh="跳转到正文">Skip to content</a>
+  <a class="skip-link" href="#top">Skip to content</a>
 
-  <!-- Shared Multi-Page Header & Topbar -->
+  <!-- Borderless corner navigation (no top horizontal bar) -->
   <div id="pwm-shell-header"></div>
 
-  <!-- Lightweight In-Page Anchor Bar (auto-translated by shell.js [data-en][data-zh]) -->
-  <nav class="survey-subbar" aria-label="Survey sections">
-    <div class="survey-subbar__inner">
-      <span class="survey-subbar__kicker mono" data-en="01 · SURVEY SECTIONS" data-zh="01 · 综述导航">01 · SURVEY SECTIONS</span>
-      <div class="survey-subbar__links">
-        <a class="survey-subbar__link" href="#paradigms" data-en="Sec 2–7 Architecture" data-zh="Sec 2–7 架构与演化">Sec 2–7 Architecture</a>
-        <a class="survey-subbar__link" href="#compare" data-en="State vs. Pixels" data-zh="代码态 vs 像素态">State vs. Pixels</a>
-        <a class="survey-subbar__link" href="#families" data-en="3 Substrate Families" data-zh="三类代码载体">3 Substrate Families</a>
-        <a class="survey-subbar__link" href="#contracts" data-en="Rendering &amp; B1–B4" data-zh="渲染接口与 B1–B4">Rendering &amp; B1–B4</a>
-        <a class="survey-subbar__link" href="#matrix" data-en="Mechanism Matrix" data-zh="系统机制矩阵">Mechanism Matrix</a>
-        <a class="survey-subbar__link" href="#library" data-en="297-Source Library" data-zh="297 篇文献库">297-Source Library</a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Hero Section: Split Editorial Copy + SurveyAtlas Interactive Dot Field -->
+  <!-- Hero Section: Minimal Editorial Copy + Interactive SurveyAtlas Dot Field -->
   <section class="hero" id="top">
-    <canvas id="atlasField" aria-label="Every paper in Code World Models, placed by publication date and Sec 2–7 or substrate swimlane"></canvas>
+    <canvas id="atlasField" aria-label="Every paper in Toward Programmable World Models, placed by publication date and Sec 2–7 or substrate swimlane"></canvas>
 
     <div class="hero-atlas-hud">
       <div class="segmented atlas-mode-seg" role="group" aria-label="Dot swimlane grouping">
@@ -67,24 +43,10 @@
 
     <div class="container hero-split-wrap">
       <div class="hero-copy">
-        <a href="#paradigms" class="hero-pill">
-          <span class="hero-pill-tag" data-en="3-STAGE · SEC 2–7" data-zh="三阶段演化 · SEC 2–7">3-STAGE · SEC 2–7</span>
-          <span id="heroPillText">Executable State · Authoritative Dynamics · Neural Rendering →</span>
-        </a>
-
-        <h1 class="hero-h1" id="heroTitle">Worlds written as executable code.</h1>
+        <h1 class="hero-h1" id="heroTitle">Interactive Survey &amp; Atlas.</h1>
         <p class="hero-sub" id="heroSub">
-          Tracing the three-stage evolution from end-to-end video prediction (Stage 1) to Code World Models (Stage 2) and native 3D/4D + neural cooperation (Stage 3)—organized across six technical parts (Sec 2–7) and 297 verified sources.
+          297 curated sources organized across persistent state, authoritative dynamics, neural rendering, and evaluation.
         </p>
-
-        <div class="cli-row">
-          <div class="cli-box">
-            <span class="prompt">$</span>
-            <code id="cloneCmd">git clone https://github.com/FreedomIntelligence/Awesome-Code-World-Model.git</code>
-            <button type="button" class="icon-btn" id="copyCloneBtn" title="Copy git clone command" aria-label="Copy clone command">⧉</button>
-          </div>
-          <span class="badge amber mono" data-en="Survey PDF · WIP" data-zh="综述论文 PDF · WIP">Survey PDF · WIP</span>
-        </div>
 
         <div class="hero-actions">
           <a href="#library" class="pill-btn primary lg" id="heroPrimaryCta">Browse 297 sources</a>
@@ -92,24 +54,14 @@
           <button type="button" class="pill-btn lg" id="downloadAllBibBtn" data-i18n="download_bib">BibTeX ↓</button>
         </div>
 
-        <div class="hero-metrics tabular">
-          <div class="metric-item">
-            <div class="metric-val" id="statTotal">297</div>
-            <div class="metric-lbl" data-i18n="stat_sources">Shared library sources</div>
-          </div>
-          <div class="metric-item">
-            <div class="metric-val">Sec 2–7</div>
-            <div class="metric-lbl" data-i18n="stat_paradigms">6 parts · 156 mapped</div>
-          </div>
-          <div class="metric-item">
-            <div class="metric-val">Stage 1–3</div>
-            <div class="metric-lbl" data-i18n="stat_families">Evolution framework</div>
-          </div>
-          <div class="metric-item">
-            <div class="metric-val mono" id="statCutoff">2026-12-01</div>
-            <div class="metric-lbl" data-i18n="stat_cutoff">Literature cutoff</div>
-          </div>
-        </div>
+        <nav class="survey-inline-jumps" aria-label="Jump to section">
+          <a href="#paradigms">Sec 2–7</a>
+          <a href="#compare">Probes</a>
+          <a href="#families">Substrates</a>
+          <a href="#contracts">Interfaces</a>
+          <a href="#matrix">Matrix</a>
+          <a href="#library">Library</a>
+        </nav>
       </div>
     </div>
   </section>
@@ -168,7 +120,7 @@
         <div class="browser-chrome">
           <div class="traffic-dots"><span></span><span></span><span></span></div>
           <div class="browser-url" id="cmpUrl">sim://behavioral-probe/case-a-wall-collision</div>
-          <span class="mono" style="font-size:11px;color:var(--aui-muted)">s_{t+1} ~ F(s_t, a_t)</span>
+          <span class="mono" style="font-size:12px;color:var(--aui-muted)"><i>s</i><sub>t+1</sub> ~ <i>F</i>(<i>s</i><sub>t</sub>, <i>a</i><sub>t</sub>)</span>
         </div>
 
         <div class="split-stage" id="splitStage" style="--split-pos: 50%;">
@@ -320,53 +272,15 @@
     </div>
   </section>
 
-  <!-- Sibling Sub-pages Bar -->
-  <div id="pwm-shell-subnav"></div>
-
-  <!-- Minimal Portal-Matched Footer (Strictly Relative Intra-Site Links) -->
-  <footer class="lp-footer">
-    <div class="lp-footer__inner">
-      <div class="lp-footer__brand">
-        <a class="pwm-brand" href="#top">
-          <span class="pwm-brand__mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-          <span>Program World Model</span>
-        </a>
-        <p
-          class="lp-footer__tagline"
-          data-en="Interactive literature atlas and shared 297-source bibliography for Code World Models: Three-Stage Evolution and Sec 2–7 Architecture."
-          data-zh="围绕三阶段演化与 Sec 2–7 六大技术模块的《Code World Models》交互式综述图谱与 297 篇共享文献库。"
-        >
-          Interactive literature atlas and shared 297-source bibliography for Code World Models: Three-Stage Evolution and Sec 2–7 Architecture.
-        </p>
-        <span class="lp-footer__copy">FREEDOMINTELLIGENCE · PROGRAM WORLD MODEL · 2026</span>
-      </div>
-
-      <div class="lp-footer__cols">
-        <div class="lp-footer__col">
-          <strong data-en="Portal Routes" data-zh="研究路线">Portal Routes</strong>
-          <a href="../" data-en="Overview Portal" data-zh="总览主页">Overview Portal</a>
-          <a href="./" data-en="01 · Survey &amp; Atlas" data-zh="01 · 综述与图谱">01 · Survey &amp; Atlas</a>
-          <a href="../arena/" data-en="02 · Benchmark (In Progress)" data-zh="02 · 评测基准（In Progress）">02 · Benchmark (In Progress)</a>
-          <a href="../method/" data-en="03 · Method (In Progress)" data-zh="03 · 建模方法（In Progress）">03 · Method (In Progress)</a>
-        </div>
-
-        <div class="lp-footer__col">
-          <strong data-en="On This Page" data-zh="本页导航">On This Page</strong>
-          <a href="#paradigms" data-en="Sec 2–7 Architecture" data-zh="Sec 2–7 架构与演化">Sec 2–7 Architecture</a>
-          <a href="#compare" data-en="State vs. Pixels" data-zh="代码态 vs 像素态">State vs. Pixels</a>
-          <a href="#families" data-en="3 Substrate Families" data-zh="三类代码载体">3 Substrate Families</a>
-          <a href="#contracts" data-en="Rendering &amp; B1–B4" data-zh="渲染接口与 B1–B4">Rendering &amp; B1–B4</a>
-          <a href="#matrix" data-en="Mechanism Matrix" data-zh="系统机制矩阵">Mechanism Matrix</a>
-          <a href="#library" data-en="297-Source Library" data-zh="297 篇文献库">297-Source Library</a>
-        </div>
-
-        <div class="lp-footer__col">
-          <strong data-en="Repository &amp; Data" data-zh="开源与数据">Repository &amp; Data</strong>
-          <a href="https://github.com/FreedomIntelligence/Awesome-Code-World-Model" target="_blank" rel="noopener" data-en="Catalogue Repo ↗" data-zh="文献目录仓库 ↗">Catalogue Repo ↗</a>
-          <a href="https://github.com/FreedomIntelligence/Awesome-Code-World-Model/blob/main/data/papers.json" target="_blank" rel="noopener">data/papers.json ↗</a>
-          <a href="https://github.com/FreedomIntelligence/Awesome-Code-World-Model/blob/main/papers.bib" target="_blank" rel="noopener">papers.bib ↗</a>
-          <a href="https://github.com/MichaelCao0/program-world-models.github.io" target="_blank" rel="noopener" data-en="Portal Repo ↗" data-zh="主页源码仓库 ↗">Portal Repo ↗</a>
-        </div>
+  <!-- Minimal Footer -->
+  <footer class="survey-min-footer">
+    <div class="container survey-min-footer__inner">
+      <span>Toward Programmable World Models · Interactive Survey &amp; Atlas</span>
+      <div class="survey-min-footer__links">
+        <a href="../">Overview</a>
+        <a href="../arena/">Benchmark</a>
+        <a href="../method/">Method</a>
+        <a href="https://github.com/FreedomIntelligence/Awesome-Code-World-Model" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </div>
   </footer>

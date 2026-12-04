@@ -2388,3 +2388,166 @@ dialog.aui-dialog::backdrop {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   Pure Black Gallery Refinement (Geist + Geist Mono, Zero Tiny Clutter)
+   ========================================================================== */
+[data-theme="dark"] {
+  --aui-font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --aui-font: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --aui-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --aui-canvas: #000000;
+  --aui-surface: #070709;
+  --aui-overlay: #0e0e12;
+  --aui-ink: #ffffff;
+  --aui-secondary: #a1a1aa;
+  --aui-muted: #71717a;
+  --aui-border: rgba(255, 255, 255, 0.09);
+  --aui-border-strong: rgba(255, 255, 255, 0.18);
+  --aui-sand: #e4e4e7;
+  --aui-sand-soft: rgba(255, 255, 255, 0.06);
+  --aui-sand-border: rgba(255, 255, 255, 0.16);
+}
+
+html[data-theme="dark"],
+body[data-pwm-page="survey"] {
+  background: #000000;
+  font-family: var(--aui-font);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+body[data-pwm-page="survey"] .hero {
+  background: #000000;
+  padding-top: 124px;
+  padding-bottom: 72px;
+  min-height: 660px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body[data-pwm-page="survey"] #atlasField {
+  top: 76px;
+  height: calc(100% - 118px);
+}
+
+body[data-pwm-page="survey"] .hero-atlas-hud {
+  top: auto;
+  bottom: 18px;
+  right: clamp(24px, 4.5vw, 56px);
+}
+
+body[data-pwm-page="survey"] .eyebrow,
+body[data-pwm-page="survey"] .spectrum-meta-bar,
+body[data-pwm-page="survey"] .matrix-foot-hint,
+body[data-pwm-page="survey"] #pitfallsGrid,
+body[data-pwm-page="survey"] .section-desc:empty {
+  display: none !important;
+}
+
+body[data-pwm-page="survey"] .hero-h1 {
+  font-family: var(--aui-font-display);
+  font-style: normal;
+  font-size: clamp(2.7rem, 4.8vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  color: #ffffff;
+}
+
+body[data-pwm-page="survey"] .hero-sub {
+  font-size: 16.5px;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.62);
+  max-width: 500px;
+}
+
+.survey-inline-jumps {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-family: var(--aui-font-mono);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.survey-inline-jumps a {
+  transition: color 0.2s ease;
+}
+
+.survey-inline-jumps a:hover {
+  color: #ffffff;
+}
+
+body[data-pwm-page="survey"] .section {
+  padding: 88px 0;
+  background: #000000;
+}
+
+body[data-pwm-page="survey"] .section--canvas,
+body[data-pwm-page="survey"] .section--stage {
+  background: #050507;
+}
+
+body[data-pwm-page="survey"] .section-title {
+  font-family: var(--aui-font-display);
+  font-style: normal;
+  font-size: clamp(1.95rem, 3.2vw, 2.7rem);
+  font-weight: 400;
+  letter-spacing: -0.028em;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+body[data-pwm-page="survey"] .section-desc {
+  font-size: 16px;
+  line-height: 1.62;
+  max-width: 620px;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+/* Enlarge card & taxonomy typography so nothing reads like tiny AI micro-copy */
+body[data-pwm-page="survey"] .stage-card,
+body[data-pwm-page="survey"] .spectrum-tab,
+body[data-pwm-page="survey"] .paper-card {
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+body[data-pwm-page="survey"] .spectrum-tab .tab-sub,
+body[data-pwm-page="survey"] .paper-summary {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+body[data-pwm-page="survey"] .paper-title {
+  font-size: 16.5px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.survey-min-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.085);
+  padding: 36px 0 48px;
+  background: #000000;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 14px;
+}
+
+.survey-min-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.survey-min-footer__links {
+  display: flex;
+  gap: 24px;
+  color: rgba(255, 255, 255, 0.64);
+}
+
+.survey-min-footer__links a:hover {
+  color: #ffffff;
+}

@@ -64,9 +64,7 @@
   const RAW_SCOPE = (URL_PARAMS.get('scope') || '').trim().toLowerCase();
 
   const STATE = {
-    lang: SHELL
-      ? SHELL.lang
-      : (URL_PARAMS.get('lang') === 'zh' ? 'zh' : URL_PARAMS.get('lang') === 'en' ? 'en' : (localStorage.getItem('pwm-language') || localStorage.getItem('cwm_lang') || 'en')),
+    lang: 'en',
     theme: SHELL
       ? SHELL.theme
       : (URL_PARAMS.get('theme') === 'dark' ? 'dark' : URL_PARAMS.get('theme') === 'light' ? 'light' : (localStorage.getItem('pwm-theme') || localStorage.getItem('cwm_theme') || 'light')),
@@ -101,40 +99,40 @@
       atlas_by_family: 'By Family',
       atlas_by_paradigm: 'By Sec 2–7',
       atlas_replay: 'Replay',
-      heroPillText: 'Executable State · Authoritative Dynamics · Neural Rendering →',
-      heroTitle: 'Worlds written as executable code.',
-      heroSub: `Tracing the three-stage evolution from end-to-end video prediction (Stage 1) to Code World Models (Stage 2) and native 3D/4D + neural cooperation (Stage 3)—organized across six technical parts (Sec 2–7) and ${TOTAL_SOURCES} verified sources.`,
+      heroPillText: 'Toward Programmable World Models · Sec 2–7',
+      heroTitle: 'Survey & Atlas.',
+      heroSub: `${TOTAL_SOURCES} curated sources across Sec 2–7.`,
       heroPrimaryCta: `Browse ${TOTAL_SOURCES} sources`,
       heroSecondaryCta: 'Mechanism Matrix',
       stat_sources: 'Shared library sources',
       stat_paradigms: `6 parts · ${ORGANIZED_COUNT} mapped`,
       stat_families: 'Evolution framework',
       stat_cutoff: 'Literature cutoff',
-      pEyebrow: 'Survey Framework · Three-Stage Evolution & Sec 2–7 Architecture',
-      pTitle: 'Six technical questions that dissect a world engine',
-      pDesc: 'Sec 2 establishes the three-stage paradigm evolution and two-timescale loop; Sec 3–6 dissect persistent state substrates, authoritative dynamics, neural rendering interfaces, and closed-loop writeback; Sec 7 audits evaluation across B1–B4.',
-      axisLeft: '← Sec 2–4 · Foundations, Persistent State & Authoritative Execution',
-      axisRight: 'Sec 5–7 · Conditioning, Closed-Loop Feedback & B1–B4 Evaluation →',
-      cEyebrow: 'Sec 2.1 Behavioral Probes · Stage 1 vs. Stage 2',
-      cTitle: 'Same intervention, executable difference',
-      cDesc: 'Drag the divider to compare observation-history video prediction (Stage 1) against authoritative programmatic state + conditional rendering (Stage 2 Code World Models) across behavioral probes.',
-      cmpLeftBadge: 'Stage 1 · Observation-History Video WM',
-      cmpHint: '← Drag handle to compare →',
-      cmpRightBadge: 'Stage 2 · Code World Model',
-      fEyebrow: `Secondary Library Facet · Substrate Axis Across ${TOTAL_SOURCES} Sources`,
-      fTitle: 'How much of the world code carries',
-      fDesc: `Alongside the Sec 2–7 functional breakdown, every paper in our ${TOTAL_SOURCES}-source bibliography is indexed by its primary substrate role—three mutually exclusive code-world families plus GUI worlds, benchmarks, comparators, and adjacent surveys.`,
-      oEyebrow: 'Technical Synthesis · Sec 5–6 Interfaces, Sec 7 B1–B4 & Sec 1–10 Outline',
-      oTitle: 'Conditioning interfaces, B1–B4 hierarchy & manuscript map',
-      oDesc: 'Inspect how world state compiles into rendering signals and gated feedback (Sec 5–6), how benchmarks divide across B1–B4 and five evidence obligations (Sec 7), and the 10-chapter survey blueprint.',
-      mEyebrow: 'Mechanism Audit · Sec 3–6 System Matrix',
-      mTitle: 'Compare representative systems across Sec 3–6 & Stages 1–3',
-      mDesc: 'Side-by-side comparison of audited Code World Model exemplars (CWM, PWM, State World Models, Oneira, WorldRuler, Matrix-Game 4.0), Stage 2/3 component systems, and Stage 1 video world model baselines. Click any system to inspect its record and BibTeX.',
-      matrixSearchPlaceholder: 'Search system, Sec 3 state, Sec 4 dynamics, Sec 5 rendering, Sec 6 loop...',
-      libEyebrow: `Unified Shared Bibliography · Sec 2–7 Parts + Full ${TOTAL_SOURCES}-Source Library`,
-      libTitle: `Explore all ${TOTAL_SOURCES} verified sources (${ORGANIZED_COUNT} in Sec 2–7)`,
-      libDesc: 'Filter across Sec 2–7 repository parts, B1–B4 evaluation tiers, Stages 1–3, and code-substrate families.',
-      masterSearchPlaceholder: `Master search across ${TOTAL_SOURCES} verified sources, Sec 2–7 parts, B1–B4 benchmarks, authors, arXiv IDs, tags...`,
+      pEyebrow: '',
+      pTitle: 'Six technical parts',
+      pDesc: '',
+      axisLeft: '← Sec 2–4',
+      axisRight: 'Sec 5–7 →',
+      cEyebrow: '',
+      cTitle: 'State vs. Pixels',
+      cDesc: 'Drag to compare observation-only video against executable state.',
+      cmpLeftBadge: 'Stage 1 · Video WM',
+      cmpHint: '← Drag to compare →',
+      cmpRightBadge: 'Stage 2 · Code WM',
+      fEyebrow: '',
+      fTitle: 'Substrate families',
+      fDesc: '',
+      oEyebrow: '',
+      oTitle: 'Interfaces & evaluation',
+      oDesc: '',
+      mEyebrow: '',
+      mTitle: 'Mechanism matrix',
+      mDesc: 'Click any system to inspect its record and BibTeX.',
+      matrixSearchPlaceholder: 'Search systems...',
+      libEyebrow: '',
+      libTitle: `${TOTAL_SOURCES} verified sources`,
+      libDesc: '',
+      masterSearchPlaceholder: `Search ${TOTAL_SOURCES} sources, authors, arXiv IDs, tags...`,
       scopeCoreLabel: `Full Library (${TOTAL_SOURCES})`,
       scopeAllLabel: `Sec 2–7 Mapped (${ORGANIZED_COUNT})`,
       reset_filters: 'Reset filters',
@@ -245,7 +243,7 @@
       name_zh: '基础与范式演化',
       mini_en: 'Behavioral probes, Stage 1→2→3 & two-timescale loop',
       mini_zh: '行为探针、三阶段演化与双时间尺度形式化',
-      summary_en: 'Defines state s_t, transition execution F, conditioning projection Π, and behavioral probes (wall invariants, revisit persistence, counterfactual rule edits), situating Stage 2 Code World Models between Stage 1 video predictors and Stage 3 spatial-neural designs under a fast-tick / slow-edit two-timescale formulation.',
+      summary_en: 'Defines state sₜ, transition F, projection Π, and behavioral probes under a fast-tick / slow-edit two-timescale formulation.',
       summary_zh: '界定世界状态、转移执行、条件投影与行为探针（碰撞不变量、跨视野重访、反事实规则干预），在双时间尺度引擎形式化下串联 Stage 1 端到端视频模型、Stage 2 代码世界模型与 Stage 3 原生空间—神经协同组件。',
       pipe: ['Behavioral Probes', 'Stage 1 Video', 'Stage 2 Code WM', 'Stage 3 3D/4D', 'Fast/Slow Loop'],
       highlightIdx: 2,
@@ -297,7 +295,7 @@
       mini_zh: '谁计算动作后果，冲突时哪个状态具有权威性？',
       summary_en: 'Examines how world programs are synthesized from specs or induced from interaction, how engines and scripts execute high-frequency state updates alongside MLLM semantic controllers, how learned 3D/4D dynamics compare, and how authoritative state ownership resolves visual conflicts.',
       summary_zh: '剖析世界程序如何从规格合成或从轨迹归纳、轻量引擎与代码运行时如何配合高层 MLLM 控制器推进逐步状态、与学习型 3D/4D 动力学的边界对照，以及视觉与程序冲突时的权威状态裁决准则。',
-      pipe: ['(s_t, a_t)', 'Code / Engine Step', 'MLLM Controller', 'Conflict Check', 'Authoritative s_{t+1}'],
+      pipe: ['(sₜ, aₜ)', 'Code / Engine Step', 'MLLM Controller', 'Conflict Check', 'Authoritative sₜ₊₁'],
       highlightIdx: 1,
       metrics: [98, 84, 94, 78, 92],
       probe_en: 'Wall & Lock Probes: Deterministic guard checks enforce collision invariants and discrete state locks across hundreds of steps with zero drift.',
@@ -321,9 +319,9 @@
       name_zh: '生成式神经渲染',
       mini_en: 'How does world state constrain appearance over time?',
       mini_zh: '世界状态如何跨时间步约束生成外观？',
-      summary_en: 'Analyzes conditioning interfaces c_t = Π(s_t, v_t) (coarse RGB proxies, depth/normals, semantic/ID maps, 3D-aligned appearance memory), sim-to-real paired training, block-causal real-time streaming, and the trade-off between structural adherence and proxy appearance leakage.',
+      summary_en: 'Analyzes conditioning interfaces cₜ = Π(sₜ, vₜ), sim-to-real paired training, streaming video, and proxy appearance leakage.',
       summary_zh: '深入分析条件投影接口 Π(s_t, v_t)（粗粒度白模视频、深度/法线、语义身份图、几何对齐外观记忆）、Sim-to-Real 训练配对、少步因果实时流式生成，以及结构遵循度与白模外观泄漏（Proxy Leakage）之间的张力。',
-      pipe: ['Committed s_{t+1}', 'Projection Π(s, v)', '3D Appearance Mem', 'Causal DiT R_θ', 'Streamed o_{t+1}'],
+      pipe: ['Committed sₜ₊₁', 'Projection Π(s, v)', '3D Appearance Mem', 'Causal DiT R_θ', 'Streamed oₜ₊₁'],
       highlightIdx: 3,
       metrics: [84, 88, 86, 96, 90],
       probe_en: 'Cross-Proxy Invariance: Renderer must obey proxy motion and geometry without copying flat whitebox textures into photorealistic frames.',
@@ -436,7 +434,7 @@
       right_title_zh: 'Stage 2 代码世界模型（第 24 步）',
       right_status_en: 'Sec 4 Invariant Preserved · Zero Drift',
       right_status_zh: 'Sec 4 权威碰撞校验 · 零累积漂移',
-      right_desc_en: 'The Sec 4 runtime checks mesh/OBB occupancy before committing player_pos. Even after 100 blocked inputs, Sec 3 state stays exact while Sec 5 Π(s_t) anchors neural rendering.',
+      right_desc_en: 'The Sec 4 runtime checks mesh/OBB occupancy before committing player_pos. Even after 100 blocked inputs, Sec 3 state stays exact while Π(sₜ) anchors neural rendering.',
       right_desc_zh: 'Sec 4 执行器在提交坐标前运行确定性碰撞检测；即使连续 100 次撞墙输入，Sec 3 权威状态零漂移，导出的 Π(s_t) 稳稳锚定神经渲染。',
       right_code: `state.tick = 24\ncandidate = state.pos + Vec3(0, 0, 1)\nif not world.collides(candidate):\n    state.pos = candidate  # blocked!\nproxy = emit_depth_obb(state, cam)\nframe_24 = Renderer(proxy, mem_bank)  # crisp ✓`,
     },
@@ -611,7 +609,7 @@
     { num: '02', en: 'Foundations and Paradigm Evolution (Stage 1 → Stage 2 → Stage 3)', zh: '第 2 章 · 基础形式化与三阶段范式演化（Sec 2）', desc_en: 'Formulates state transitions, behavioral probes (2.1), the evolution from end-to-end video models (Stage 1) to Code World Models (Stage 2) and native 3D/4D + neural designs (Stage 3) (2.2), and the two-timescale engine loop (2.3).', desc_zh: '定义状态转移、观测投影与行为探针（2.1），梳理 Stage 1 → Stage 2 → Stage 3 演化框架（2.2），并提出快执行/慢编辑双时间尺度引擎形式化（2.3）。' },
     { num: '03', en: 'World State Substrates', zh: '第 3 章 · 世界状态载体（Sec 3）', desc_en: 'Compares symbolic ledgers, 3D OBBs, and whitebox proxies (3.1), native 3D/4D spatial representations (3.2), and commitment granularity vs. off-screen persistence and continued simulation (3.3).', desc_zh: '比较符号状态表、包围盒与白模代理（3.1）、原生 3D/4D 空间表示（3.2），以及状态承诺粒度、外观缓存与视野外持续仿真（3.3）。' },
     { num: '04', en: 'World Dynamics and Control', zh: '第 4 章 · 世界动力学与控制（Sec 4）', desc_en: 'Analyzes program synthesis, induction, and engine execution in Code WMs (4.1), learned 3D/4D physical dynamics as mechanism comparisons (4.2), MLLM hierarchical controllers (4.3), and authoritative state ownership (4.4).', desc_zh: '剖析代码获取、引擎复用与规则执行（4.1）、学习型 3D/4D 物理动力学对照（4.2）、MLLM 分层语义控制（4.3）以及状态冲突时的权威决定权（4.4）。' },
-    { num: '05', en: 'Generative Neural Rendering', zh: '第 5 章 · 生成式神经渲染（Sec 5）', desc_en: 'Covers conditioning interfaces Π(s_t, v_t) and coordinate-indexed geometric memory (5.1), sim-to-real pairing and causal real-time streaming (5.2), and proxy appearance leakage vs. cross-proxy invariance (5.3).', desc_zh: '涵盖投影条件接口与坐标索引几何外观记忆（5.1）、Sim-to-Real 配对训练与少步因果实时流式生成（5.2），以及白模泄漏与跨代理不变性（5.3）。' },
+    { num: '05', en: 'Generative Neural Rendering', zh: '第 5 章 · 生成式神经渲染（Sec 5）', desc_en: 'Covers conditioning interfaces Π(sₜ, vₜ) and geometric memory (5.1), sim-to-real streaming (5.2), and proxy leakage (5.3).', desc_zh: '涵盖投影条件接口与坐标索引几何外观记忆（5.1）、Sim-to-Real 配对训练与少步因果实时流式生成（5.2），以及白模泄漏与跨代理不变性（5.3）。' },
     { num: '06', en: 'Closing the Loop', zh: '第 6 章 · 闭环：反馈、编辑与实时操控（Sec 6）', desc_en: 'Dissects observation feedback and writeback gating (6.1), surgical world editing and save-load serialization consistency (6.2), and live steering under two-timescale execution (6.3).', desc_zh: '拆解观测反馈与回写门控（6.1）、局部世界编辑与存取档序列化一致性（6.2），以及双时间尺度下的实时语义操控（6.3）。' },
     { num: '07', en: 'Evaluation and Benchmarks (B1–B4 Hierarchy)', zh: '第 7 章 · 评测体系与基准（Sec 7 · B1–B4）', desc_en: 'Structures benchmarks into B1 executable 3D/code construction, B2 structure-to-video fidelity, B3 persistence & causal dynamics, and B4 embodied utility (7.1), auditing judge disagreement and budget matching (7.2).', desc_zh: '按 B1–B4 四级功能评测体系梳理基准协议与指标（7.1），并集中审视评判器偏差、静态字段虚高与等预算公平比较陷阱（7.2）。' },
     { num: '08', en: 'Downstream Applications', zh: '第 8 章 · 下游应用场景（Sec 8）', desc_en: 'Reviews playable generative game worlds, embodied robotic simulation & policy verification, interactive film/3D previsualization, and scientific/GUI sandbox environments.', desc_zh: '综述可交互游戏世界生成、具身机器人仿真与策略验证、三维影视预演以及软件/GUI 交互沙箱等下游应用。' },
@@ -620,7 +618,10 @@
   ];
 
   function t(key) {
-    return (I18N[STATE.lang] && I18N[STATE.lang][key]) || I18N.en[key] || key;
+    const dict = I18N[STATE.lang];
+    if (dict && Object.prototype.hasOwnProperty.call(dict, key)) return dict[key];
+    if (I18N.en && Object.prototype.hasOwnProperty.call(I18N.en, key)) return I18N.en[key];
+    return key;
   }
 
   function escapeHtml(str) {
@@ -906,14 +907,14 @@
             <rect x="172" y="44" width="122" height="64" rx="8"/>
             <text x="182" y="61" class="s-loop-kicker">SEC 4 · DYNAMICS</text>
             <text x="182" y="78" class="s-loop-title">Rule &amp; Engine</text>
-            <text x="182" y="94" class="s-loop-sub">F(s_t, a_t) → s_{t+1}</text>
+            <text x="182" y="94" class="s-loop-sub">F(sₜ, aₜ) → sₜ₊₁</text>
           </g>
 
           <g class="s-loop-node ${cur.id === '05' ? 'is-active' : ''}" data-snode="05">
             <rect x="322" y="44" width="124" height="64" rx="8"/>
             <text x="332" y="61" class="s-loop-kicker">SEC 5 · RENDER</text>
             <text x="332" y="78" class="s-loop-title">Neural Video</text>
-            <text x="332" y="94" class="s-loop-sub">Π(s_t) → R_θ</text>
+            <text x="332" y="94" class="s-loop-sub">Π(sₜ) → Rθ</text>
           </g>
 
           <g class="s-loop-node ${cur.id === '06' ? 'is-active' : ''}" data-snode="06">
@@ -1070,7 +1071,7 @@
           <circle cx="110" cy="68" r="10" fill="#4fb0fe"/>
           <circle cx="386" cy="68" r="10" fill="#7dcf9f"/>
           <text x="792" y="44" text-anchor="end" fill="#d8ceb4" font-size="10.5" font-family="monospace">STAGE 2 · CODE ENGINE</text>
-          <text x="792" y="98" text-anchor="end" fill="#7dcf9f" font-size="10.5" font-family="monospace">✓ exact stop · Π(s_t) crisp</text>
+          <text x="792" y="98" text-anchor="end" fill="#7dcf9f" font-size="10.5" font-family="monospace">✓ exact stop · Π(sₜ) crisp</text>
         </svg>`
       : STATE.activeCase === 'caseB'
       ? `<svg width="100%" height="132" viewBox="0 0 820 132" fill="none">
@@ -1143,7 +1144,7 @@
         badgeClass: 'blue',
         diagram: `
           <div class="flank-code" style="font-size:10.5px;">
-            s_{t+1}, r_t = prog.step(s_t, a_t)<br>
+            <i>s</i><sub>t+1</sub>, <i>r</i><sub>t</sub> = prog.step(<i>s</i><sub>t</sub>, <i>a</i><sub>t</sub>)<br>
             <span style="color:var(--aui-muted)"># Program induction, planning &amp; repair · Symbolic state</span>
           </div>`,
         anchors: ['WorldCoder', 'GIF-MCTS', 'PoE-World', 'Twin', 'OneLife'],
@@ -1154,8 +1155,8 @@
         badgeClass: 'sand',
         diagram: `
           <div class="flank-code" style="font-size:10.5px;">
-            s_{t+1} = engine.step(s_t, a_t)<br>
-            o_{t+1} = R_θ(Π(s_{t+1}, v_t), mem)
+            <i>s</i><sub>t+1</sub> = engine.step(<i>s</i><sub>t</sub>, <i>a</i><sub>t</sub>)<br>
+            <i>o</i><sub>t+1</sub> = <i>R</i><sub>&theta;</sub>(&Pi;(<i>s</i><sub>t+1</sub>, <i>v</i><sub>t</sub>), mem)
           </div>`,
         anchors: ['CWM', 'PWM', 'State World Models', 'Oneira', 'Matrix-Game 4.0'],
       },
@@ -1370,7 +1371,7 @@
               <tr>
                 <th>${zh ? '代表系统' : 'System'}</th>
                 <th>${zh ? '上游状态载体（Sec 3–4）' : 'Upstream State (Sec 3–4)'}</th>
-                <th>${zh ? '条件投影接口 Π(s_t, v_t)' : 'Condition Interface Π(s_t, v_t)'}</th>
+                <th>${zh ? '条件投影接口 Π(sₜ, vₜ)' : 'Condition Interface Π(sₜ, vₜ)'}</th>
                 <th>${zh ? '生成式渲染职责 R_θ' : 'Generator Role R_θ'}</th>
                 <th>${zh ? '闭环与回写机制（Sec 6）' : 'Loop & Feedback (Sec 6)'}</th>
               </tr>

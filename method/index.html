@@ -1,157 +1,53 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" id="meta-theme-color" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='5' fill='%230f0f10'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1' fill='%23ffffff'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1' fill='%23ffffff'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1' fill='%23ffffff' opacity='0.35'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1' fill='%23ffffff'/%3E%3C/svg%3E" />
-    <title>03 · Modeling Method (In Progress) · Program World Model</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07080a" id="meta-theme-color" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='5' fill='%2307080a'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1' fill='%23f4f4f2'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1' fill='%23f4f4f2'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1' fill='%23f4f4f2' opacity='0.35'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1' fill='%23f4f4f2'/%3E%3C/svg%3E"
+    />
     <meta
       name="description"
-      content="03 · Modeling Method (In Progress) — Program World Model open research program."
+      content="Open Models & Methods (In Progress) — Toward Programmable World Models open research program."
     />
-
+    <title>Open Models &amp; Methods · Toward Programmable World Models</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&amp;display=swap"
       rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
     />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
-
     <link rel="stylesheet" href="../shared/shell.css" />
     <link rel="stylesheet" href="../styles.css" />
-    <link rel="stylesheet" href="./method.css" />
-    <script>(function(){try{var u=new URLSearchParams(location.search),t=u.get('theme')||localStorage.getItem('pwm-theme')||localStorage.getItem('cwm_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   </head>
-
   <body data-pwm-page="method" data-pwm-base="..">
-    <a class="skip-link" href="#main" data-en="Skip to content" data-zh="跳转到正文">Skip to content</a>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <div id="pwm-shell-header"></div>
 
     <main id="main" tabindex="-1">
       <section class="wip-stage" id="top">
-        <div class="lp-container">
-          <div class="wip-card">
-            <div class="hero-pill">
-              <span class="hero-pill__badge" data-en="03 · METHOD" data-zh="03 · 建模方法">03 · METHOD</span>
-              <span data-en="In Progress" data-zh="In Progress · 推进中">In Progress</span>
-            </div>
-
-            <h1
-              class="wip-title"
-              data-en="03 · Modeling Method"
-              data-zh="03 · 程序世界模型方法"
-            >
-              03 · Modeling Method
-            </h1>
-
-            <p
-              class="wip-sub"
-              data-en="This workstream is currently in progress. Methodology, technical specifications, and open-source code will be published here upon release."
-              data-zh="该项研究工作当前正在推进中（In Progress）。具体技术方案、系统架构与开源代码将于完成后在此公开。"
-            >
-              This workstream is currently in progress. Methodology, technical specifications, and open-source code
-              will be published here upon release.
-            </p>
-
-            <div class="wip-notice" role="status" aria-live="polite">
-              <div class="wip-notice__head">
-                <span class="wip-sand-pill" data-en="STATUS · IN PROGRESS" data-zh="当前状态 · IN PROGRESS"
-                  >STATUS · IN PROGRESS</span
-                >
-                <span
-                  class="wip-notice__meta"
-                  data-en="Public release pending"
-                  data-zh="待正式发布后公开细节"
-                  >Public release pending</span
-                >
-              </div>
-              <p
-                class="wip-notice__body"
-                data-en="Currently under active preparation — no specific architectural details, experimental claims, or release dates are disclosed at this stage. In the meantime, you can explore Code World Model dynamics and closed-loop literature (Sec 3–6) in our Survey &amp; Catalogue."
-                data-zh="当前处于研发推进阶段，暂不披露具体方法细节、实验指标或发布时间。在此期间，欢迎前往「01 · 综述与图谱」浏览代码世界模型的状态、动力学与闭环文献（Sec 3–6）。"
-              >
-                Currently under active preparation — no specific architectural details, experimental claims, or release
-                dates are disclosed at this stage. In the meantime, you can explore Code World Model dynamics and
-                closed-loop literature (Sec 3–6) in our Survey &amp; Catalogue.
-              </p>
-            </div>
-
-            <div class="wip-actions">
-              <a
-                class="btn btn--primary"
-                href="../survey/?part=04#library"
-                data-en="Explore Sec 4 Dynamics in 01 · Survey →"
-                data-zh="前往 01 · 综述查看 Sec 4 动力学文献 →"
-                >Explore Sec 4 Dynamics in 01 · Survey →</a
-              >
-              <a
-                class="btn btn--secondary"
-                href="../"
-                data-en="← Back to Overview"
-                data-zh="← 返回总览主页"
-                >← Back to Overview</a
-              >
-            </div>
+        <div class="wip-card">
+          <h1 class="wip-title">Open Models &amp; Methods</h1>
+          <p class="wip-sub">
+            Open modeling architectures, post-training recipes, and executable world model checkpoints are currently
+            under active development. Technical specifications and weights will be published here upon release.
+          </p>
+          <div class="wip-actions">
+            <a class="action action--primary" href="../survey/?part=04#library">
+              <span>Explore Sec 4 Dynamics</span>
+              <span class="action__arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="action action--ghost" href="../">Back to Overview</a>
           </div>
         </div>
       </section>
     </main>
 
-    <div id="pwm-shell-subnav"></div>
-
-    <footer class="lp-footer">
-      <div class="lp-footer__inner">
-        <div class="lp-footer__brand">
-          <a class="brand" href="../">
-            <svg class="brand__mark" width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <rect x="7" y="1" width="5" height="5" rx="1" fill="currentColor" />
-              <rect x="12" y="6" width="5" height="5" rx="1" fill="currentColor" />
-              <rect x="1" y="6" width="5" height="5" rx="1" fill="currentColor" />
-              <rect x="6" y="12" width="6" height="5" rx="1" fill="currentColor" />
-            </svg>
-            <span class="brand__name">Program World Model</span>
-          </a>
-          <p
-            class="lp-footer__tagline"
-            data-en="Open research on executable world models, benchmarks, and modeling methods."
-            data-zh="围绕可执行世界模型、评测基准与建模方法展开的开放研究计划。"
-          >
-            Open research on executable world models, benchmarks, and modeling methods.
-          </p>
-          <span class="lp-footer__copy">PROGRAM WORLD MODEL · 2026</span>
-        </div>
-
-        <div class="lp-footer__cols">
-          <div class="lp-footer__col">
-            <strong data-en="Sub-pages" data-zh="研究子页面">Sub-pages</strong>
-            <a href="../" data-en="Overview →" data-zh="总览主页 →">Overview →</a>
-            <a href="../survey/" data-en="01 · Survey &amp; Dot Atlas →" data-zh="01 · 综述与点阵图谱 →">01 · Survey &amp; Dot Atlas →</a>
-            <a href="../arena/" data-en="02 · Benchmark (In Progress) →" data-zh="02 · 评测基准（In Progress） →">02 · Benchmark (In Progress) →</a>
-          </div>
-          <div class="lp-footer__col">
-            <strong data-en="Open Source" data-zh="开源链接">Open Source</strong>
-            <a href="https://github.com/FreedomIntelligence/Awesome-Code-World-Model" target="_blank" rel="noopener"
-              >Awesome-Code-World-Model ↗</a
-            >
-            <a href="https://github.com/MichaelCao0/program-world-models.github.io" target="_blank" rel="noopener"
-              >Portal Source ↗</a
-            >
-          </div>
-        </div>
-      </div>
-    </footer>
-
     <script src="../shared/shell.js"></script>
-    <script src="./method.js"></script>
+    <script src="method.js"></script>
   </body>
 </html>
