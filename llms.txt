@@ -1,9 +1,9 @@
 # Toward Programmable World Models: State, Dynamics, and Rendering Beyond Video Generation
 
-> Open research survey, 297-source interactive literature atlas, and research program on Programmable World Models and Code World Models.
+> Open research survey, 444-source interactive literature atlas, and research program on Programmable World Models and Code World Models.
 
 - Project Page: https://freedomintelligence.github.io/Awesome-Code-World-Model/
-- Interactive Survey & Atlas (297 Sources): https://freedomintelligence.github.io/Awesome-Code-World-Model/survey/
+- Interactive Survey & Atlas (444 Sources): https://freedomintelligence.github.io/Awesome-Code-World-Model/survey/
 - GitHub Repository (Awesome List & Shared Bibliography): https://github.com/FreedomIntelligence/Awesome-Code-World-Model
 - Raw Papers JSON: https://raw.githubusercontent.com/FreedomIntelligence/Awesome-Code-World-Model/main/data/papers.json
 - BibTeX Library: https://raw.githubusercontent.com/FreedomIntelligence/Awesome-Code-World-Model/main/papers.bib
@@ -17,7 +17,7 @@ Within this space, **Code World Models** (such as CWM, PWM, BoxWorld, State Worl
 
 ## Core Empirical Anchors
 
-- **297+ curated sources** organized across Foundations (Sec 2), State Substrates (Sec 3), Dynamics & Control (Sec 4), Generative Neural Rendering (Sec 5), Closing the Loop (Sec 6), Evaluation & Benchmarks (Sec 7), Downstream Applications (Sec 8), and Open Challenges (Sec 9).
+- **444 curated sources** organized across Foundations (Sec 2), State Substrates (Sec 3), Dynamics & Control (Sec 4), Generative Neural Rendering (Sec 5), Closing the Loop (Sec 6), Evaluation & Benchmarks (Sec 7), Downstream Applications (Sec 8), and Open Challenges (Sec 9).
 - **32% to 92% counterfactual pair compliance** on WorldState-Bench when pairing deterministic execution with explicit backend state versus prompted video backbones.
 - **82.52% to 19.39% long-horizon consistency drop** between 2-minute and 10-minute exploration on WBench-Long.
 - **−50.3 percentage-point drop** from perceptual restoration to functional rule recovery across save-and-load on WorldRuler.

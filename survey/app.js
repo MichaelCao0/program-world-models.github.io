@@ -502,7 +502,7 @@
         { method: 'WorldRuler', id: '2611.24869', upstream: '3D rule dependency graph', cond: 'Geometry, masks & attrs', role: 'Rule-linked video gen', fb: 'Binding & save/load' },
         { method: 'Mallea', id: '2610.21283', upstream: 'Executable object/rule code', cond: 'State + object texture mem', role: 'Non-destructive edit render', fb: 'Localized rule edits' },
         { method: 'Matrix-Game 4.0', id: '2610.27999', upstream: 'Editable game engine', cond: 'Low-poly proxy + semantics', role: 'Real-time AR stream', fb: 'Live agent scene edits' },
-        { method: 'FastCWM', id: '', upstream: 'Streaming code world engine', cond: 'Proxy + distilled render repairs', role: 'Chunk-boundary streaming', fb: 'Restart-free steering' },
+        { method: 'FastCWM', id: '2612.01144', upstream: 'Streaming code world engine', cond: 'Proxy + distilled render repairs', role: 'Chunk-boundary streaming', fb: 'Restart-free steering' },
         { method: 'M2R (Mesh to Remember)', id: '2611.32445', upstream: '3D scene mesh', cond: 'Mesh-projected cache', role: 'View-consistent video', fb: '3D mesh color bake' },
         { method: 'CoDeR', id: '2609.26458', upstream: 'Three.js whitebox code', cond: 'Whitebox RGB + depth', role: 'Appearance painting', fb: 'Surface texture mem' },
       ],
@@ -2060,7 +2060,7 @@
           <div style="font-size:15px;font-weight:600;color:var(--aui-ink);margin-bottom:6px;">
             ${zh ? '当前筛选范围内没有匹配的文献记录' : 'No matching sources in current scope'}
           </div>
-          <p style="margin:0 0 14px;">${zh ? '请尝试清空检索词、切换至全量 297 篇文献库，或重置筛选条件。' : 'Try clearing your search query, switching to the Full 297-Source Library, or resetting filters.'}</p>
+          <p style="margin:0 0 14px;">${zh ? '请尝试清空检索词、切换至全量 444 篇文献库，或重置筛选条件。' : 'Try clearing your search query, switching to the Full 444-Source Library, or resetting filters.'}</p>
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
             ${fullMatches > 0 ? `<button type="button" class="pill-btn primary" id="emptySwitchAllBtn">${zh ? `在全量文献库中查看 ${fullMatches} 条匹配 →` : `Show ${fullMatches} match(es) in Full Library →`}</button>` : ''}
             <button type="button" class="pill-btn ${fullMatches > 0 ? '' : 'primary'}" id="emptyResetBtn">${zh ? '重置全部筛选' : 'Reset all filters'}</button>
