@@ -198,64 +198,225 @@
   }
 
   /* ------------------------------------------------------------------------
+     1B. Interactive Paper Figures Gallery (All 10 Survey Figures)
+     ------------------------------------------------------------------------ */
+  const PAPER_FIGURES = [
+    {
+      short: 'Fig. 1 · Paradigm',
+      badge: 'FIG. 1 · §1–§2',
+      src: 'assets/figures/fig01-paradigm-evolution.png',
+      title: 'Paradigm evolution across state authority and open-world visual breadth',
+      desc: 'Classical engines enforce exact persistence over fixed assets, Stage 1 video backbones scale visual breadth with entangled memory, Stage 2 Code WMs decouple state, dynamics, rendering, and writeback, and Stage 3 opens the architectural horizon toward learnable, reality-calibrated worlds.',
+    },
+    {
+      short: 'Fig. 2 · Contract',
+      badge: 'FIG. 2 · §2.3',
+      src: 'assets/figures/fig02-operational-contract.png',
+      title: 'Two-timescale operational contract and locked-door writeback diagnostic',
+      desc: 'Each fast tick follows a non-circular sequence: dynamics F_{k(t)} proposes provisional state, compiler Π and renderer R_θ synthesize the next frame from pre-emission memory, and writeback gate Γ validates perceptual proposals before commit; outer loop M revises rules.',
+    },
+    {
+      short: 'Fig. 3 · Taxonomy',
+      badge: 'FIG. 3 · §2.4',
+      src: 'assets/figures/fig03-taxonomy.png',
+      title: 'Full system taxonomy across interfaces (§3–§6) and deployments (§8)',
+      desc: 'Representative systems and components organized by the primary interface they address (state substrates, dynamics & authority, rendering & 3D memory, writeback & editing, and downstream applications) with 61 institutional emblems.',
+    },
+    {
+      short: 'Fig. 4 · Spatial State',
+      badge: 'FIG. 4 · §3',
+      src: 'assets/figures/fig04-spatial-state-queries.png',
+      title: 'Querying and editing persistent spatial state substrates',
+      desc: 'Separates appearance queries from geometric contact queries and joint edits, illustrating why identical bounding boxes can hide contact differences and why color edits alter pixels alone while translations alter contact outcomes.',
+    },
+    {
+      short: 'Fig. 5 · Transitions',
+      badge: 'FIG. 5 · §4',
+      src: 'assets/figures/fig05-state-transition-timeline.png',
+      title: 'State updates across successive actions in code, learned, and hybrid engines',
+      desc: 'Contrasts deterministic rule reapplication (CWM, BoxWorld), neural spatial updates over explicit 3D state (PlayGen2), physics solvers, and hierarchical MLLM controllers across multi-step interactions.',
+    },
+    {
+      short: 'Fig. 6 · 3D Memory',
+      badge: 'FIG. 6 · §5.1',
+      src: 'assets/figures/fig06-revisit-memory.png',
+      title: 'Revisit consistency and coordinate-indexed 3D appearance memory',
+      desc: 'Shows how anchoring appearance memory r_t to persistent 3D geometry prevents revisit drift across non-consecutive camera viewpoints without polluting authoritative dynamics state.',
+    },
+    {
+      short: 'Fig. 7 · Streaming',
+      badge: 'FIG. 7 · §5.2',
+      src: 'assets/figures/fig07-streaming-latency.png',
+      title: 'Renderer training provenance and causal train–inference forcing windows',
+      desc: 'Separates visual realism provenance from runtime causal streaming routes (offline, teacher-forced, rollout-distilled causal, and privileged sim-free) and maps exposure-bias mitigation windows.',
+    },
+    {
+      short: 'Fig. 8 · Proxy Leakage',
+      badge: 'FIG. 8 · §5.3',
+      src: 'assets/figures/fig08-scaffolding-paradox.png',
+      title: 'The scaffolding paradox, anti-leakage pipelines, and cross-proxy invariance',
+      desc: 'Illustrates the tension between dense whitebox conditioning for strict kinematic obedience and suppressing synthetic proxy color/shading leakage into generated video.',
+    },
+    {
+      short: 'Fig. 9 · Closed Loop',
+      badge: 'FIG. 9 · §6',
+      src: 'assets/figures/fig09-closed-loop.png',
+      title: 'Closed-loop writeback authority, two-timescale decoupling, and open gaps',
+      desc: 'Separates rendering-only feedback (Channels 1–2) from authoritative state writeback (Channel 3), contrasts fast stepping F_k against slow editing M, and highlights the −50.3 pp perceptual-to-functional recovery gap.',
+    },
+    {
+      short: 'Fig. 10 · Evaluation',
+      badge: 'FIG. 10 · §7',
+      src: 'assets/figures/fig10-benchmark-coverage.png',
+      title: 'Evidence channels and layer-level fault attribution across benchmarks',
+      desc: 'Maps representative benchmarks across Observation Frames, Runtime/Edit/Writeback checks, and External Policy Trials, exposing the open writeback-gate gap and illustrating layer-level fault localization.',
+    },
+  ];
+
+  let activeFigIdx = 0;
+  const figPills = document.getElementById('figPills');
+  const figImage = document.getElementById('figImage');
+  const figBadge = document.getElementById('figBadge');
+  const figCounter = document.getElementById('figCounter');
+  const figTitle = document.getElementById('figTitle');
+  const figDesc = document.getElementById('figDesc');
+  const figPrevBtn = document.getElementById('figPrevBtn');
+  const figNextBtn = document.getElementById('figNextBtn');
+  const figZoomBtn = document.getElementById('figZoomBtn');
+  const figLightbox = document.getElementById('figLightbox');
+  const figLightboxImg = document.getElementById('figLightboxImg');
+  const figLightboxCap = document.getElementById('figLightboxCap');
+  const figLightboxClose = document.getElementById('figLightboxClose');
+
+  function renderFigureGallery() {
+    const f = PAPER_FIGURES[activeFigIdx];
+    if (!f) return;
+    if (figPills) {
+      figPills.querySelectorAll('.fig-pill').forEach((btn, i) => {
+        const active = i === activeFigIdx;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+    }
+    if (figImage) {
+      figImage.src = f.src;
+      figImage.alt = `${f.badge}: ${f.title}`;
+    }
+    if (figBadge) figBadge.textContent = f.badge;
+    if (figCounter) figCounter.textContent = `${String(activeFigIdx + 1).padStart(2, '0')} / ${PAPER_FIGURES.length}`;
+    if (figTitle) figTitle.textContent = f.title;
+    if (figDesc) figDesc.textContent = f.desc;
+  }
+
+  if (figPills) {
+    figPills.innerHTML = PAPER_FIGURES.map(
+      (f, i) =>
+        `<button type="button" class="fig-pill${i === 0 ? ' is-active' : ''}" role="tab" aria-selected="${i === 0}" data-fig="${i}">${f.short}</button>`,
+    ).join('');
+    figPills.querySelectorAll('.fig-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFigIdx = Number(btn.dataset.fig);
+        renderFigureGallery();
+      });
+    });
+  }
+
+  if (figPrevBtn) {
+    figPrevBtn.addEventListener('click', () => {
+      activeFigIdx = (activeFigIdx - 1 + PAPER_FIGURES.length) % PAPER_FIGURES.length;
+      renderFigureGallery();
+    });
+  }
+  if (figNextBtn) {
+    figNextBtn.addEventListener('click', () => {
+      activeFigIdx = (activeFigIdx + 1) % PAPER_FIGURES.length;
+      renderFigureGallery();
+    });
+  }
+  if (figZoomBtn && figLightbox) {
+    figZoomBtn.addEventListener('click', () => {
+      const f = PAPER_FIGURES[activeFigIdx];
+      if (!f) return;
+      if (figLightboxImg) {
+        figLightboxImg.src = f.src;
+        figLightboxImg.alt = `${f.badge}: ${f.title}`;
+      }
+      if (figLightboxCap) figLightboxCap.textContent = `${f.badge} — ${f.title}. ${f.desc}`;
+      figLightbox.hidden = false;
+    });
+  }
+  function closeLightbox() {
+    if (figLightbox) figLightbox.hidden = true;
+  }
+  if (figLightboxClose) figLightboxClose.addEventListener('click', closeLightbox);
+  if (figLightbox) {
+    figLightbox.addEventListener('click', (e) => {
+      if (e.target === figLightbox) closeLightbox();
+    });
+  }
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && figLightbox && !figLightbox.hidden) closeLightbox();
+  });
+
+  /* ------------------------------------------------------------------------
      2. Interactive Survey Blueprint (Sec 2–9 from main.tex)
      ------------------------------------------------------------------------ */
   const SECTIONS = {
     sec02: {
-      meta: 'SECTION 2 · 39 SOURCES',
-      title: 'How end-to-end video models, Code WMs, and native 3D/4D components complement each other.',
-      subsecs: ['2.1 Behavioral Probes', '2.2 Stage 1–3 Spectrum', '2.3 Two-Timescale Loop'],
-      systems: ['Genie 4', 'DreamDojo', 'CWM', 'PWM', 'PlayGen2'],
+      meta: 'SECTION 2 · FOUNDATIONS & TAXONOMY',
+      title: 'World-model principles, Stage 1–3 responsibility allocation, and the two-timescale operational contract.',
+      subsecs: ['2.1 World-Model Principles', '2.2 Stage 1–3 Spectrum', '2.3 Two-Timescale Contract', '2.4 Scope & Taxonomy'],
+      systems: ['Genie 4', 'DreamDojo', 'CWM', 'PWM', 'PlayGen2', 'FastCWM'],
       href: './survey/?part=02#library',
       linkText: 'Explore Sec 2 in Survey Atlas →',
     },
     sec03: {
-      meta: 'SECTION 3 · 44 SOURCES',
-      title: 'What persists beyond the current camera view—from symbolic ledgers to 3D/4D spatial memory.',
-      subsecs: ['3.1 Symbolic Tables & Proxies', '3.2 Native 3D/4D Memory', '3.3 Off-Screen Persistence'],
-      systems: ['State World Models', 'WorldRuler', 'PlayGen2', 'Spatia', 'Aeon'],
+      meta: 'SECTION 3 · WORLD STATE SUBSTRATES',
+      title: 'What persists beyond the current camera view—from explicit schemas and proxies to native 3D/4D substrates.',
+      subsecs: ['3.1 Explicit State Representations', '3.2 Spatial Representations', '3.3 Granularity & Off-Screen Persistence'],
+      systems: ['State World Models', 'WorldRuler', 'PlayGen2', 'Spatia', 'AEON', 'UniState'],
       href: './survey/?part=03#library',
       linkText: 'Explore Sec 3 in Survey Atlas →',
     },
     sec04: {
-      meta: 'SECTION 4 · 51 SOURCES',
-      title: 'Who computes action consequences and resolves conflicts between rules, physics, and video.',
+      meta: 'SECTION 4 · DYNAMICS & STATE AUTHORITY',
+      title: 'Who computes action consequences and resolves conflicts across programs, physics solvers, and neural predictors.',
       subsecs: ['4.1 Program & Engine Execution', '4.2 Learned 3D/4D Dynamics', '4.3 MLLM Controllers', '4.4 State Authority'],
-      systems: ['CWM', 'PWM', 'Matrix-Game 4.0', 'PointWorld', 'PRIO'],
+      systems: ['GameWM', 'Matrix-Game 4.0', 'PointWorld', 'PRIO', 'PhysCoRe', 'PaletteSim'],
       href: './survey/?part=04#library',
       linkText: 'Explore Sec 4 in Survey Atlas →',
     },
     sec05: {
-      meta: 'SECTION 5 · 53 SOURCES',
-      title: 'Projecting evolving state into streaming video while curbing revisit drift and proxy leakage.',
-      subsecs: ['5.1 Conditioning & Geometric Memory', '5.2 Sim-to-Real & Streaming', '5.3 Proxy Leakage'],
-      systems: ['CWM 2', 'EdenLive', 'MemoRenderer', 'ContextRenderer', 'WorldDraft'],
+      meta: 'SECTION 5 · GENERATIVE NEURAL RENDERING',
+      title: 'Projecting provisional state into streaming video while curbing revisit drift and proxy color leakage.',
+      subsecs: ['5.1 Conditioning & 3D Memory', '5.2 Causal Streaming Routes', '5.3 Proxy Leakage & Invariance'],
+      systems: ['M2R', 'MemoRenderer', 'ContextRenderer', 'WorldRender', 'WorldDraft', 'EdenLive'],
       href: './survey/?part=05#library',
       linkText: 'Explore Sec 5 in Survey Atlas →',
     },
     sec06: {
-      meta: 'SECTION 6 · 35 SOURCES',
-      title: 'Guarded observation writeback, localized runtime editing, save/load, and live semantic steering.',
-      subsecs: ['6.1 Writeback Gating', '6.2 World Editing & Save/Load', '6.3 Live Steering'],
-      systems: ['UniState', 'WorldEditing', 'BoxWorld', 'WorldRuler'],
+      meta: 'SECTION 6 · CLOSING THE LOOP',
+      title: 'Gated observation writeback Γ, localized runtime editing, save/load consistency, and two-timescale steering M.',
+      subsecs: ['6.1 Writeback Gating Γ', '6.2 Editing & Save/Load', '6.3 Two-Timescale Steering M'],
+      systems: ['Oneira', 'UniState', 'Mallea', 'WorldRuler', 'FastCWM', 'EditableWorlds'],
       href: './survey/?part=06#library',
       linkText: 'Explore Sec 6 in Survey Atlas →',
     },
     sec07: {
-      meta: 'SECTION 7 · 52 SOURCES',
-      title: 'Evaluating beyond rendering quality: state fidelity, counterfactual compliance, and embodied utility.',
-      subsecs: ['7.1 B1–B4 Evaluation Hierarchy', '7.2 Evaluation Pitfalls & Gaps'],
-      systems: ['WorldState-Bench', 'WROP', 'WRBench', 'WorldProbe', 'GenToSim'],
+      meta: 'SECTION 7 · EVALUATION & BENCHMARKS',
+      title: 'Auditing layer-level correctness across three evidence channels, a fault-attribution rule, and a 6-item protocol.',
+      subsecs: ['7.1 Observation Bias & Attribution', '7.2 Three Evidence Channels', '7.3 6-Item Reporting Protocol'],
+      systems: ['WorldState-Bench', 'GameLogicBench', 'WBench-Long', 'WorldDraft', 'IGMBench', 'SIMPLER'],
       href: './survey/?part=07#library',
       linkText: 'Explore Sec 7 Benchmarks →',
     },
     sec08: {
-      meta: 'SECTIONS 8–9 · APPLICATIONS & FRONTIER',
-      title: 'Downstream deployment in robotics, driving, and interactive worlds—plus five open trade-offs.',
-      subsecs: ['8.1 Embodied Robotics', '8.2 Autonomous Driving', '8.3 Interactive Sandboxes', '9.2 Open Problems'],
-      systems: ['Real-to-Sim Twins', 'Adaptive Code–Neural Boundaries', 'Simulation-Supervised Learning'],
+      meta: 'SECTIONS 8–9 · APPLICATIONS & REAL-TIME FRONTIER',
+      title: 'Cross-field deployment pressure matrix, real-time streaming infrastructure bottlenecks, and the Stage 3 outlook.',
+      subsecs: ['8.1 Physical Uncertainty', '8.2 Executable Experience', '8.3 Shared Clock & Live Edits', '8.4 Reality Calibration', '9.2 Real-Time Serving Stack'],
+      systems: ['RealSimLoop', 'OmniDreams', 'SIMA 2', 'TwinWM', 'Stage 3 Horizon'],
       href: './survey/#library',
-      linkText: 'Browse Full 297-Source Atlas →',
+      linkText: 'Browse Full Survey Atlas →',
     },
   };
 

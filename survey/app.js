@@ -478,14 +478,15 @@
     },
   };
 
-  // Conditioning & Feedback Regimes (Sec 5 & Sec 6)
+  // Conditioning & Feedback Regimes (Sec 5 & Sec 6 — synced with Tables 6–8)
   const OBS_REGIMES = [
     {
-      group_en: 'I. Authoritative Code / Engine State → One-Way Conditioning & Geo-Memory (Sec 5)',
-      group_zh: 'I. 权威程序/引擎状态 → 条件接口与几何外观记忆（Sec 5）',
+      group_en: 'I. Authoritative Code / Engine State → One-Way Conditioning & 3D Appearance Memory (Sec 5)',
+      group_zh: 'I. 权威程序/引擎状态 → 条件投影接口与 3D 外观记忆（Sec 5）',
       rows: [
         { method: 'Code World Model (CWM)', id: '2608.25927', upstream: 'Executable state (Sec 3.1)', cond: 'Coarse RGB proxy + text', role: 'Appearance & motion synthesis', fb: 'Frequency-split loop' },
         { method: 'Programmable WM (PWM)', id: '2609.10540', upstream: '3D OBBs & rule engine', cond: 'Projected ID/semantic/motion', role: 'Motion & appearance completion', fb: 'Geo-aligned memory' },
+        { method: 'MemoRenderer', id: '2611.37359', upstream: 'Code-driven 3D scene', cond: 'Geometric proxy + 3D cache', role: 'Long-horizon shadow/texture', fb: '3D appearance cache' },
         { method: 'ContextRenderer', id: '2611.25838', upstream: 'Upstream game engine', cond: 'Dynamic multi-view context', role: 'Long-horizon game video', fb: 'Context retrieval' },
         { method: 'CWM 2.0 (Invoker-Render)', id: '2611.22925', upstream: 'Multi-scale scene state', cond: 'Multi-scale structural proxy', role: '4-step causal DiT (18 FPS)', fb: 'Self-gen history' },
         { method: 'AgentGarten', id: '2610.12374', upstream: 'Code sim backends', cond: 'Depth + surface normals', role: 'Real-time render (36.5 FPS)', fb: 'Action-mediated' },
@@ -493,20 +494,22 @@
       ],
     },
     {
-      group_en: 'II. Closed-Loop Gated Writeback, Appearance Baking & Live Steering (Sec 6)',
-      group_zh: 'II. 闭环回写门控、三维网格外观回写与双时间尺度操控（Sec 6）',
+      group_en: 'II. Closed-Loop Gated Writeback, Surgical Editing & Live Two-Timescale Steering (Sec 6)',
+      group_zh: 'II. 闭环回写门控 Γ、局部世界编辑与双时间尺度在线操控 M（Sec 6）',
       rows: [
         { method: 'State World Models', id: '2610.26811', upstream: 'Typed rule runtime', cond: 'Rule-constrained anchor', role: 'Frozen video renderer', fb: 'Rule-compatible gate' },
         { method: 'Oneira', id: '2610.01614', upstream: 'Agent world-state table', cond: 'Coarse box-edit proxy', role: 'Motion & emergent entities', fb: 'Entity registration' },
         { method: 'WorldRuler', id: '2611.24869', upstream: '3D rule dependency graph', cond: 'Geometry, masks & attrs', role: 'Rule-linked video gen', fb: 'Binding & save/load' },
+        { method: 'Mallea', id: '2610.21283', upstream: 'Executable object/rule code', cond: 'State + object texture mem', role: 'Non-destructive edit render', fb: 'Localized rule edits' },
         { method: 'Matrix-Game 4.0', id: '2610.27999', upstream: 'Editable game engine', cond: 'Low-poly proxy + semantics', role: 'Real-time AR stream', fb: 'Live agent scene edits' },
+        { method: 'FastCWM', id: '', upstream: 'Streaming code world engine', cond: 'Proxy + distilled render repairs', role: 'Chunk-boundary streaming', fb: 'Restart-free steering' },
         { method: 'M2R (Mesh to Remember)', id: '2611.32445', upstream: '3D scene mesh', cond: 'Mesh-projected cache', role: 'View-consistent video', fb: '3D mesh color bake' },
         { method: 'CoDeR', id: '2609.26458', upstream: 'Three.js whitebox code', cond: 'Whitebox RGB + depth', role: 'Appearance painting', fb: 'Surface texture mem' },
       ],
     },
     {
-      group_en: 'III. Stage 3 Explicit Spatial & Learned Dynamics Comparisons (Sec 3.2 & Sec 4.2)',
-      group_zh: 'III. Stage 3 原生空间状态与神经动力学对照（Sec 3.2 / Sec 4.2）',
+      group_en: 'III. Stage 3 Learnable Spatial State & Calibrated Dynamics Comparisons (Sec 3.2 & Sec 4.2)',
+      group_zh: 'III. Stage 3 可学习显式空间状态与校准动力学对照（Sec 3.2 / Sec 4.2）',
       rows: [
         { method: 'UniState', id: '2610.25414', upstream: '3D spatial latent memory', cond: '3D latents + 6-DoF edits', role: 'Contact & motion response', fb: '3D geometry writeback' },
         { method: 'PlayGen2', id: '2611.07867', upstream: 'Learned 3D voxel grid', cond: 'Ray-cast depth & semantics', role: 'Playable world render', fb: 'Neural 3D (one-way)' },
@@ -603,18 +606,70 @@
     },
   ];
 
-  // 10-Chapter Manuscript Blueprint (Verbatim alignment with tex-alignment.md Sec 1–10)
+  // Sec 7 Three Evidence Channels & 6-Item Minimal Reporting Checklist (Tables 9–10)
+  const REPORTING_CHECKLIST = [
+    {
+      num: '01',
+      axis_en: 'Task & disclosed info',
+      axis_zh: '任务与已披露信息',
+      scope: 'Initial s₀, history, hidden fields',
+      req_en: 'Specify initial state, visible observation history, hidden state variables, and whether task rules are disclosed or learned.',
+      req_zh: '明确初始状态、可见历史观测、隐藏状态变量，以及规则是由提示/引擎提供还是通过交互归纳。',
+    },
+    {
+      num: '02',
+      axis_en: 'Active modules & provenance',
+      axis_zh: '活跃模块与规则来源',
+      scope: 'F_{k(t)}, Π, R_θ, Γ, M',
+      req_en: 'State which modules run at inference vs. training supervision only, where rules originate, and whether judges share backbones with the generator.',
+      req_zh: '区分推理期运行模块与训练期监督信号，标明规则出处及自动评判器是否与生成器共享主干。',
+    },
+    {
+      num: '03',
+      axis_en: 'Paired diagnostic controls',
+      axis_zh: '配对诊断控制探针',
+      scope: 'sₜ, F_k, Γ, M',
+      req_en: 'Include first-step execution checks before memory tests, explicit off-screen horizons K, paired valid/invalid writeback probes, and pre/post edit regressions.',
+      req_zh: '在记忆测试前先测首步执行，标明视野外时长 K，加入有效/穿墙配对回写探针与编辑回归测试。',
+    },
+    {
+      num: '04',
+      axis_en: 'Reference & readout split',
+      axis_zh: '参考真值与读出通道拆分',
+      scope: 'sₜ, c_{t+1}, o_{t+1}, external truth',
+      req_en: 'Report state traces, logged conditioning cues, frame readouts, automated judge scores, and external physical outcomes separately alongside judge disagreement rates.',
+      req_zh: '分别报告状态轨迹、条件信号日志、帧读出、自动评分与外部物理实测结果及裁判分歧率。',
+    },
+    {
+      num: '05',
+      axis_en: 'Decision unit & uncertainty',
+      axis_zh: '决策单元与不确定性',
+      scope: 'Downstream policy π',
+      req_en: 'State exact trial denominators (false successes on reference failures; false failures on reference successes), confidence intervals, and policy-ranking reversals.',
+      req_zh: '报告准确试次分母（假阳性成功与假阴性失败）、置信区间以及仿真与真机策略排序翻转率（MMRV）。',
+    },
+    {
+      num: '06',
+      axis_en: 'Operating point & timing',
+      axis_zh: '运行工况与双时间尺度时延',
+      scope: 'Fast tick t vs. slow edit k(t)',
+      req_en: 'Report hardware, resolution, concurrency, headless ticks/s, output FPS, input-to-pixel latency, and edit commit-to-visible delay; mark missing items explicitly.',
+      req_zh: '披露硬件、分辨率、并发、无头仿真 ticks/s、输出 FPS、动作到像素延迟与编辑提交到可见延迟。',
+    },
+  ];
+
+  // 10-Chapter Manuscript Blueprint (Synced with overleaf-collab sections/01..10.tex & Tables 1–12)
   const CHAPTERS = [
-    { num: '01', en: 'Introduction — From Short Video Clips to Persistent Interactive Worlds', zh: '第 1 章 · 引言：从短视频生成走向持久可交互世界', desc_en: 'Motivates why interactive simulation demands off-screen persistence, lawful action consequences, and editable rules—introducing executable code as a principled world substrate (35 cited sources).', desc_zh: '阐明交互式世界为何不仅需要局部帧逼真，更需要跨视野持久性、动作因果一致性与规则可编辑性，引出以可执行代码为载体的世界模型路线。' },
-    { num: '02', en: 'Foundations and Paradigm Evolution (Stage 1 → Stage 2 → Stage 3)', zh: '第 2 章 · 基础形式化与三阶段范式演化（Sec 2）', desc_en: 'Formulates state transitions, behavioral probes (2.1), the evolution from end-to-end video models (Stage 1) to Code World Models (Stage 2) and native 3D/4D + neural designs (Stage 3) (2.2), and the two-timescale engine loop (2.3).', desc_zh: '定义状态转移、观测投影与行为探针（2.1），梳理 Stage 1 → Stage 2 → Stage 3 演化框架（2.2），并提出快执行/慢编辑双时间尺度引擎形式化（2.3）。' },
-    { num: '03', en: 'World State Substrates', zh: '第 3 章 · 世界状态载体（Sec 3）', desc_en: 'Compares symbolic ledgers, 3D OBBs, and whitebox proxies (3.1), native 3D/4D spatial representations (3.2), and commitment granularity vs. off-screen persistence and continued simulation (3.3).', desc_zh: '比较符号状态表、包围盒与白模代理（3.1）、原生 3D/4D 空间表示（3.2），以及状态承诺粒度、外观缓存与视野外持续仿真（3.3）。' },
-    { num: '04', en: 'World Dynamics and Control', zh: '第 4 章 · 世界动力学与控制（Sec 4）', desc_en: 'Analyzes program synthesis, induction, and engine execution in Code WMs (4.1), learned 3D/4D physical dynamics as mechanism comparisons (4.2), MLLM hierarchical controllers (4.3), and authoritative state ownership (4.4).', desc_zh: '剖析代码获取、引擎复用与规则执行（4.1）、学习型 3D/4D 物理动力学对照（4.2）、MLLM 分层语义控制（4.3）以及状态冲突时的权威决定权（4.4）。' },
-    { num: '05', en: 'Generative Neural Rendering', zh: '第 5 章 · 生成式神经渲染（Sec 5）', desc_en: 'Covers conditioning interfaces Π(sₜ, vₜ) and geometric memory (5.1), sim-to-real streaming (5.2), and proxy leakage (5.3).', desc_zh: '涵盖投影条件接口与坐标索引几何外观记忆（5.1）、Sim-to-Real 配对训练与少步因果实时流式生成（5.2），以及白模泄漏与跨代理不变性（5.3）。' },
-    { num: '06', en: 'Closing the Loop', zh: '第 6 章 · 闭环：反馈、编辑与实时操控（Sec 6）', desc_en: 'Dissects observation feedback and writeback gating (6.1), surgical world editing and save-load serialization consistency (6.2), and live steering under two-timescale execution (6.3).', desc_zh: '拆解观测反馈与回写门控（6.1）、局部世界编辑与存取档序列化一致性（6.2），以及双时间尺度下的实时语义操控（6.3）。' },
-    { num: '07', en: 'Evaluation and Benchmarks (B1–B4 Hierarchy)', zh: '第 7 章 · 评测体系与基准（Sec 7 · B1–B4）', desc_en: 'Structures benchmarks into B1 executable 3D/code construction, B2 structure-to-video fidelity, B3 persistence & causal dynamics, and B4 embodied utility (7.1), auditing judge disagreement and budget matching (7.2).', desc_zh: '按 B1–B4 四级功能评测体系梳理基准协议与指标（7.1），并集中审视评判器偏差、静态字段虚高与等预算公平比较陷阱（7.2）。' },
-    { num: '08', en: 'Downstream Applications', zh: '第 8 章 · 下游应用场景（Sec 8）', desc_en: 'Reviews playable generative game worlds, embodied robotic simulation & policy verification, interactive film/3D previsualization, and scientific/GUI sandbox environments.', desc_zh: '综述可交互游戏世界生成、具身机器人仿真与策略验证、三维影视预演以及软件/GUI 交互沙箱等下游应用。' },
-    { num: '09', en: 'Open Challenges and Future Directions', zh: '第 9 章 · 开放挑战与未来方向（Sec 9）', desc_en: 'Examines the boundary between symbolic code and learned priors, open-world program induction from raw video, verified writeback gates, and sub-100ms end-to-end interactive scaling toward Stage 3.', desc_zh: '探讨代码与神经先验职责划分、无特权状态下的开放视觉程序归纳、可验证回写门控，以及迈向 Stage 3 的低时延实时闭环缩放。' },
-    { num: '10', en: 'Conclusion', zh: '第 10 章 · 结语（Sec 10）', desc_en: 'Synthesizes architectural takeaways for building persistent, controllable, auditable, and visually expressive world models.', desc_zh: '凝练兼具持久一致性、可审计规则、可编程干预与高视觉表现力的世界模型构建准则。' },
+    { num: '01', en: 'Introduction — State Responsibility Beyond Visual Plausibility', zh: '第 1 章 · 引言：超越视觉逼真度的状态责任问题', desc_en: 'Motivates why sustained interaction turns visual world generation into state responsibility—introducing Fig. 1 (Paradigm Evolution) and programmable world models as a diagnostic window.', desc_zh: '阐明持续交互如何将视频世界生成转化为状态责任问题，引入 Fig. 1（范式演化图），以可编程世界模型作为剖析显式结构与神经学习分工的诊断窗口。' },
+    { num: '02', en: 'Foundations and Paradigm Evolution (Figs. 1–3 · Tables 1–3)', zh: '第 2 章 · 基础原则与范式演化（Figs. 1–3 · Tables 1–3）', desc_en: 'Covers classical world-model principles (2.1), Stage 1–3 architectural evolution and responsibility allocation (2.2, Table 1), the non-circular two-timescale operational contract (2.3, Fig. 2, Table 2), and the 61-institution taxonomy (2.4, Table 3, Fig. 3).', desc_zh: '梳理经典世界模型原则（2.1）、Stage 1–3 职责划分（2.2，Table 1）、无循环依赖的双时间尺度操作契约（2.3，Fig. 2，Table 2）及 61 机构全景分类树（2.4，Fig. 3）。' },
+    { num: '03', en: 'World State Substrates (Fig. 4 · Table 4)', zh: '第 3 章 · 世界状态载体（Fig. 4 · Table 4）', desc_en: 'Compares explicit state representations (3.1), spatial representations for dynamics and rendering (3.2, Table 4, Fig. 4), and state granularity versus off-screen persistence (3.3).', desc_zh: '对比显式状态表示（3.1）、面向动力学与渲染的空间表示（3.2，Table 4，Fig. 4）以及状态承诺粒度与视野外持久性（3.3）。' },
+    { num: '04', en: 'World Dynamics and Control (Fig. 5 · Table 5)', zh: '第 4 章 · 世界动力学与控制（Fig. 5 · Table 5）', desc_en: 'Analyzes program and engine execution (4.1), learned and hybrid 3D/4D dynamics (4.2, Fig. 5, Table 5), multimodal/hierarchical control (4.3), and authoritative state ownership (4.4).', desc_zh: '剖析程序与引擎执行（4.1）、学习型及混合 3D/4D 动力学（4.2，Fig. 5，Table 5）、多模态分层控制（4.3）与状态冲突权威归属（4.4）。' },
+    { num: '05', en: 'Generative Neural Rendering (Figs. 6–8 · Tables 6–7)', zh: '第 5 章 · 生成式神经渲染（Figs. 6–8 · Tables 6–7）', desc_en: 'Covers conditioning interfaces Π(s̃ₜ₊₁, vₜ₊₁) and 3D geometric memory (5.1, Table 6, Fig. 6), renderer training and causal streaming inference routes (5.2, Fig. 7, Table 7), and proxy leakage / cross-proxy invariance (5.3, Fig. 8).', desc_zh: '涵盖条件接口 Π(s̃ₜ₊₁, vₜ₊₁) 与 3D 外观记忆（5.1，Table 6，Fig. 6）、渲染器训练与因果流式推理路线（5.2，Fig. 7，Table 7）以及白模泄漏与跨代理不变性（5.3，Fig. 8）。' },
+    { num: '06', en: 'Closing the Loop (Fig. 9 · Table 8)', zh: '第 6 章 · 闭环：反馈、编辑与双时间尺度操控（Fig. 9 · Table 8）', desc_en: 'Dissects observation feedback and writeback gating Γ (6.1, Fig. 9), world editing and save-load consistency (6.2), and live steering under two-timescale execution M (6.3, Table 8).', desc_zh: '拆解观测反馈与回写门控 Γ（6.1，Fig. 9）、局部世界编辑与存取档一致性（6.2），以及双时间尺度在线操控 M（6.3，Table 8）。' },
+    { num: '07', en: 'Evaluation and Benchmarks (Fig. 10 · Tables 9–10)', zh: '第 7 章 · 评测体系、证据通道与汇报协议（Fig. 10 · Tables 9–10）', desc_en: 'Establishes the observation-side bias and fault-attribution rule (7.1), maps benchmarks across three evidence channels plus a survey-proposed pose-writeback conflict probe (7.2, Fig. 10, Table 9), and defines a 6-item cross-stage reporting checklist (7.3, Table 10).', desc_zh: '阐明观测侧偏差与层间故障归因法则（7.1），按三类证据通道梳理基准并提出配对位姿回写冲突探针（7.2，Fig. 10，Table 9），给出六项跨阶段最小汇报清单（7.3，Table 10）。' },
+    { num: '08', en: 'Downstream Applications and Cross-Field Demands (Table 11)', zh: '第 8 章 · 下游应用与跨领域架构压力矩阵（Table 11）', desc_en: 'Organizes deployment around four operational pressures: choosing actions under physical uncertainty (8.1), generating executable experience (8.2), acting under a shared clock & editing live worlds (8.3), and reality calibration / scientific testing (8.4, Table 11).', desc_zh: '围绕四类运营需求展开：物理不确定性下的决策规划（8.1）、可执行训练经验生成（8.2）、共享时钟实时交互与在线编辑（8.3）、现实校准与科学假设验证（8.4，Table 11）。' },
+    { num: '09', en: 'Open Challenges and Future Directions (Table 12)', zh: '第 9 章 · 开放挑战、实时基础设施栈与未来方向（Table 12）', desc_en: 'Synthesizes core architectural trade-offs (9.1), real-time streaming infrastructure bottlenecks and open problems toward Stage 3 (9.2, Table 12), and empirical criteria for settling open design choices (9.3).', desc_zh: '凝练核心架构权衡（9.1）、实时流式基础设施瓶颈栈与迈向 Stage 3 的开放问题（9.2，Table 12），以及裁决未解架构分歧的实证判据（9.3）。' },
+    { num: '10', en: 'Conclusion', zh: '第 10 章 · 结语', desc_en: 'Synthesizes design takeaways for coupling persistent state authority, causal neural rendering, reality-calibrated verification, and agent–world co-evolution.', desc_zh: '凝练融合持久状态权威、因果神经渲染、现实校准验证与智能体—世界模型协同演化的系统构建准则。' },
   ];
 
   function t(key) {
@@ -1326,7 +1381,7 @@
     const zh = STATE.lang === 'zh';
     const tabs = [
       { id: 'obs', en: 'Sec 5–6 Conditioning & Writeback Regimes', zh: 'Sec 5–6 渲染条件接口与回写门控' },
-      { id: 'eval', en: 'Sec 7 Hierarchy (B1–B4) & Obligations', zh: 'Sec 7 功能评测层级（B1–B4）与证据义务' },
+      { id: 'eval', en: 'Sec 7 Evidence Channels, B1–B4 & 6-Item Protocol', zh: 'Sec 7 三类证据通道、B1–B4 与六项汇报协议' },
       { id: 'outline', en: '10-Chapter Manuscript Blueprint (§1–§10)', zh: '综述十章全文蓝图（§1–§10）' },
     ];
     const tabsEl = document.getElementById('frameworkTabs');
@@ -1371,7 +1426,7 @@
               <tr>
                 <th>${zh ? '代表系统' : 'System'}</th>
                 <th>${zh ? '上游状态载体（Sec 3–4）' : 'Upstream State (Sec 3–4)'}</th>
-                <th>${zh ? '条件投影接口 Π(sₜ, vₜ)' : 'Condition Interface Π(sₜ, vₜ)'}</th>
+                <th>${zh ? '条件投影接口 Π(s̃ₜ₊₁, vₜ₊₁)' : 'Condition Interface Π(s̃ₜ₊₁, vₜ₊₁)'}</th>
                 <th>${zh ? '生成式渲染职责 R_θ' : 'Generator Role R_θ'}</th>
                 <th>${zh ? '闭环与回写机制（Sec 6）' : 'Loop & Feedback (Sec 6)'}</th>
               </tr>
@@ -1413,6 +1468,14 @@
         </tr>
       `).join('');
 
+      const checklistRowsHtml = REPORTING_CHECKLIST.map((item) => `
+        <tr>
+          <td><span class="badge mono">${item.num}</span> <strong>${escapeHtml(zh ? item.axis_zh : item.axis_en)}</strong></td>
+          <td class="mono" style="font-size:11.5px;">${escapeHtml(item.scope)}</td>
+          <td>${escapeHtml(zh ? item.req_zh : item.req_en)}</td>
+        </tr>
+      `).join('');
+
       stage.innerHTML = `
         <div class="bento-4">${cardsHtml}</div>
         <div class="table-wrap">
@@ -1427,6 +1490,21 @@
             </thead>
             <tbody>${rowsHtml}</tbody>
           </table>
+        </div>
+        <div style="margin-top:26px;">
+          <h3 style="margin:0 0 12px;font-size:15px;font-weight:600;color:var(--aui-ink);">${zh ? 'Table 10 · 跨阶段可复现评测六项最小汇报清单（Sec 7.3）' : 'Table 10 · 6-Item Minimal Cross-Stage Reporting Checklist (Sec 7.3)'}</h3>
+          <div class="table-wrap">
+            <table class="aui-table">
+              <thead>
+                <tr>
+                  <th>${zh ? '汇报维度' : 'Reporting Axis'}</th>
+                  <th>${zh ? '契约范围' : 'Contract Scope'}</th>
+                  <th>${zh ? '最小必需披露项' : 'Minimal Disclosure per (System, Task, Operating Point)'}</th>
+                </tr>
+              </thead>
+              <tbody>${checklistRowsHtml}</tbody>
+            </table>
+          </div>
         </div>
       `;
       stage.querySelectorAll('[data-jump-etier]').forEach((btn) => {

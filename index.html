@@ -75,7 +75,9 @@
           { "@type": "Organization", "name": "Shenzhen Loop Area Institute" },
           { "@type": "Organization", "name": "Nanjing University" },
           { "@type": "Organization", "name": "Mohamed bin Zayed University of Artificial Intelligence" },
-          { "@type": "Organization", "name": "McGill University" }
+          { "@type": "Organization", "name": "McGill University" },
+          { "@type": "Organization", "name": "The Hong Kong University of Science and Technology" },
+          { "@type": "Organization", "name": "University College London" }
         ]
       }
     </script>
@@ -214,6 +216,24 @@
                 alt="McGill University"
               />
             </button>
+            <button type="button" class="affil-btn" aria-label="The Hong Kong University of Science and Technology">
+              <img
+                class="affil-logo affil-logo--hkust"
+                src="assets/logos/hkust.png"
+                data-src-dark="assets/logos/hkust.png"
+                data-src-light="assets/logos/hkust-light.png"
+                alt="HKUST"
+              />
+            </button>
+            <button type="button" class="affil-btn" aria-label="University College London">
+              <img
+                class="affil-logo affil-logo--ucl"
+                src="assets/logos/ucl.png"
+                data-src-dark="assets/logos/ucl.png"
+                data-src-light="assets/logos/ucl-light.png"
+                alt="UCL"
+              />
+            </button>
           </div>
         </div>
       </section>
@@ -230,40 +250,87 @@
           <div class="loop-strip">
             <div class="loop-node">
               <div class="loop-node__step">01 · Dynamics</div>
-              <div class="loop-node__eq" data-tex="\tilde{s}_{t+1} \sim F_k(s_t, a_t)">s&#x0303;<sub>t+1</sub> ~ F<sub>k</sub>(s<sub>t</sub>, a<sub>t</sub>)</div>
-              <div class="loop-node__caption">Advance authoritative state</div>
+              <div class="loop-node__eq" data-tex="\tilde{s}_{t+1} \sim F_{k(t)}(s_t, a_t)">s&#x0303;<sub>t+1</sub> ~ F<sub>k(t)</sub>(s<sub>t</sub>, a<sub>t</sub>)</div>
+              <div class="loop-node__caption">Propose provisional state</div>
             </div>
             <div class="loop-node">
               <div class="loop-node__step">02 · Projection</div>
-              <div class="loop-node__eq" data-tex="c_t = \Pi(s_t, v_t)">c<sub>t</sub> = &Pi;(s<sub>t</sub>, v<sub>t</sub>)</div>
-              <div class="loop-node__caption">Compile camera-aligned controls</div>
+              <div class="loop-node__eq" data-tex="c_{t+1} = \Pi(\tilde{s}_{t+1}, v_{t+1})">c<sub>t+1</sub> = &Pi;(s&#x0303;<sub>t+1</sub>, v<sub>t+1</sub>)</div>
+              <div class="loop-node__caption">Compile camera-aligned cues</div>
             </div>
             <div class="loop-node">
               <div class="loop-node__step">03 · Rendering</div>
-              <div class="loop-node__eq" data-tex="o_t = R_\theta(c_t, h_t, r_t)">o<sub>t</sub> = R<sub>&theta;</sub>(c<sub>t</sub>, h<sub>t</sub>, r<sub>t</sub>)</div>
-              <div class="loop-node__caption">Synthesize streaming video</div>
+              <div class="loop-node__eq" data-tex="o_{t+1} = R_\theta(c_{t+1}, h_t, r_t)">o<sub>t+1</sub> = R<sub>&theta;</sub>(c<sub>t+1</sub>, h<sub>t</sub>, r<sub>t</sub>)</div>
+              <div class="loop-node__caption">Synthesize video with 3D memory</div>
             </div>
             <div class="loop-node">
               <div class="loop-node__step">04 · Writeback</div>
-              <div class="loop-node__eq" data-tex="s_{t+1} = \Gamma(\tilde{s}_{t+1}, \Phi(o_{t+1}))">s<sub>t+1</sub> = &Gamma;(s&#x0303;<sub>t+1</sub>, &Phi;(o<sub>t+1</sub>))</div>
+              <div class="loop-node__eq" data-tex="s_{t+1} = \Gamma(\tilde{s}_{t+1}, \Phi(o_{t+1}); F_{k(t)})">s<sub>t+1</sub> = &Gamma;(s&#x0303;<sub>t+1</sub>, &Phi;(o<sub>t+1</sub>); F<sub>k(t)</sub>)</div>
               <div class="loop-node__caption">Gate perceptual feedback</div>
             </div>
           </div>
 
           <div class="anchor-strip">
             <div class="anchor-item">
-              <span class="anchor-item__val">297</span>
-              <span class="anchor-item__label">Curated sources across Sec 2–7</span>
-            </div>
-            <div class="anchor-item">
               <span class="anchor-item__val">32% → 92%</span>
-              <span class="anchor-item__label">Counterfactual compliance with a rule harness</span>
+              <span class="anchor-item__label">Paired rule compliance with explicit execution (WorldState-Bench)</span>
             </div>
             <div class="anchor-item">
-              <span class="anchor-item__val">6 / 163</span>
-              <span class="anchor-item__label">World-model papers exposing runtime state query</span>
+              <span class="anchor-item__val">82.5% → 19.4%</span>
+              <span class="anchor-item__label">Long-horizon consistency drop from 2 min to 10 min roam (WBench-Long)</span>
+            </div>
+            <div class="anchor-item">
+              <span class="anchor-item__val">−50.3 pp</span>
+              <span class="anchor-item__label">Visual restoration vs. functional rule recovery gap (WorldRuler)</span>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           01B / PAPER FIGURES — Interactive Gallery of All 10 Survey Figures
+           ================================================================= -->
+      <section class="section section--rule" id="figures">
+        <div class="container">
+          <div class="fig-header">
+            <div>
+              <h2 class="section-heading">Visual anatomy of the survey.</h2>
+              <p class="section-subcopy">
+                Inspect all 10 figures from the manuscript—from paradigm evolution and the two-timescale contract to the 61-institution taxonomy and layer-level benchmark coverage.
+              </p>
+            </div>
+            <div class="fig-nav-btns" aria-label="Figure navigation">
+              <button type="button" class="probe-toggle" id="figPrevBtn" aria-label="Previous figure">← Prev</button>
+              <button type="button" class="probe-toggle" id="figNextBtn" aria-label="Next figure">Next →</button>
+            </div>
+          </div>
+
+          <div class="fig-pills" id="figPills" role="tablist" aria-label="Survey figures"></div>
+
+          <figure class="fig-stage">
+            <div class="fig-canvas-wrap">
+              <button type="button" class="fig-zoom-btn" id="figZoomBtn" aria-label="Expand figure to full screen">
+                <img
+                  id="figImage"
+                  class="fig-image"
+                  src="assets/figures/fig01-paradigm-evolution.png"
+                  alt="Fig. 1: Paradigm evolution of interactive world models across state authority and open-world visual breadth"
+                  loading="lazy"
+                />
+                <span class="fig-zoom-hint">Click to zoom ↗</span>
+              </button>
+            </div>
+            <figcaption class="fig-meta">
+              <div class="fig-meta__top">
+                <span class="mono-label" id="figBadge">FIG. 1 · §1–§2</span>
+                <span class="mono-muted" id="figCounter">01 / 10</span>
+              </div>
+              <h3 class="fig-meta__title" id="figTitle">Paradigm evolution across state authority and open-world visual breadth</h3>
+              <p class="fig-meta__desc" id="figDesc">
+                Classical engines enforce exact persistence over fixed assets, Stage 1 video backbones scale visual breadth with entangled memory, Stage 2 Code WMs decouple state, dynamics, rendering, and writeback, and Stage 3 opens the architectural horizon toward learnable, reality-calibrated worlds.
+              </p>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -309,14 +376,15 @@
             </div>
 
             <div class="blueprint-stage" id="bpStage" role="tabpanel" aria-live="polite">
-              <div class="blueprint-stage__meta" id="bpMeta">SECTION 2 · 39 SOURCES</div>
+              <div class="blueprint-stage__meta" id="bpMeta">SECTION 2 · FOUNDATIONS &amp; TAXONOMY</div>
               <h3 class="blueprint-stage__title" id="bpTitle">
-                How end-to-end video models, Code WMs, and native 3D/4D components complement each other.
+                World-model principles, Stage 1–3 responsibility allocation, and the two-timescale operational contract.
               </h3>
               <div class="blueprint-stage__subsecs" id="bpSubsecs">
-                <span>2.1 Behavioral Probes</span>
+                <span>2.1 World-Model Principles</span>
                 <span>2.2 Stage 1–3 Spectrum</span>
-                <span>2.3 Two-Timescale Loop</span>
+                <span>2.3 Two-Timescale Contract</span>
+                <span>2.4 Scope &amp; Taxonomy</span>
               </div>
               <div class="blueprint-stage__systems" id="bpSystems">
                 <span>Genie 4</span>
@@ -324,10 +392,63 @@
                 <span>CWM</span>
                 <span>PWM</span>
                 <span>PlayGen2</span>
+                <span>FastCWM</span>
               </div>
               <a class="blueprint-stage__link" id="bpLink" href="./survey/?part=02#library">
                 Explore Sec 2 in Survey Atlas →
               </a>
+            </div>
+          </div>
+
+          <!-- Table 1: Three-Stage Responsibility Allocation (Paper Table 1) -->
+          <div class="stage-matrix-wrap">
+            <div class="stage-matrix__head">
+              <span class="mono-label">TABLE 1 · RESPONSIBILITY ALLOCATION ACROSS ARCHITECTURAL STAGES (§2.2)</span>
+              <span class="mono-muted">Stage 1 &amp; 2 active · Stage 3 forward-looking horizon</span>
+            </div>
+            <div class="stage-matrix-scroll">
+              <table class="stage-matrix">
+                <thead>
+                  <tr>
+                    <th>Dimension</th>
+                    <th>Stage 1 · Implicit Neural</th>
+                    <th>Stage 2 · Code World Models</th>
+                    <th>Stage 3 · Learnable (Outlook)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="stage-matrix__axis">State substrate</td>
+                    <td>Frame history, latents</td>
+                    <td>Executable code, proxies</td>
+                    <td>Shared 3D/4D or entity state</td>
+                  </tr>
+                  <tr>
+                    <td class="stage-matrix__axis">Transition mechanism</td>
+                    <td>Implicit in backbone</td>
+                    <td>Program or physics engine</td>
+                    <td>Learned over explicit state</td>
+                  </tr>
+                  <tr>
+                    <td class="stage-matrix__axis">Editing &amp; revision</td>
+                    <td>Prompting; no direct edits</td>
+                    <td>Scoped code or rule edits</td>
+                    <td>Online calibration &amp; revision</td>
+                  </tr>
+                  <tr>
+                    <td class="stage-matrix__axis">Cross-module check</td>
+                    <td>Pixel or latent rollouts</td>
+                    <td>Deterministic rule replay</td>
+                    <td>Multi-view &amp; decision checks</td>
+                  </tr>
+                  <tr>
+                    <td class="stage-matrix__axis">Primary bottleneck</td>
+                    <td>Off-screen evolution</td>
+                    <td>Authoring &amp; proxy leakage</td>
+                    <td>Unified closed-loop authority</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -453,7 +574,7 @@
       <div class="container footer__inner">
         <div class="footer__left">
           <span class="footer__title">Toward Programmable World Models</span>
-          <span class="footer__affils">CUHK-Shenzhen · SLAI · Nanjing University · MBZUAI · McGill</span>
+          <span class="footer__affils">CUHK-Shenzhen · SLAI · Nanjing University · MBZUAI · McGill · HKUST · UCL</span>
         </div>
         <div class="footer__links">
           <a href="./survey/">Survey &amp; Atlas</a>
@@ -467,6 +588,14 @@
         </div>
       </div>
     </footer>
+
+    <div class="fig-lightbox" id="figLightbox" role="dialog" aria-modal="true" aria-label="Zoomed survey figure" hidden>
+      <button type="button" class="fig-lightbox__close" id="figLightboxClose" aria-label="Close zoomed figure">✕</button>
+      <div class="fig-lightbox__inner">
+        <img id="figLightboxImg" src="" alt="" />
+        <p class="fig-lightbox__cap" id="figLightboxCap"></p>
+      </div>
+    </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 

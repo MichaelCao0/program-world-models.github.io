@@ -31,18 +31,28 @@
 
     <main id="main" tabindex="-1">
       <section class="wip-stage" id="top">
-        <div class="wip-card">
+        <div class="wip-card" style="max-width:920px;">
+          <div class="mono-label">SEC 7 · EVALUATION &amp; FAULT ATTRIBUTION</div>
           <h1 class="wip-title">Evaluation Benchmark</h1>
           <p class="wip-sub">
-            We are preparing a standardized benchmark targeting executable state fidelity, counterfactual rule
-            compliance, runtime editing, and closed-loop downstream utility. Tasks, protocols, and evaluation code
-            will be released here.
+            We are preparing a standardized cross-stage benchmark targeting all three evidence channels—observation
+            frames, direct runtime &amp; writeback-gate checks (including the survey-proposed paired pose-writeback
+            conflict probe), and external policy trials—under our 6-item minimal reporting protocol.
           </p>
+          <div class="fig-canvas-wrap" style="margin-top:24px;border-radius:12px;border:1px solid rgba(128,128,128,0.18);">
+            <img
+              class="fig-image"
+              src="../assets/figures/fig10-benchmark-coverage.png"
+              alt="Fig. 10: Evidence channels and layer-level fault attribution across world-model benchmarks"
+              style="max-height:460px;"
+            />
+          </div>
           <div class="wip-actions">
             <a class="action action--primary" href="../survey/?part=07#library">
               <span>Browse Sec 7 Benchmarks</span>
               <span class="action__arrow" aria-hidden="true">→</span>
             </a>
+            <a class="action action--ghost" href="../survey/#contracts">6-Item Reporting Protocol</a>
             <a class="action action--ghost" href="../">Back to Overview</a>
           </div>
         </div>
