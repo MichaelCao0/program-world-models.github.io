@@ -247,8 +247,8 @@
       short: 'Fig. 7 · Streaming',
       badge: 'FIG. 7 · §5.2',
       src: 'assets/figures/fig07-streaming-latency.png',
-      title: 'Renderer training provenance and causal train–inference forcing windows',
-      desc: 'Separates visual realism provenance from runtime causal streaming routes (offline, teacher-forced, rollout-distilled causal, and privileged sim-free) and maps exposure-bias mitigation windows.',
+      title: 'High-level training factors and train–inference forcing windows',
+      desc: 'Separates visual realism provenance from runtime symbolic coupling (explicit core vs. simulator-free distilled weights) and contrasts offline clips, teacher forcing, rollout-distilled causal streaming, and simulator-free distillation.',
     },
     {
       short: 'Fig. 8 · Proxy Leakage',
@@ -269,7 +269,7 @@
       badge: 'FIG. 10 · §7',
       src: 'assets/figures/fig10-benchmark-coverage.png',
       title: 'Evidence channels and layer-level fault attribution across benchmarks',
-      desc: 'Maps representative benchmarks across Observation Frames, Runtime/Edit/Writeback checks, and External Policy Trials, exposing the open writeback-gate gap and illustrating layer-level fault localization.',
+      desc: 'Leads each matrix cell with the conceptual test capability across Observation Frames, Runtime/Edit/Writeback checks, and External Trials (with representative benchmarks tucked underneath), exposing the open writeback-gate gap and layer-level fault diagnostics.',
     },
   ];
 
@@ -396,8 +396,8 @@
     },
     sec06: {
       meta: 'SECTION 6 · CLOSING THE LOOP',
-      title: 'Gated observation writeback Γ, localized runtime editing, save/load consistency, and two-timescale steering M.',
-      subsecs: ['6.1 Writeback Gating Γ', '6.2 Editing & Save/Load', '6.3 Two-Timescale Steering M'],
+      title: 'Gated observation writeback Γ, localized runtime editing, save/load consistency, and two-timescale steering & mechanism revision M.',
+      subsecs: ['6.1 Writeback Gating Γ', '6.2 Editing & Save/Load', '6.3 Live Steering & Revision M'],
       systems: ['Oneira', 'UniState', 'Mallea', 'WorldRuler', 'FastCWM', 'EditableWorlds'],
       href: './survey/?part=06#library',
       linkText: 'Explore Sec 6 in Survey Atlas →',
@@ -411,10 +411,10 @@
       linkText: 'Explore Sec 7 Benchmarks →',
     },
     sec08: {
-      meta: 'SECTIONS 8–9 · APPLICATIONS & REAL-TIME FRONTIER',
-      title: 'Cross-field deployment pressure matrix, real-time streaming infrastructure bottlenecks, and the Stage 3 outlook.',
-      subsecs: ['8.1 Physical Uncertainty', '8.2 Executable Experience', '8.3 Shared Clock & Live Edits', '8.4 Reality Calibration', '9.2 Real-Time Serving Stack'],
-      systems: ['RealSimLoop', 'OmniDreams', 'SIMA 2', 'TwinWM', 'Stage 3 Horizon'],
+      meta: 'SECTIONS 8–9 · APPLICATIONS & FOUR SCIENTIFIC FRONTIERS',
+      title: 'Cross-field deployment pressure matrix, four frontiers toward next-generation world models, real-time serving bottlenecks, and a falsifiable empirical agenda.',
+      subsecs: ['8.1–8.4 Deployment Pressures', '9.1 Architectural Trade-offs', '9.2 Four Scientific Frontiers', '9.3 Falsifiable Empirical Agenda'],
+      systems: ['RealSimLoop', 'OmniDreams', 'WorldScape 3.0', 'TwinWM', 'SIMA 2', 'Stage 3 Horizon'],
       href: './survey/#library',
       linkText: 'Browse Full Survey Atlas →',
     },
