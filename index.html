@@ -46,41 +46,155 @@
       content="Awesome Code World Models &amp; Toward Programmable World Models — Survey &amp; 476+ Source Interactive Atlas."
     />
     <meta name="twitter:image" content="https://freedomintelligence.github.io/Awesome-Code-World-Model/assets/figures/fig03-taxonomy.png" />
+    <link rel="alternate" type="text/markdown" href="./llms.txt" title="LLM-friendly summary (llms.txt)" />
+    <link rel="alternate" type="text/markdown" href="./llms-full.txt" title="Complete LLM-friendly survey &amp; 476+ paper catalog (llms-full.txt)" />
     <title>Awesome Code World Models — Toward Programmable World Models</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ScholarlyArticle",
-        "headline": "Toward Programmable World Models: State, Dynamics, and Rendering Beyond Video Generation",
-        "name": "Awesome Code World Models — Toward Programmable World Models",
-        "url": "https://freedomintelligence.github.io/Awesome-Code-World-Model/",
-        "sameAs": [
-          "https://github.com/FreedomIntelligence/Awesome-Code-World-Model",
-          "https://freedomintelligence.github.io/Awesome-Code-World-Model/survey/"
-        ],
-        "description": "Awesome Code World Models survey and 476+ source interactive literature atlas examining how persistent state substrates, executable dynamics, generative neural rendering, and guarded observation writeback cooperate in programmable and code world models.",
-        "keywords": [
-          "Awesome Code World Models",
-          "Programmable World Models",
-          "Code World Models",
-          "World Models",
-          "Interactive Video Generation",
-          "3D and 4D Representations",
-          "Generative Neural Rendering"
-        ],
-        "publisher": {
-          "@type": "Organization",
-          "name": "FreedomIntelligence",
-          "url": "https://github.com/FreedomIntelligence"
-        },
-        "sourceOrganization": [
-          { "@type": "Organization", "name": "The Chinese University of Hong Kong, Shenzhen" },
-          { "@type": "Organization", "name": "Shenzhen Loop Area Institute" },
-          { "@type": "Organization", "name": "Nanjing University" },
-          { "@type": "Organization", "name": "Mohamed bin Zayed University of Artificial Intelligence" },
-          { "@type": "Organization", "name": "McGill University" },
-          { "@type": "Organization", "name": "The Hong Kong University of Science and Technology" },
-          { "@type": "Organization", "name": "University College London" }
+        "@graph": [
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://freedomintelligence.github.io/Awesome-Code-World-Model/#article",
+            "headline": "Toward Programmable World Models: State, Dynamics, and Rendering Beyond Video Generation",
+            "name": "Awesome Code World Models — Toward Programmable World Models",
+            "alternateName": ["Awesome Code World Models", "Code World Models Survey", "Programmable World Models Survey"],
+            "url": "https://freedomintelligence.github.io/Awesome-Code-World-Model/",
+            "image": "https://freedomintelligence.github.io/Awesome-Code-World-Model/assets/figures/fig03-taxonomy.png",
+            "datePublished": "2026-12-04",
+            "dateModified": "2026-12-17",
+            "inLanguage": "en",
+            "isAccessibleForFree": true,
+            "sameAs": [
+              "https://github.com/FreedomIntelligence/Awesome-Code-World-Model",
+              "https://freedomintelligence.github.io/Awesome-Code-World-Model/survey/",
+              "https://freedomintelligence.github.io/Awesome-Code-World-Model/llms.txt",
+              "https://freedomintelligence.github.io/Awesome-Code-World-Model/llms-full.txt"
+            ],
+            "description": "Awesome Code World Models survey and 476+ source interactive literature atlas examining how persistent state substrates, executable dynamics, generative neural rendering, and guarded observation writeback cooperate in programmable and code world models.",
+            "keywords": [
+              "Awesome Code World Models",
+              "Code World Models",
+              "Programmable World Models",
+              "Executable World Models",
+              "World Models",
+              "World Model Survey",
+              "Interactive Video Generation",
+              "3D and 4D Representations",
+              "Generative Neural Rendering"
+            ],
+            "author": {
+              "@type": "Organization",
+              "name": "FreedomAI Team",
+              "url": "https://github.com/FreedomIntelligence"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "FreedomIntelligence",
+              "url": "https://github.com/FreedomIntelligence"
+            },
+            "sourceOrganization": [
+              { "@type": "Organization", "name": "The Chinese University of Hong Kong, Shenzhen" },
+              { "@type": "Organization", "name": "Shenzhen Loop Area Institute" },
+              { "@type": "Organization", "name": "Nanjing University" },
+              { "@type": "Organization", "name": "Mohamed bin Zayed University of Artificial Intelligence" },
+              { "@type": "Organization", "name": "McGill University" },
+              { "@type": "Organization", "name": "The Hong Kong University of Science and Technology" },
+              { "@type": "Organization", "name": "University College London" }
+            ]
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://freedomintelligence.github.io/Awesome-Code-World-Model/#dataset",
+            "name": "Awesome Code World Models Curated Literature Bibliography (476+ Sources)",
+            "description": "Structured, curated bibliography and taxonomy of 476+ research papers, systems, and benchmarks on Code World Models, Programmable World Models, state substrates, executable dynamics, generative neural rendering, closed-loop writeback, and evaluation.",
+            "url": "https://freedomintelligence.github.io/Awesome-Code-World-Model/survey/",
+            "sameAs": "https://github.com/FreedomIntelligence/Awesome-Code-World-Model",
+            "isAccessibleForFree": true,
+            "dateModified": "2026-12-17",
+            "creator": {
+              "@type": "Organization",
+              "name": "FreedomIntelligence",
+              "url": "https://github.com/FreedomIntelligence"
+            },
+            "keywords": [
+              "Code World Models",
+              "Programmable World Models",
+              "World Model Benchmarks",
+              "World Model Survey Bibliography"
+            ],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/FreedomIntelligence/Awesome-Code-World-Model/main/data/papers.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/x-bibtex",
+                "contentUrl": "https://raw.githubusercontent.com/FreedomIntelligence/Awesome-Code-World-Model/main/papers.bib"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "text/markdown",
+                "contentUrl": "https://freedomintelligence.github.io/Awesome-Code-World-Model/llms-full.txt"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://freedomintelligence.github.io/Awesome-Code-World-Model/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is a Programmable World Model or Code World Model (CWM)?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A Programmable World Model is an interactive visual simulator that externalizes selected world state variables, spatial structures, and transition rules into inspectable, editable substrates while delegating photorealistic appearance and fine motion to generative neural renderers. Code World Models (Stage 2)—such as CWM, PWM, BoxWorld, State World Models, Oneira, WorldRuler, and Matrix-Game 4.0—realize this by executing agent-authored programs or lightweight 3D proxy engines ahead of neural video rendering."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do Code World Models differ from Video World Models (Stage 1)?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Stage 1 implicit video world models store world state inside pixel histories or latent KV caches, causing off-screen drift (82.52% to 19.39% long-horizon consistency drop on WBench-Long) and ignoring edited rules (32% counterfactual compliance on WorldState-Bench). Stage 2 Code World Models execute explicit rules authoritatively before rendering, raising counterfactual pair compliance from 32% to 92% while supporting scoped runtime edits and deterministic save/load."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the two-timescale operational contract in the survey?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each fast tick follows four non-circular steps: fast transition dynamics F_{k(t)}(s_t, a_t) proposing provisional state, viewpoint projection Π compiling camera-aligned conditioning cues, generative neural rendering R_θ synthesizing frames with 3D appearance memory r_t, and guarded observation writeback Γ validating perceptual proposals before commit. An outer slow loop M revises programs and rules when invariants break or users issue live semantic edits."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are the three architectural stages of interactive world models?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Stage 1 (Implicit Neural / Video World Models: Genie 4, DreamDojo, LingBot-World 2.0, GameNGen) couples appearance and dynamics inside a video backbone; Stage 2 (Code World Models, survey focus: CWM, PWM, State World Models, Oneira, WorldRuler, Matrix-Game 4.0) pairs executable programs or 3D proxies with conditional neural rendering; Stage 3 (Learnable Programmable Worlds, forward-looking horizon: PlayGen2, MASS, UniState, PointWorld, PRIO, RealSimLoop) combines shared explicit 3D/4D or entity state with learned dynamics and online calibration."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How should Programmable and Code World Models be evaluated?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sec 7 audits benchmarks across three evidence channels—Observation Frames (o_t), Direct Runtime, Edit, and Writeback Checks (s_t, F_k, Γ, M), and Closed-Loop Policy and External Trials (π)—catalogued under facets B1–B4, paired with a layer-level fault-attribution rule and a 6-item minimal cross-stage reporting protocol."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where can I download the full 476+ paper dataset, BibTeX, and LLM-ready summary?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "All curated records are openly available on GitHub (FreedomIntelligence/Awesome-Code-World-Model), including structured JSON (papers.json), BibTeX (papers.bib), the interactive Survey & Atlas, and machine-readable Markdown endpoints at llms.txt and llms-full.txt."
+                }
+              }
+            ]
+          }
         ]
       }
     </script>
@@ -334,6 +448,20 @@
               </p>
             </figcaption>
           </figure>
+          <noscript>
+            <ol class="noscript-index">
+              <li><strong>Fig. 1 (§1–§2) · Paradigm evolution across state authority and open-world visual breadth:</strong> Classical engines enforce exact persistence over fixed assets, Stage 1 video backbones scale visual breadth with entangled memory, Stage 2 Code WMs decouple state, dynamics, rendering, and writeback, and Stage 3 opens the architectural horizon toward learnable, reality-calibrated worlds.</li>
+              <li><strong>Fig. 2 (§2.3) · Two-timescale operational contract and locked-door writeback diagnostic:</strong> Each fast tick follows a non-circular sequence: dynamics F_{k(t)} proposes provisional state, compiler Π and renderer R_θ synthesize the next frame from pre-emission memory, and writeback gate Γ validates perceptual proposals before commit; outer loop M revises rules.</li>
+              <li><strong>Fig. 3 (§2.4) · Full system taxonomy across interfaces (§3–§6) and deployments (§8):</strong> Representative systems and components organized by primary interface (state substrates, dynamics &amp; authority, rendering &amp; 3D memory, writeback &amp; editing, and downstream applications) with 61 institutional emblems.</li>
+              <li><strong>Fig. 4 (§3) · Querying and editing persistent spatial state substrates:</strong> Separates appearance queries from geometric contact queries and joint edits, illustrating why identical bounding boxes can hide contact differences.</li>
+              <li><strong>Fig. 5 (§4) · State updates across successive actions in code, learned, and hybrid engines:</strong> Contrasts deterministic rule reapplication (CWM, BoxWorld), neural spatial updates over explicit 3D state (PlayGen2), physics solvers, and hierarchical MLLM controllers.</li>
+              <li><strong>Fig. 6 (§5.1) · Revisit consistency and coordinate-indexed 3D appearance memory:</strong> Shows how anchoring appearance memory r_t to persistent 3D geometry prevents revisit drift across non-consecutive viewpoints without polluting authoritative dynamics state.</li>
+              <li><strong>Fig. 7 (§5.2) · High-level training factors and train–inference forcing windows:</strong> Separates visual realism provenance from runtime symbolic coupling and contrasts offline clips, teacher forcing, rollout-distilled causal streaming, and simulator-free distillation.</li>
+              <li><strong>Fig. 8 (§5.3) · The scaffolding paradox, anti-leakage pipelines, and cross-proxy invariance:</strong> Illustrates the tension between dense whitebox conditioning for strict kinematic obedience and suppressing synthetic proxy color/shading leakage.</li>
+              <li><strong>Fig. 9 (§6) · Closed-loop writeback authority, two-timescale decoupling, and open gaps:</strong> Separates rendering-only feedback from authoritative state writeback, contrasts fast stepping F_k against slow editing M, and highlights the −50.3 pp perceptual-to-functional recovery gap.</li>
+              <li><strong>Fig. 10 (§7) · Evidence channels and layer-level fault attribution across benchmarks:</strong> Maps conceptual test capabilities across Observation Frames, Runtime/Edit/Writeback checks, and External Trials, exposing the open writeback-gate gap.</li>
+            </ol>
+          </noscript>
         </div>
       </section>
 
@@ -402,6 +530,25 @@
               </a>
             </div>
           </div>
+
+          <noscript>
+            <dl class="noscript-index">
+              <dt>Section 2 · Foundations &amp; Taxonomy</dt>
+              <dd>World-model principles, Stage 1–3 responsibility allocation, and the two-timescale operational contract (Genie 4, DreamDojo, CWM, PWM, PlayGen2, FastCWM).</dd>
+              <dt>Section 3 · World State Substrates</dt>
+              <dd>Explicit schemas and proxies, native 3D/4D spatial substrates, state granularity, and off-screen persistence (State World Models, WorldRuler, PlayGen2, Spatia, AEON, UniState).</dd>
+              <dt>Section 4 · Dynamics &amp; State Authority</dt>
+              <dd>Program and engine execution, learned 3D/4D dynamics, MLLM controllers, and authoritative state ownership (GameWM, Matrix-Game 4.0, PointWorld, PRIO, PhysCoRe, PaletteSim).</dd>
+              <dt>Section 5 · Generative Neural Rendering</dt>
+              <dd>Conditioning interfaces Π, 3D appearance memory r_t, causal streaming routes, and proxy leakage invariance (M2R, MemoRenderer, ContextRenderer, WorldRender, WorldDraft, EdenLive).</dd>
+              <dt>Section 6 · Closing the Loop &amp; Editing</dt>
+              <dd>Gated observation writeback Γ, localized runtime editing, save/load consistency, and two-timescale steering &amp; mechanism revision M (Oneira, UniState, Mallea, WorldRuler, FastCWM, EditableWorlds).</dd>
+              <dt>Section 7 · Evaluation &amp; Benchmarks</dt>
+              <dd>Observation-side bias, layer-level fault attribution, three evidence channels (B1–B4), and 6-item cross-stage reporting protocol (WorldState-Bench, GameLogicBench, WBench-Long, WorldDraft, IGMBench, SIMPLER).</dd>
+              <dt>Sections 8–9 · Applications &amp; Four Scientific Frontiers</dt>
+              <dd>Cross-field deployment pressure matrix, explicit–neural division, inverse world programs, shared editable living worlds, real-time serving bottlenecks, and a falsifiable empirical agenda (RealSimLoop, OmniDreams, WorldScape 3.0, TwinWM, SIMA 2).</dd>
+            </dl>
+          </noscript>
 
           <!-- Table 1: Three-Stage Responsibility Allocation (Paper Table 1) -->
           <div class="stage-matrix-wrap">
@@ -484,7 +631,10 @@
                   Switch to Edited Rule
                 </button>
               </div>
-              <pre class="probe-code" id="probeCode"></pre>
+              <pre class="probe-code" id="probeCode">def on_interact(state, action="use_key"):
+    if state.inventory.has("brass_key"):
+        state.door.locked = False
+        state.door.open = True</pre>
               <div class="probe-state">
                 <span class="mono-muted">State</span>
                 <code id="probeStateLine">inventory = ["brass_key"] · door.open = true</code>
@@ -497,7 +647,7 @@
                   <span class="probe-tag">Video Prior</span>
                   <span class="probe-verdict probe-verdict--warn" id="probeVideoVerdict">Matches prior</span>
                 </div>
-                <p class="probe-outcome__text" id="probeVideoDesc"></p>
+                <p class="probe-outcome__text" id="probeVideoDesc">Standard rule matches visual statistics—both models open the door. Under an edited rule where the key jams the lock, prompted video models collapse back to prior (32% compliance on WorldState-Bench).</p>
               </div>
 
               <div class="probe-outcome probe-outcome--exec">
@@ -505,7 +655,7 @@
                   <span class="probe-tag probe-tag--bright">Programmable WM</span>
                   <span class="probe-verdict probe-verdict--ok" id="probePwmVerdict">Executes rule</span>
                 </div>
-                <p class="probe-outcome__text" id="probePwmDesc"></p>
+                <p class="probe-outcome__text" id="probePwmDesc">State updates deterministically before passing open-door geometry to the renderer. Under edited rules, deterministic execution enforces the edit (92% compliance) and preserves off-screen state with zero revisit drift.</p>
               </div>
             </div>
           </div>
@@ -526,7 +676,7 @@
               <span class="series-row__num">01</span>
               <div class="series-row__main">
                 <h3>Survey &amp; Interactive Atlas</h3>
-                <p>455 curated sources, chronological dot field, and mechanism matrix.</p>
+                <p>476 curated sources, chronological dot field, and 30-system mechanism matrix.</p>
               </div>
               <span class="series-row__status is-live">Live</span>
               <span class="series-row__arrow" aria-hidden="true">→</span>
@@ -555,6 +705,64 @@
         </div>
       </section>
       <!-- =================================================================
+           04B / KEY QUESTIONS (FAQ) — Direct Definitions & Comparisons
+           ================================================================= -->
+      <section class="section section--rule" id="faq">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-heading">Key questions &amp; definitions.</h2>
+            <p class="section-subcopy">
+              Concise technical answers on Programmable World Models, Code World Models (CWMs), evaluation protocols, and open machine-readable datasets.
+            </p>
+          </div>
+
+          <div class="faq-list">
+            <article class="faq-item">
+              <h3 class="faq-q">What is a Programmable World Model or Code World Model (CWM)?</h3>
+              <p class="faq-a">
+                A Programmable World Model is an interactive visual simulator that externalizes selected world state variables, spatial structures, and transition rules into inspectable, editable substrates while delegating photorealistic appearance and fine motion to generative neural renderers. Code World Models (Stage 2)—such as CWM, PWM, BoxWorld, State World Models, Oneira, WorldRuler, and Matrix-Game 4.0—realize this by executing agent-authored programs or lightweight 3D proxy engines ahead of neural video rendering.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3 class="faq-q">How do Code World Models differ from Video World Models (Stage 1)?</h3>
+              <p class="faq-a">
+                Stage 1 implicit video world models store world state inside pixel histories or latent KV caches, causing off-screen drift (82.52% to 19.39% long-horizon consistency drop on WBench-Long) and ignoring edited rules (32% counterfactual compliance on WorldState-Bench). Stage 2 Code World Models execute explicit rules authoritatively before rendering, raising counterfactual pair compliance from 32% to 92% while supporting scoped runtime edits and deterministic save/load.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3 class="faq-q">What is the two-timescale operational contract in the survey?</h3>
+              <p class="faq-a">
+                Each fast tick follows four non-circular steps: fast transition dynamics F<sub>k(t)</sub>(s<sub>t</sub>, a<sub>t</sub>) proposing provisional state, viewpoint projection Π compiling camera-aligned conditioning cues, generative neural rendering R<sub>θ</sub> synthesizing frames with 3D appearance memory r<sub>t</sub>, and guarded observation writeback Γ validating perceptual proposals before commit. An outer slow loop M revises programs and rules when invariants break or users issue live semantic edits.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3 class="faq-q">What are the three architectural stages of interactive world models?</h3>
+              <p class="faq-a">
+                Stage 1 (Implicit Neural / Video World Models: Genie 4, DreamDojo, LingBot-World 2.0, GameNGen) couples appearance and dynamics inside a video backbone; Stage 2 (Code World Models, survey focus: CWM, PWM, State World Models, Oneira, WorldRuler, Matrix-Game 4.0) pairs executable programs or 3D proxies with conditional neural rendering; Stage 3 (Learnable Programmable Worlds, forward-looking horizon: PlayGen2, MASS, UniState, PointWorld, PRIO, RealSimLoop) combines shared explicit 3D/4D or entity state with learned dynamics and online calibration.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3 class="faq-q">How should Programmable and Code World Models be evaluated?</h3>
+              <p class="faq-a">
+                Sec 7 audits benchmarks across three evidence channels—Observation Frames (o<sub>t</sub>), Direct Runtime, Edit, and Writeback Checks (s<sub>t</sub>, F<sub>k</sub>, Γ, M), and Closed-Loop Policy and External Trials (π)—catalogued under facets B1–B4, paired with a layer-level fault-attribution rule and a 6-item minimal cross-stage reporting protocol.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3 class="faq-q">Where can I download the full 476+ paper dataset, BibTeX, and LLM-ready summary?</h3>
+              <p class="faq-a">
+                All curated records are openly available on <a href="https://github.com/FreedomIntelligence/Awesome-Code-World-Model" target="_blank" rel="noopener noreferrer">GitHub</a>, including structured JSON (<a href="https://raw.githubusercontent.com/FreedomIntelligence/Awesome-Code-World-Model/main/data/papers.json" target="_blank" rel="noopener noreferrer">papers.json</a>), BibTeX (<a href="https://raw.githubusercontent.com/FreedomIntelligence/Awesome-Code-World-Model/main/papers.bib" target="_blank" rel="noopener noreferrer">papers.bib</a>), the interactive <a href="./survey/">Survey &amp; Atlas</a>, and machine-readable Markdown endpoints at <a href="./llms.txt">llms.txt</a> and <a href="./llms-full.txt">llms-full.txt</a>.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
            05 / CITATION
            ================================================================= -->
       <section class="section section--rule" id="citation">
@@ -581,6 +789,8 @@
         </div>
         <div class="footer__links">
           <a href="./survey/">Survey &amp; Atlas</a>
+          <a href="./llms.txt">llms.txt</a>
+          <a href="./llms-full.txt">llms-full.txt</a>
           <a
             href="https://github.com/FreedomIntelligence/Awesome-Code-World-Model"
             target="_blank"

@@ -4,7 +4,13 @@ Allow: /
 User-agent: Googlebot
 Allow: /
 
+User-agent: Bingbot
+Allow: /
+
 User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
 Allow: /
 
 User-agent: GPTBot
@@ -16,7 +22,25 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: anthropic-ai
+Allow: /
+
 User-agent: Google-Extended
 Allow: /
 
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
 Sitemap: https://freedomintelligence.github.io/Awesome-Code-World-Model/sitemap.xml
+# LLM-ready documentation:
+# https://freedomintelligence.github.io/Awesome-Code-World-Model/llms.txt
+# https://freedomintelligence.github.io/Awesome-Code-World-Model/llms-full.txt

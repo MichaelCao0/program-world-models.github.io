@@ -369,6 +369,11 @@ def main():
         f'into survey/data.js (cutoff {papers_data["literature_cutoff"]}).'
     )
 
+    geo_script = ROOT / 'scripts/build_geo.py'
+    if geo_script.exists():
+        import subprocess
+        subprocess.run([sys.executable, str(geo_script), '--root', str(ROOT)], check=True)
+
 
 if __name__ == '__main__':
     main()

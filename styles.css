@@ -1504,3 +1504,83 @@ html[data-theme="light"] .stage-matrix thead th {
   color: rgba(10, 10, 10, 0.52);
   background: rgba(10, 10, 10, 0.025);
 }
+
+/* ==========================================================================
+   04B / KEY QUESTIONS (FAQ) — Monochrome Editorial Grid
+   ========================================================================== */
+.faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.faq-item {
+  background: #060606;
+  padding: 26px 28px;
+}
+
+.faq-q {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.faq-a {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.faq-a a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+}
+
+.faq-a a:hover {
+  text-decoration-color: #ffffff;
+}
+
+@media (max-width: 760px) {
+  .faq-list {
+    grid-template-columns: 1fr;
+  }
+  .faq-item {
+    padding: 22px 20px;
+  }
+}
+
+html[data-theme="light"] .faq-list {
+  background: rgba(10, 10, 10, 0.09);
+  border-color: rgba(10, 10, 10, 0.1);
+}
+
+html[data-theme="light"] .faq-item {
+  background: #fafafa;
+}
+
+html[data-theme="light"] .faq-q {
+  color: #0a0a0a;
+}
+
+html[data-theme="light"] .faq-a {
+  color: rgba(10, 10, 10, 0.66);
+}
+
+html[data-theme="light"] .faq-a a {
+  color: #0a0a0a;
+  text-decoration-color: rgba(10, 10, 10, 0.35);
+}
+
+html[data-theme="light"] .faq-a a:hover {
+  text-decoration-color: #0a0a0a;
+}
