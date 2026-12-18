@@ -1,33 +1,33 @@
 // Auto-generated from FreedomIntelligence/Awesome-Code-World-Model by scripts/sync_survey_data.py
 window.CWM_DATA = {
-  "updated_on": "2026-12-16",
-  "literature_cutoff": "2026-12-16",
-  "total_sources": 476,
-  "repo_organized_count": 260,
+  "updated_on": "2026-12-18",
+  "literature_cutoff": "2026-12-18",
+  "total_sources": 495,
+  "repo_organized_count": 277,
   "section_counts": {
     "worldcoder": 72,
-    "code_as_world": 85,
-    "vibeworlding": 64
+    "code_as_world": 95,
+    "vibeworlding": 67
   },
   "group_counts": {
     "gui": 26,
-    "benchmark": 87,
+    "benchmark": 91,
     "comparator": 120,
-    "survey": 22
+    "survey": 24
   },
   "part_counts": {
-    "02": 49,
-    "03": 55,
-    "04": 69,
-    "05": 82,
-    "06": 49,
-    "07": 90
+    "02": 50,
+    "03": 63,
+    "04": 77,
+    "05": 89,
+    "06": 59,
+    "07": 98
   },
   "eval_tier_counts": {
-    "B1": 24,
-    "B2": 13,
-    "B3": 35,
-    "B4": 15
+    "B1": 28,
+    "B2": 14,
+    "B3": 36,
+    "B4": 17
   },
   "survey_parts": [
     {
@@ -37,8 +37,8 @@ window.CWM_DATA = {
       "title_zh": "基础与范式演化",
       "question_en": "How do end-to-end video models, Code WMs, and emerging decoupled components relate?",
       "question_zh": "端到端视频、Code WM 与新型解耦组件如何联系？",
-      "count": 49,
-      "primary_count": 24,
+      "count": 50,
+      "primary_count": 25,
       "comparison_count": 25,
       "subsections": [
         {
@@ -57,9 +57,9 @@ window.CWM_DATA = {
           "title_zh": "从端到端视频到 Code WM 及后续方向",
           "focus_en": "Stage 1 supplies context; Stage 2 Code WMs are the focus; Stage 3 describes a target design and maturing components.",
           "focus_zh": "Stage 1 提供背景，Stage 2 Code WM 是重点，Stage 3 描述目标架构与逐渐成熟的组件。",
-          "primary_count": 12,
+          "primary_count": 13,
           "comparison_count": 6,
-          "total_count": 18
+          "total_count": 19
         },
         {
           "key": "2.3",
@@ -80,8 +80,8 @@ window.CWM_DATA = {
       "title_zh": "世界状态载体",
       "question_en": "What persists beyond the current frame, and at what granularity?",
       "question_zh": "哪些事实跨帧持久存在，以什么粒度存储？",
-      "count": 55,
-      "primary_count": 49,
+      "count": 63,
+      "primary_count": 57,
       "comparison_count": 6,
       "subsections": [
         {
@@ -90,9 +90,9 @@ window.CWM_DATA = {
           "title_zh": "符号表、包围盒与白模代理",
           "focus_en": "Compare Code WM ledgers, entity boxes, executable scenes, and the limitations of frame history.",
           "focus_zh": "比较 Code WM 的状态表、实体包围盒和可执行场景，并以帧历史作为对照。",
-          "primary_count": 22,
+          "primary_count": 29,
           "comparison_count": 0,
-          "total_count": 22
+          "total_count": 29
         },
         {
           "key": "3.2",
@@ -110,9 +110,9 @@ window.CWM_DATA = {
           "title_zh": "状态承诺粒度与视野外持久性",
           "focus_en": "Distinguish stored facts, appearance caches, off-screen retention, and continued simulation.",
           "focus_zh": "区分状态事实、外观缓存、视野外保留和持续仿真。",
-          "primary_count": 22,
+          "primary_count": 23,
           "comparison_count": 5,
-          "total_count": 27
+          "total_count": 28
         }
       ]
     },
@@ -123,8 +123,8 @@ window.CWM_DATA = {
       "title_zh": "世界动力学与控制",
       "question_en": "Who computes action consequences, and which state is authoritative?",
       "question_zh": "谁计算动作后果，冲突时采用哪个状态？",
-      "count": 69,
-      "primary_count": 55,
+      "count": 77,
+      "primary_count": 63,
       "comparison_count": 14,
       "subsections": [
         {
@@ -133,9 +133,9 @@ window.CWM_DATA = {
           "title_zh": "Code WM 中的程序与引擎执行",
           "focus_en": "Compare code acquisition, engine reuse, rule execution, and the division between agents and runtimes.",
           "focus_zh": "比较代码获取、已有引擎复用、规则执行，以及 agent 与运行时的分工。",
-          "primary_count": 34,
+          "primary_count": 41,
           "comparison_count": 5,
-          "total_count": 39
+          "total_count": 46
         },
         {
           "key": "4.2",
@@ -153,9 +153,9 @@ window.CWM_DATA = {
           "title_zh": "MLLM 控制器与分层控制",
           "focus_en": "Separate semantic instruction handling from per-step state updates.",
           "focus_zh": "区分语义指令处理与逐步状态更新。",
-          "primary_count": 12,
+          "primary_count": 13,
           "comparison_count": 2,
-          "total_count": 14
+          "total_count": 15
         },
         {
           "key": "4.4",
@@ -176,8 +176,8 @@ window.CWM_DATA = {
       "title_zh": "生成式神经渲染",
       "question_en": "How does world state constrain appearance over time?",
       "question_zh": "世界状态如何约束持续生成的外观？",
-      "count": 82,
-      "primary_count": 72,
+      "count": 89,
+      "primary_count": 79,
       "comparison_count": 10,
       "subsections": [
         {
@@ -186,9 +186,9 @@ window.CWM_DATA = {
           "title_zh": "条件接口与几何记忆",
           "focus_en": "Compare projected proxies, geometric signals, references, and coordinate-indexed appearance memory.",
           "focus_zh": "比较投影 proxy、几何信号、参考图及坐标索引的外观记忆。",
-          "primary_count": 55,
+          "primary_count": 61,
           "comparison_count": 1,
-          "total_count": 56
+          "total_count": 62
         },
         {
           "key": "5.2",
@@ -196,9 +196,9 @@ window.CWM_DATA = {
           "title_zh": "Sim-to-Real 训练与实时流式生成",
           "focus_en": "Compare data pairing, adaptation, causal sampling, latency, and memory budgets.",
           "focus_zh": "比较数据配对、适配、因果采样、时延与记忆预算。",
-          "primary_count": 23,
+          "primary_count": 25,
           "comparison_count": 5,
-          "total_count": 28
+          "total_count": 30
         },
         {
           "key": "5.3",
@@ -219,8 +219,8 @@ window.CWM_DATA = {
       "title_zh": "闭环",
       "question_en": "What can observations and live edits change in a running world?",
       "question_zh": "观察与在线编辑可以改变运行中世界的哪些部分？",
-      "count": 49,
-      "primary_count": 40,
+      "count": 59,
+      "primary_count": 50,
       "comparison_count": 9,
       "subsections": [
         {
@@ -229,9 +229,9 @@ window.CWM_DATA = {
           "title_zh": "观测反馈与回写门控",
           "focus_en": "Separate visual history, appearance memory, state writeback, and action-mediated feedback.",
           "focus_zh": "分别比较视觉历史、外观记忆、状态回写与经由动作产生的反馈。",
-          "primary_count": 15,
+          "primary_count": 20,
           "comparison_count": 2,
-          "total_count": 17
+          "total_count": 22
         },
         {
           "key": "6.2",
@@ -239,9 +239,9 @@ window.CWM_DATA = {
           "title_zh": "世界编辑与存取档一致性",
           "focus_en": "Compare edit scope, preservation of unaffected state, and serialization.",
           "focus_zh": "比较编辑范围、未受影响状态的保留和序列化。",
-          "primary_count": 18,
+          "primary_count": 21,
           "comparison_count": 2,
-          "total_count": 20
+          "total_count": 23
         },
         {
           "key": "6.3",
@@ -249,9 +249,9 @@ window.CWM_DATA = {
           "title_zh": "实时操控与双时间尺度执行",
           "focus_en": "Compare continuous execution with staged, validated semantic or rule edits.",
           "focus_zh": "比较持续执行与分阶段检查、提交的语义或规则编辑。",
-          "primary_count": 15,
+          "primary_count": 19,
           "comparison_count": 5,
-          "total_count": 20
+          "total_count": 24
         }
       ]
     },
@@ -262,8 +262,8 @@ window.CWM_DATA = {
       "title_zh": "评测与基准",
       "question_en": "Which layer does a benchmark test, under what conditions?",
       "question_zh": "基准测试哪个环节，使用什么条件和指标？",
-      "count": 90,
-      "primary_count": 88,
+      "count": 98,
+      "primary_count": 96,
       "comparison_count": 2,
       "subsections": [
         {
@@ -272,9 +272,9 @@ window.CWM_DATA = {
           "title_zh": "功能评测体系",
           "focus_en": "Use the manuscript’s current B1–B4 definitions, with target-specific metrics and protocols.",
           "focus_zh": "采用现稿 B1–B4 定义，分别记录对象、指标和实验协议。",
-          "primary_count": 84,
+          "primary_count": 92,
           "comparison_count": 2,
-          "total_count": 86
+          "total_count": 94
         },
         {
           "key": "7.2",
@@ -556,14 +556,14 @@ window.CWM_DATA = {
     },
     {
       "ym": "2026-11",
-      "total": 101,
+      "total": 103,
       "by_part": {
         "02": 18,
         "03": 22,
-        "04": 22,
+        "04": 23,
         "05": 14,
         "06": 3,
-        "07": 22
+        "07": 23
       }
     }
   ],
@@ -727,7 +727,7 @@ window.CWM_DATA = {
       "description_en": "Code keeps persistent state and rules over a whitebox/proxy world; a generative renderer supplies appearance.",
       "title_zh": "Code-as-World-type · 白模世界 + 生成式渲染",
       "description_zh": "代码维护白模/proxy 世界的持久状态与规则，由生成式渲染器补全外观。",
-      "count": 85
+      "count": 95
     },
     {
       "id": "vibeworlding",
@@ -735,10 +735,427 @@ window.CWM_DATA = {
       "description_en": "Code specifies the full 3D world (geometry, materials, layout, and optionally physics) for conventional rendering or simulation; static scenes included.",
       "title_zh": "VibeWorlding-type · agentic 3D 世界构建",
       "description_zh": "代码写出完整 3D 世界（几何、材质、布局，可含物理），由常规渲染器或仿真器执行；包含静态场景。",
-      "count": 64
+      "count": 67
     }
   ],
   "papers": [
+    {
+      "id": "2612.26709",
+      "citation_key": "cwm_2612_26709",
+      "title": "AuraWorld: An Agent Harness for Self-Evolving Code to World",
+      "alias": "AuraWorld",
+      "authors": [
+        "Yaqi Zhao",
+        "Zeyue Tian",
+        "Lin Wang",
+        "Mingzhe Zheng",
+        "Mengtian Li",
+        "Weijia Chen",
+        "Ziyu Wan",
+        "Qifeng Chen",
+        "Hongyu Liu"
+      ],
+      "year": 2026,
+      "date_sort": "2026-12-16",
+      "date_display": "2026-12-16",
+      "source_url": "https://arxiv.org/abs/2612.26709",
+      "arxiv_id": "2612.26709",
+      "doi": null,
+      "source_type": "paper",
+      "section": "code_as_world",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "core",
+      "code_roles": [
+        "transition",
+        "observation"
+      ],
+      "tags": [
+        "code-to-world",
+        "self-evolving",
+        "agent-harness",
+        "world-adapter",
+        "proxy-video"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Agent harness for self-evolving code-to-world models: starting from a single reference image, coding agents author an executable world with validated task proxies and iteratively train a lightweight world-specific video diffusion adapter by reviewing and repairing generated proxy-video pairs.",
+      "summary_zh": "面向自演化代码世界模型的智能体框架（AuraWorld）：从单张参考图出发，编码智能体构建带验证任务代理的可执行世界，并在多轮迭代中审查修复 proxy-video 对以持续微调世界专属视频扩散渲染适配器。",
+      "evidence_notes": "Consistently outperforms existing code-driven and interactive video world models in control fidelity, world consistency, and overall visual quality.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "05",
+        "06"
+      ],
+      "repo_subsecs": [
+        "5.2",
+        "6.1",
+        "6.3"
+      ],
+      "repo_roles": {
+        "05": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "05",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2612_26709,\n  title = {{AuraWorld: An Agent Harness for Self-Evolving Code to World}},\n  author = {Yaqi Zhao and Zeyue Tian and Lin Wang and Mingzhe Zheng and Mengtian Li and Weijia Chen and Ziyu Wan and Qifeng Chen and Hongyu Liu},\n  year = {2026},\n  eprint = {2612.26709},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.26709},\n}"
+    },
+    {
+      "id": "2612.25847",
+      "citation_key": "cwm_2612_25847",
+      "title": "3DSceneBench: Can Coding Agents Build Functional and Versatile 3D Worlds?",
+      "alias": "3DSceneBench",
+      "authors": [
+        "Yani Zhang",
+        "Xinyu Wang",
+        "Hanwei Wu",
+        "Jindu Wang",
+        "Evan Sun",
+        "Wenkai Li",
+        "Siyuan Luo",
+        "Xinyuan Fu",
+        "Zonglin Di",
+        "Yiyou Sun",
+        "Yi Zhu"
+      ],
+      "year": 2026,
+      "date_sort": "2026-12-16",
+      "date_display": "2026-12-16",
+      "source_url": "https://arxiv.org/abs/2612.25847",
+      "arxiv_id": "2612.25847",
+      "doi": null,
+      "source_type": "paper",
+      "section": null,
+      "unassigned_group": "benchmark",
+      "benchmark_target": "vibeworlding",
+      "eval_tier": "B1",
+      "scope": "benchmark",
+      "code_roles": [],
+      "tags": [
+        "benchmark",
+        "3d-world",
+        "coding-agent",
+        "functional-evaluation",
+        "interactive-scene"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Benchmarks whether coding agents can build one functional, versatile 3D simulated world supporting multiple activities without rebuilding: 49 whole-room scenes, 14,219 objects, 471 public tasks, and 36,871 hidden interaction tests checked against human-verified reference worlds.",
+      "summary_zh": "评测编码智能体能否构建单一可支撑多类活动的功能性 3D 仿真世界：涵盖 49 个整屋场景、14,219 个物体、471 项公开任务与 36,871 项隐藏交互测试，对比人工验证参考世界检验执行结果。",
+      "evidence_notes": "Across 10 models, top performers score 79.3 on appearance and 62.1 on geometry but only 42.1 on functionality, completing ~25% of tasks in full.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2612_25847,\n  title = {{3DSceneBench: Can Coding Agents Build Functional and Versatile 3D Worlds?}},\n  author = {Yani Zhang and Xinyu Wang and Hanwei Wu and Jindu Wang and Evan Sun and Wenkai Li and Siyuan Luo and Xinyuan Fu and Zonglin Di and Yiyou Sun and Yi Zhu},\n  year = {2026},\n  eprint = {2612.25847},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.25847},\n}"
+    },
+    {
+      "id": "2612.25832",
+      "citation_key": "cwm_2612_25832",
+      "title": "WorldMax: Agentic Long Video Generation from a Code World",
+      "alias": "WorldMax",
+      "authors": [
+        "Renhua Ding",
+        "Jingwen Zhang",
+        "Xiao Yang",
+        "Kun He",
+        "Zhengwei Fang",
+        "Kang Zhao"
+      ],
+      "year": 2026,
+      "date_sort": "2026-12-16",
+      "date_display": "2026-12-16",
+      "source_url": "https://arxiv.org/abs/2612.25832",
+      "arxiv_id": "2612.25832",
+      "doi": null,
+      "source_type": "paper",
+      "section": "code_as_world",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "core",
+      "code_roles": [
+        "transition",
+        "observation"
+      ],
+      "tags": [
+        "code-world",
+        "long-video",
+        "multi-agent",
+        "proxy-video",
+        "shot-scheduling"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Multi-agent long-form video generation framework backed by a persistent executable code world: divides conditioning into coarse proxy video (geometry/kinematics), reference images (static appearance), and text (semantics), and deterministically derives parallel vs. sequential shot dependencies from 3D foreground overlap.",
+      "summary_zh": "基于持久可执行代码世界的多智能体长视频生成框架（WorldMax）：将条件划分为粗 proxy 视频（几何/运动）、参考图（静态外观）与文本（语义）三通道，并依据 3D 前景重叠确定性推导镜头并行/串行依赖。",
+      "evidence_notes": "Outperforms existing multi-shot pipelines on ViMax-Bench in long-horizon consistency, scheduling efficiency, and video quality.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "05",
+        "06"
+      ],
+      "repo_subsecs": [
+        "3.1",
+        "5.1",
+        "6.3"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "05": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2612_25832,\n  title = {{WorldMax: Agentic Long Video Generation from a Code World}},\n  author = {Renhua Ding and Jingwen Zhang and Xiao Yang and Kun He and Zhengwei Fang and Kang Zhao},\n  year = {2026},\n  eprint = {2612.25832},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.25832},\n}"
+    },
+    {
+      "id": "2612.25288",
+      "citation_key": "cwm_2612_25288",
+      "title": "Agentic Programming of Articulated Motion for Video Authoring and Editing",
+      "alias": "Agentic Articulated Motion",
+      "authors": [
+        "Maxwell Jones",
+        "Ashley Hu",
+        "Ruslan Salakhutdinov",
+        "Jun-Yan Zhu",
+        "Fabian Caba Heilbron",
+        "Josef Sivic",
+        "Cusuh Ham",
+        "Bryan Russell"
+      ],
+      "year": 2026,
+      "date_sort": "2026-12-15",
+      "date_display": "2026-12-15",
+      "source_url": "https://arxiv.org/abs/2612.25288",
+      "arxiv_id": "2612.25288",
+      "doi": null,
+      "source_type": "paper",
+      "section": "code_as_world",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "eval_tier": "B2",
+      "scope": "core",
+      "code_roles": [
+        "transition",
+        "observation"
+      ],
+      "tags": [
+        "articulated-motion",
+        "3d-program",
+        "video-editing",
+        "coding-agent",
+        "benchmark"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Represents scene layout and articulated actor motion as an executable 3D program authored by a vision-tool-aided LLM agent and retained across localized edits before neural video rendering; introduces the ComplexMotionIndoors benchmark.",
+      "summary_zh": "由视觉工具辅助的 LLM 智能体将场景布局与铰接角色动作编写为可持久保留的 3D 可执行程序并驱动视频渲染，后续局部编辑直接修改同一程序重渲；附 ComplexMotionIndoors 基准。",
+      "evidence_notes": "In user studies on ComplexMotionIndoors, raises generation prompt following from 81.9% to 91.5% and localized edit success from 21.0% to 78.1%.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "04",
+        "05",
+        "06",
+        "07"
+      ],
+      "repo_subsecs": [
+        "4.1",
+        "5.1",
+        "6.2",
+        "7.1"
+      ],
+      "repo_roles": {
+        "04": "primary",
+        "05": "primary",
+        "06": "primary",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2612_25288,\n  title = {{Agentic Programming of Articulated Motion for Video Authoring and Editing}},\n  author = {Maxwell Jones and Ashley Hu and Ruslan Salakhutdinov and Jun-Yan Zhu and Fabian Caba Heilbron and Josef Sivic and Cusuh Ham and Bryan Russell},\n  year = {2026},\n  eprint = {2612.25288},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.25288},\n}"
+    },
+    {
+      "id": "2612.24569",
+      "citation_key": "cwm_2612_24569",
+      "title": "Design2Real: Programmable Indoor Walkthrough Video Generation from Floor Plans",
+      "alias": "Design2Real",
+      "authors": [
+        "Chenxi Song",
+        "YuJie Yan",
+        "Jiuyun Zhang",
+        "Zirui Li",
+        "Minghui Hu",
+        "Chi Zhang"
+      ],
+      "year": 2026,
+      "date_sort": "2026-12-15",
+      "date_display": "2026-12-15",
+      "source_url": "https://arxiv.org/abs/2612.24569",
+      "arxiv_id": "2612.24569",
+      "doi": null,
+      "source_type": "paper",
+      "section": "code_as_world",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "core",
+      "code_roles": [
+        "transition",
+        "observation"
+      ],
+      "tags": [
+        "programmable-world",
+        "floor-plan",
+        "3d-scene-program",
+        "revisit-memory",
+        "proxy-video"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Couples a coding agent with a reference-to-video model around a verified editable 3D scene program compiled from 2D floor plans into Depth-UV-Front (DUVF) proxy videos, paired with region-routed reference conditioning and persistent 3D-ID object revisit memory.",
+      "summary_zh": "将编码智能体与参考视频模型围绕可验证可编辑 3D 场景程序耦合：把平面图编译为 Depth-UV-Front（DUVF）proxy 视频，配合区域路由参考条件与按持久 3D ID 缓存的对象级回访记忆。",
+      "evidence_notes": "Cuts camera pose errors by 42%–46% and doubles 3D layout mIoU (0.400 vs. 0.199) over LIFT across real indoor captures and 36 floor-plan designs.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "05",
+        "06"
+      ],
+      "repo_subsecs": [
+        "3.1",
+        "5.1",
+        "6.2"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "05": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2612_24569,\n  title = {{Design2Real: Programmable Indoor Walkthrough Video Generation from Floor Plans}},\n  author = {Chenxi Song and YuJie Yan and Jiuyun Zhang and Zirui Li and Minghui Hu and Chi Zhang},\n  year = {2026},\n  eprint = {2612.24569},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.24569},\n}"
+    },
+    {
+      "id": "2612.24488",
+      "citation_key": "cwm_2612_24488",
+      "title": "Film World Model: Films as Observations of Executable Worlds",
+      "alias": "Film World Model",
+      "authors": [
+        "Jialong Zuo",
+        "Haotong Zuo",
+        "Yongtai Deng",
+        "Akide Liu",
+        "Ziyun Dai",
+        "Chen Li",
+        "Yujie Wei",
+        "Quanhao Li",
+        "Yuchen Zhong",
+        "Jiyuan Xia",
+        "Nong Sang",
+        "Chenwei Xie",
+        "Chaojie Mao",
+        "Xiang Wang",
+        "Shiwei Zhang",
+        "Changxin Gao"
+      ],
+      "year": 2026,
+      "date_sort": "2026-12-15",
+      "date_display": "2026-12-15",
+      "source_url": "https://arxiv.org/abs/2612.24488",
+      "arxiv_id": "2612.24488",
+      "doi": null,
+      "source_type": "paper",
+      "section": "code_as_world",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "eval_tier": "B3",
+      "scope": "core",
+      "code_roles": [
+        "transition",
+        "observation"
+      ],
+      "tags": [
+        "executable-world",
+        "world-graph",
+        "3d-simulator",
+        "multi-shot",
+        "benchmark"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Reformulates novel-to-film generation as coupled world execution and camera observation: compiles a dynamic world graph of evolving entity states into a unified-timeline 3D simulator producing camera-specific proxy observations for video synthesis, alongside the six-dimension SceneWorldBench persistence benchmark.",
+      "summary_zh": "将小说到电影生成重构为“可执行世界演化 + 相机观测”：由动态世界图编译统一时间线 3D 模拟器输出各机位 proxy 观测以锚定多镜头外观生成，并提出六维世界持久性评测基准 SceneWorldBench。",
+      "evidence_notes": "Introduces SceneWorldBench probing world persistence across six dimensions in continuous multi-shot scenes from single-scene to full-novel adaptation.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "04",
+        "05",
+        "07"
+      ],
+      "repo_subsecs": [
+        "3.1",
+        "4.1",
+        "5.1",
+        "7.1"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "primary",
+        "05": "primary",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2612_24488,\n  title = {{Film World Model: Films as Observations of Executable Worlds}},\n  author = {Jialong Zuo and Haotong Zuo and Yongtai Deng and Akide Liu and Ziyun Dai and Chen Li and Yujie Wei and Quanhao Li and Yuchen Zhong and Jiyuan Xia and Nong Sang and Chenwei Xie and Chaojie Mao and Xiang Wang and Shiwei Zhang and Changxin Gao},\n  year = {2026},\n  eprint = {2612.24488},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.24488},\n}"
+    },
     {
       "id": "2612.22951",
       "citation_key": "cwm_2612_22951",
@@ -814,6 +1231,689 @@ window.CWM_DATA = {
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2612_22951,\n  title = {{Just-in-Time Worlds: An Agentic World Model That Grows Where You Go}},\n  author = {Canyu Zhao and Xunzhi Xiang and Zhu Yu and Wenbo Hu and Kunhao Liu and Hao Chen and Mingyu Liu and Weijie Wang and Hua Geng and Duochao Shi and Liyang Li and Ying Shan and Chunhua Shen},\n  year = {2026},\n  eprint = {2612.22951},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.22951},\n}"
+    },
+    {
+      "id": "2612.22564",
+      "citation_key": "cwm_2612_22564",
+      "title": "4DCodeArena: Benchmarking Coding Agents for Executable 4D World Modeling",
+      "alias": "4DCodeArena",
+      "authors": [
+        "Zheng Jiang",
+        "Dongyu Chen",
+        "Rui Zhu",
+        "Yiming Chen",
+        "Houde Qian",
+        "Chaoyang Li",
+        "He Wang",
+        "Ling Li",
+        "Bo Peng",
+        "Yuxuan Liu",
+        "Lifeng Sun"
+      ],
+      "year": 2026,
+      "date_sort": "2026-12-14",
+      "date_display": "2026-12-14",
+      "source_url": "https://arxiv.org/abs/2612.22564",
+      "arxiv_id": "2612.22564",
+      "doi": null,
+      "source_type": "paper",
+      "section": null,
+      "unassigned_group": "benchmark",
+      "benchmark_target": "vibeworlding",
+      "eval_tier": "B1",
+      "scope": "benchmark",
+      "code_roles": [],
+      "tags": [
+        "benchmark",
+        "4d-world-modeling",
+        "coding-agent",
+        "blender",
+        "atomic-checks"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Benchmarks coding agents on visually grounded executable 4D world modeling across 158 tasks (79 image-conditioned and 79 video-prefix continuations) in Blender, using a sealed verifier with 4,233 graded atomic checks separating World Construction from World Transition.",
+      "summary_zh": "面向视觉接地可执行 4D 世界建模的编码智能体评测基准（4DCodeArena）：包含 158 项 Blender 任务（79 图生 + 79 视频续写），通过 4,233 项封闭原子检查分离“世界构建”与“世界状态转移”。",
+      "evidence_notes": "Combines deterministic Blender program checks with a fixed multi-view visual judge; identifies contact-rich physical causality as the hardest dimension.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2612_22564,\n  title = {{4DCodeArena: Benchmarking Coding Agents for Executable 4D World Modeling}},\n  author = {Zheng Jiang and Dongyu Chen and Rui Zhu and Yiming Chen and Houde Qian and Chaoyang Li and He Wang and Ling Li and Bo Peng and Yuxuan Liu and Lifeng Sun},\n  year = {2026},\n  eprint = {2612.22564},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.22564},\n}"
+    },
+    {
+      "id": "2612.22396",
+      "citation_key": "cwm_2612_22396",
+      "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
+      "alias": "HiDream-A1",
+      "authors": [
+        "Hao Ai",
+        "Qi Cai",
+        "Jingwen Chen",
+        "Yang Chen",
+        "Chengmin Gao",
+        "Zijian Gong",
+        "Dong Li",
+        "Yehao Li",
+        "Chang Liu",
+        "Tao Mei",
+        "Yingwei Pan",
+        "Yi Peng",
+        "Zhaofan Qiu",
+        "Zhen Shen",
+        "Leilei Shi",
+        "Liwu Xu",
+        "Jing Wang",
+        "Shipeng Wang",
+        "Yimeng Wang",
+        "Ting Yao",
+        "Kai Yu",
+        "Yiheng Zhang",
+        "Rui Zheng"
+      ],
+      "year": 2026,
+      "date_sort": "2026-12-14",
+      "date_display": "2026-12-14",
+      "source_url": "https://arxiv.org/abs/2612.22396",
+      "arxiv_id": "2612.22396",
+      "doi": null,
+      "source_type": "paper",
+      "section": "code_as_world",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "eval_tier": "B1",
+      "scope": "core",
+      "code_roles": [
+        "transition",
+        "observation"
+      ],
+      "tags": [
+        "programmable-world",
+        "coding-agent",
+        "world-memory",
+        "counterfactual",
+        "benchmark"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Introduces HiDream-O1-Video and HiDream-A1; HiDream-A1 uses a coding agent to construct and modify executable environments (entity states, physical parameters, behavior rules) whose semantic rollouts guide video diffusion with entity-grounded World Memory, plus API World Bench (38 task families, 1,064 episodes).",
+      "summary_zh": "发布 HiDream-O1-Video 与可编程世界模型 HiDream-A1：后者由编码智能体构建并修改可执行环境（实体状态、物理参数与行为规则），以语义推演引导视频扩散并结合实体锚定 World Memory，同时提出覆盖 38 类 1,064 回合的 API World Bench。",
+      "evidence_notes": "API World Bench evaluates physical consistency, causal response, and counterfactual behavior across 38 task families and 1,064 episodes.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "02",
+        "04",
+        "05",
+        "06",
+        "07"
+      ],
+      "repo_subsecs": [
+        "2.2",
+        "4.1",
+        "5.1",
+        "6.2",
+        "7.1"
+      ],
+      "repo_roles": {
+        "02": "primary",
+        "04": "primary",
+        "05": "primary",
+        "06": "primary",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "02",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2612_22396,\n  title = {{HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds}},\n  author = {Hao Ai and Qi Cai and Jingwen Chen and Yang Chen and Chengmin Gao and Zijian Gong and Dong Li and Yehao Li and Chang Liu and Tao Mei and Yingwei Pan and Yi Peng and Zhaofan Qiu and Zhen Shen and Leilei Shi and Liwu Xu and Jing Wang and Shipeng Wang and Yimeng Wang and Ting Yao and Kai Yu and Yiheng Zhang and Rui Zheng},\n  year = {2026},\n  eprint = {2612.22396},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.22396},\n}"
+    },
+    {
+      "id": "2612.20739",
+      "citation_key": "cwm_2612_20739",
+      "title": "EvolveWM: Sustaining Continuous World State Evolution in World Models",
+      "alias": "EvolveWM",
+      "authors": [
+        "Junjie Yang",
+        "Yixuan Ding",
+        "Ruijie Quan",
+        "Yi Yang"
+      ],
+      "year": 2026,
+      "date_sort": "2026-12-13",
+      "date_display": "2026-12-13",
+      "source_url": "https://arxiv.org/abs/2612.20739",
+      "arxiv_id": "2612.20739",
+      "doi": null,
+      "source_type": "paper",
+      "section": "code_as_world",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "core",
+      "code_roles": [
+        "transition",
+        "observation"
+      ],
+      "tags": [
+        "off-screen-evolution",
+        "executable-world-program",
+        "frozen-renderer",
+        "dual-verifier"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Separates explicit world state evolution from visual generation via an executable world program that advances entity states with world time even during observation interruptions, bridging evolved states as proxy conditions to a frozen video generator with a dual-level program/observation verifier.",
+      "summary_zh": "显式分离世界状态演化与视觉生成：通过可执行世界程序在观测中断期间仍按世界时间持续推进状态，经状态-外观 proxy 桥接冻结视频生成器，并由程序/观测双层验证器反馈修正。",
+      "evidence_notes": "Demonstrates consistent gains in continuous state evolution across observation interruptions over multiple frozen video backbones without architectural changes.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "04",
+        "06"
+      ],
+      "repo_subsecs": [
+        "3.3",
+        "4.1",
+        "6.1"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2612_20739,\n  title = {{EvolveWM: Sustaining Continuous World State Evolution in World Models}},\n  author = {Junjie Yang and Yixuan Ding and Ruijie Quan and Yi Yang},\n  year = {2026},\n  eprint = {2612.20739},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.20739},\n}"
+    },
+    {
+      "id": "2612.19738",
+      "citation_key": "cwm_2612_19738",
+      "title": "CAESR-Bench: Benchmarking Coding Agents for Executable Scene Replication",
+      "alias": "CAESR-Bench",
+      "authors": [
+        "Lin Zhang",
+        "Zhuoming Liu",
+        "Zhuoran Yu",
+        "Yue Fan",
+        "Xinyi Wang",
+        "Bangzheng Li",
+        "Zefan Cai",
+        "Yixuan Ren",
+        "Zhenggang Tang",
+        "Yin Li"
+      ],
+      "year": 2026,
+      "date_sort": "2026-12-12",
+      "date_display": "2026-12-12",
+      "source_url": "https://arxiv.org/abs/2612.19738",
+      "arxiv_id": "2612.19738",
+      "doi": null,
+      "source_type": "paper",
+      "section": null,
+      "unassigned_group": "benchmark",
+      "benchmark_target": "vibeworlding",
+      "eval_tier": "B1",
+      "scope": "benchmark",
+      "code_roles": [],
+      "tags": [
+        "benchmark",
+        "scene-replication",
+        "coding-agent",
+        "executable-testing",
+        "control"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Benchmarks coding agents on building executable digital scene replicas across four axes—Reconstruction, Simulation, Control, and Diagnosis—spanning 60 tasks across 15 domains using deterministic executable quantitative tests without LLM judges.",
+      "summary_zh": "评测编码智能体构建目标场景可执行数字副本的能力（CAESR-Bench）：覆盖 15 领域 60 项任务，不依赖主观/LLM 裁判，纯以可执行定量测试分测重建、仿真、控制与诊断四大维度。",
+      "evidence_notes": "Evaluates 11 coding-agent systems over 1,320 one-hour runs; best average scores reach 76.36/57.52/65.90/72.05 vs. lowest 39.16/14.99/2.89/17.81.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2612_19738,\n  title = {{CAESR-Bench: Benchmarking Coding Agents for Executable Scene Replication}},\n  author = {Lin Zhang and Zhuoming Liu and Zhuoran Yu and Yue Fan and Xinyi Wang and Bangzheng Li and Zefan Cai and Yixuan Ren and Zhenggang Tang and Yin Li},\n  year = {2026},\n  eprint = {2612.19738},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.19738},\n}"
+    },
+    {
+      "id": "2612.17181",
+      "citation_key": "cwm_2612_17181",
+      "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+      "alias": "3D Coding Survey",
+      "authors": [
+        "Junwei He",
+        "Hongbo Ma",
+        "Qinfeng Xiao",
+        "Jiakui Hu",
+        "Heyuan Li",
+        "Xiangchen Yin",
+        "Meng Luo",
+        "Runyi Yang",
+        "Liaoyuan Fan",
+        "Yapeng Mi",
+        "Song Wang",
+        "Yanjun Zhao",
+        "Yuanhao Su",
+        "Xiao Cui",
+        "Jie Huang",
+        "Zhe Cao",
+        "Dubing Chen",
+        "Sibo Wang",
+        "Shuangkang Fang",
+        "Guanting Dong",
+        "Guanyu Jiang",
+        "Rui Huang",
+        "Yiwu Zhong",
+        "Yanye Lu",
+        "Xiaoguang Han",
+        "Chenfanfu Jiang",
+        "Hao Zhang",
+        "Peter Wonka",
+        "Yizhou Yu",
+        "Houqiang Li",
+        "Ping Luo",
+        "Marc Pollefeys",
+        "Luc Van Gool"
+      ],
+      "year": 2026,
+      "date_sort": "2026-12-10",
+      "date_display": "2026-12-10",
+      "source_url": "https://arxiv.org/abs/2612.17181",
+      "arxiv_id": "2612.17181",
+      "doi": null,
+      "source_type": "paper",
+      "section": null,
+      "unassigned_group": "survey",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "survey",
+      "code_roles": [
+        "transition",
+        "observation"
+      ],
+      "tags": [
+        "survey",
+        "3d-coding",
+        "procedural-geometry",
+        "counterfactual-evaluation",
+        "code-world-model"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Comprehensive survey of 3D coding spanning sketches, parametric CAD, procedural geometry, shaders, articulated physics, interactive scenes, and world-state transitions, cataloging 50 corpora and 71 benchmarks with a counterfactual edit-preservation protocol.",
+      "summary_zh": "系统综述广义 3D 编程（草图、参数化 CAD、程序化几何、Shader、铰接物理、交互场景与世界状态转移），梳理 50 个数据集与 71 个基准，并提出检验编辑后设计意图保持性的反事实评测协议。",
+      "evidence_notes": "Concurrent related survey covering general 3D/4D program synthesis; complements our architectural focus on state-dynamics-rendering-writeback contracts in interactive world models.",
+      "comparison_en": "Surveys general 3D coding across CAD, procedural assets, shaders, animation scripts, and 3D/4D code generation benchmarks. Our survey focuses specifically on interactive visual world engines—dissecting persistent state substrates, authoritative execution, conditional neural rendering, guarded observation writeback, and cross-stage Stage 1–3 evaluation.",
+      "comparison_zh": "该综述覆盖 CAD、程序化资产、Shader 与 3D/4D 编程基准等广义 3D 编码领域；本综述聚焦交互式视觉世界引擎，深入剖析持久状态载体、权威执行、条件神经渲染、门控观测回写与 Stage 1–3 跨阶段评测。",
+      "related_ids": [],
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "02",
+      "stage": "Survey",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2612_17181,\n  title = {{3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications}},\n  author = {Junwei He and Hongbo Ma and Qinfeng Xiao and Jiakui Hu and Heyuan Li and Xiangchen Yin and Meng Luo and Runyi Yang and Liaoyuan Fan and Yapeng Mi and Song Wang and Yanjun Zhao and Yuanhao Su and Xiao Cui and Jie Huang and Zhe Cao and Dubing Chen and Sibo Wang and Shuangkang Fang and Guanting Dong and Guanyu Jiang and Rui Huang and Yiwu Zhong and Yanye Lu and Xiaoguang Han and Chenfanfu Jiang and Hao Zhang and Peter Wonka and Yizhou Yu and Houqiang Li and Ping Luo and Marc Pollefeys and Luc Van Gool},\n  year = {2026},\n  eprint = {2612.17181},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.17181},\n}"
+    },
+    {
+      "id": "2612.17071",
+      "citation_key": "cwm_2612_17071",
+      "title": "DriveVerse: Agentic Driving World Modeling for Generation, Simulation and Evaluation",
+      "alias": "DriveVerse",
+      "authors": [
+        "Tianyi Yang",
+        "Chenjin Wang",
+        "Zexuan Wen",
+        "Tiangang Luo",
+        "Tianle Chen",
+        "Zihan Zhou",
+        "Jun Gao",
+        "Wenzheng Chen"
+      ],
+      "year": 2026,
+      "date_sort": "2026-12-10",
+      "date_display": "2026-12-10",
+      "source_url": "https://arxiv.org/abs/2612.17071",
+      "arxiv_id": "2612.17071",
+      "doi": null,
+      "source_type": "paper",
+      "section": "code_as_world",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "eval_tier": "B4",
+      "scope": "core",
+      "code_roles": [
+        "transition",
+        "observation"
+      ],
+      "tags": [
+        "driving-world-model",
+        "agentic-simulation",
+        "traffic-execution",
+        "closed-loop",
+        "benchmark"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Agentic driving world model coupling VLM subagents, a traffic execution layer, and a controllable multi-view video generator inside an inner closed-loop interaction cycle and an outer experience-guided scenario-refinement loop; introduces the 90-scenario Waymo-grounded DriveVerse Benchmark.",
+      "summary_zh": "面向自动驾驶的智能体世界模型（DriveVerse）：在共享 harness 中集成 VLM 子智能体、交通执行层与可控多视角视频生成器，结合内层闭环交互与外层经验引导精修，并发布 90 个 Waymo 冲突场景的 DriveVerse Benchmark。",
+      "evidence_notes": "Across 720 closed-loop rollouts on 90 Waymo-grounded compound-conflict scenarios, eight driving-policy configurations achieve only 20%–50% success.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "04",
+        "06",
+        "07"
+      ],
+      "repo_subsecs": [
+        "4.3",
+        "6.3",
+        "7.1"
+      ],
+      "repo_roles": {
+        "04": "primary",
+        "06": "primary",
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2612_17071,\n  title = {{DriveVerse: Agentic Driving World Modeling for Generation, Simulation and Evaluation}},\n  author = {Tianyi Yang and Chenjin Wang and Zexuan Wen and Tiangang Luo and Tianle Chen and Zihan Zhou and Jun Gao and Wenzheng Chen},\n  year = {2026},\n  eprint = {2612.17071},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.17071},\n}"
+    },
+    {
+      "id": "2612.16144",
+      "citation_key": "cwm_2612_16144",
+      "title": "Film2World: Reconstructing Worlds from Edited Films through Semantic and Geometric Reasoning",
+      "alias": "Film2World",
+      "authors": [
+        "Yijiang Liu",
+        "Jie Fan",
+        "Takehiko Nagakura"
+      ],
+      "year": 2026,
+      "date_sort": "2026-12-10",
+      "date_display": "2026-12-10",
+      "source_url": "https://arxiv.org/abs/2612.16144",
+      "arxiv_id": "2612.16144",
+      "doi": null,
+      "source_type": "paper",
+      "section": "vibeworlding",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "core",
+      "code_roles": [
+        "observation"
+      ],
+      "tags": [
+        "programmable-world",
+        "film-reconstruction",
+        "vlm-refinement",
+        "multi-shot-geometry"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Reconstructs a shared 3D world of scene geometry, human motion, and cameras from edited multi-shot films by pairing a VLM-authored programmable world with object-identity and setting-direction geometric constraints, point-cloud alignment, and video inpainting.",
+      "summary_zh": "将语义世界建模与几何重建耦合以从剪辑跳切电影中恢复共享 3D 世界：VLM 通过渲染对比构建初始可编程世界，再结合跨镜头对象身份与场景方向约束及点云/视频补全迭代精修。",
+      "evidence_notes": "Restricts subsequent VLM refinement to unconstrained camera degrees of freedom to preserve measured intra-group geometric relations.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "06"
+      ],
+      "repo_subsecs": [
+        "3.1",
+        "6.1"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2612_16144,\n  title = {{Film2World: Reconstructing Worlds from Edited Films through Semantic and Geometric Reasoning}},\n  author = {Yijiang Liu and Jie Fan and Takehiko Nagakura},\n  year = {2026},\n  eprint = {2612.16144},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.16144},\n}"
+    },
+    {
+      "id": "2612.13678",
+      "citation_key": "cwm_2612_13678",
+      "title": "Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation",
+      "alias": "Program2Video",
+      "authors": [
+        "Niladri Shekhar Dutt",
+        "Hyeonho Jeong",
+        "Niloy J. Mitra",
+        "Jakub Fiser"
+      ],
+      "year": 2026,
+      "date_sort": "2026-12-08",
+      "date_display": "2026-12-08",
+      "source_url": "https://arxiv.org/abs/2612.13678",
+      "arxiv_id": "2612.13678",
+      "doi": null,
+      "source_type": "paper",
+      "section": "code_as_world",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "core",
+      "code_roles": [
+        "transition",
+        "observation"
+      ],
+      "tags": [
+        "visual-dsl",
+        "control-video",
+        "video-diffusion",
+        "editable-program",
+        "lora"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Controls video generation using compact visual programs in a domain-specific language (DSL) compiled and rasterized into previewable, editable control videos encoding identity, location, motion, timing, stacking order, and camera movement for a LoRA-adapted video diffusion transformer.",
+      "summary_zh": "用紧凑视觉 DSL 程序统一编码实体身份、位置、运动、时序、叠层与相机运动，经确定性编译栅格化为可预览可编辑控制视频以驱动 LoRA 微调的视频扩散模型。",
+      "evidence_notes": "Trained solely on motion graphics yet generalizes to realistic videos and editing, lifting Wan 2.2 by +12 points on Physics-IQ Verified.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "05"
+      ],
+      "repo_subsecs": [
+        "3.1",
+        "5.1",
+        "5.2"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "05": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2612_13678,\n  title = {{Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation}},\n  author = {Niladri Shekhar Dutt and Hyeonho Jeong and Niloy J. Mitra and Jakub Fiser},\n  year = {2026},\n  eprint = {2612.13678},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.13678},\n}"
+    },
+    {
+      "id": "2612.13621",
+      "citation_key": "cwm_2612_13621",
+      "title": "SimNet++: From Real Captures to Physically Interactive Worlds",
+      "alias": "SimNet++",
+      "authors": [
+        "Quan Meng",
+        "Snehal Jauhri",
+        "Angela Dai"
+      ],
+      "year": 2026,
+      "date_sort": "2026-12-08",
+      "date_display": "2026-12-08",
+      "source_url": "https://arxiv.org/abs/2612.13621",
+      "arxiv_id": "2612.13621",
+      "doi": null,
+      "source_type": "paper",
+      "section": "vibeworlding",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "core",
+      "code_roles": [
+        "transition",
+        "observation"
+      ],
+      "tags": [
+        "scene-program",
+        "articulation",
+        "digital-twin",
+        "real-to-sim",
+        "physical-refinement"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Reconstructs all 1,006 ScanNet++ real-world multi-view captures into physically interactive editable part-based scene programs (objects, parts, joints, physical properties) via orchestrated MLLM agents with part-aware geometric alignment and observation-grounded physical refinement.",
+      "summary_zh": "由协同 MLLM 智能体将全部 1,006 个 ScanNet++ 真实多视角扫描重建为可编辑的部件级场景程序（物体、部件、关节与物理属性），并结合部件几何对齐与观测引导的物理精修消除穿模与不稳定。",
+      "evidence_notes": "Covers all 1,006 ScanNet++ scenes with instance, part, articulation, material, and physical property annotations.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "04",
+        "06"
+      ],
+      "repo_subsecs": [
+        "3.1",
+        "4.1",
+        "6.1"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2612_13621,\n  title = {{SimNet++: From Real Captures to Physically Interactive Worlds}},\n  author = {Quan Meng and Snehal Jauhri and Angela Dai},\n  year = {2026},\n  eprint = {2612.13621},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.13621},\n}"
+    },
+    {
+      "id": "2612.11499",
+      "citation_key": "cwm_2612_11499",
+      "title": "HoloCode: A Code-Centric Multi-Agent Framework for Image-to-3D Scene Generation",
+      "alias": "HoloCode",
+      "authors": [
+        "Hanlin Chen",
+        "Chung-Ching Lin",
+        "Yuyang Zhao",
+        "Dongyue Lu",
+        "Zhengyuan Yang",
+        "Xiaofei Wang",
+        "Kevin Lin",
+        "Zhendong Wang",
+        "Yu Yang",
+        "Lijuan Wang"
+      ],
+      "year": 2026,
+      "date_sort": "2026-12-07",
+      "date_display": "2026-12-07",
+      "source_url": "https://arxiv.org/abs/2612.11499",
+      "arxiv_id": "2612.11499",
+      "doi": null,
+      "source_type": "paper",
+      "section": "vibeworlding",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "core",
+      "code_roles": [
+        "observation"
+      ],
+      "tags": [
+        "blender-python",
+        "image-to-3d",
+        "multi-agent",
+        "grpo",
+        "editable-scene"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Code-centric multi-agent image-to-3D scene generation framework where Arranger, Modeler, and Refiner agents predict and visually refine executable Blender Python layout code with object identities and 3D transforms, optimized via GRPO rewards for executability and spatial alignment.",
+      "summary_zh": "以代码为中心的多智能体单图生成 3D 场景框架（HoloCode）：Arranger/Modeler/Refiner 智能体生成并基于视觉反馈精修带物体身份与 3D 变换的可执行 Blender Python 布局代码，并以可执行性与空间对齐 GRPO 奖励优化。",
+      "evidence_notes": "Trained on Blender Python datasets built from SAGE and 3D-FRONT with GRPO executability and spatial-alignment rewards.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "03",
+        "04"
+      ],
+      "repo_subsecs": [
+        "3.1",
+        "4.1"
+      ],
+      "repo_roles": {
+        "03": "primary",
+        "04": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "03",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2612_11499,\n  title = {{HoloCode: A Code-Centric Multi-Agent Framework for Image-to-3D Scene Generation}},\n  author = {Hanlin Chen and Chung-Ching Lin and Yuyang Zhao and Dongyue Lu and Zhengyuan Yang and Xiaofei Wang and Kevin Lin and Zhendong Wang and Yu Yang and Lijuan Wang},\n  year = {2026},\n  eprint = {2612.11499},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.11499},\n}"
     },
     {
       "id": "2612.11222",
@@ -1002,6 +2102,80 @@ window.CWM_DATA = {
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_2612_10326,\n  title = {{From Editable Task Rules to Robot Videos: A Spatiotemporal Code World Model}},\n  author = {Zezhi Liu and Hongjin Chen and Jingwen Sun and Shaojie Ren and Peiyan Tu and Chen Gao and Xin Jin and Zhibo Chen},\n  year = {2026},\n  eprint = {2612.10326},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.10326},\n}"
+    },
+    {
+      "id": "2612.11844",
+      "citation_key": "cwm_2612_11844",
+      "title": "Coding2Anything: Code as an Interface for Generation",
+      "alias": "Coding2Anything",
+      "authors": [
+        "Ke Wang",
+        "Jingtong Tan",
+        "Chengyu Shen",
+        "Zhen Hao Wong",
+        "Runming He",
+        "Haoyuan Liang",
+        "Xi Chen",
+        "Dave Christian Thio",
+        "Yunpu Xu",
+        "Guowen Li",
+        "Qiuyan Sun",
+        "Zhen Huang",
+        "Yizhi Gao",
+        "Yukang Huo",
+        "Fanyu Lin",
+        "Xinyu Liu",
+        "Bohan Zeng",
+        "Zhou Liu",
+        "Hongcheng Gao",
+        "Shipeng Luo",
+        "Guanting Dong",
+        "Gangtao Xin",
+        "Chong Chen",
+        "Zhenyu Liu",
+        "Wentao Zhang"
+      ],
+      "year": 2026,
+      "date_sort": "2026-12-06",
+      "date_display": "2026-12-06",
+      "source_url": "https://arxiv.org/abs/2612.11844",
+      "arxiv_id": "2612.11844",
+      "doi": null,
+      "source_type": "paper",
+      "section": null,
+      "unassigned_group": "survey",
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "survey",
+      "code_roles": [
+        "transition",
+        "observation"
+      ],
+      "tags": [
+        "survey",
+        "coding-agent",
+        "code-interface",
+        "generative-control",
+        "evaluation"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Reviews the Coding2Anything paradigm across seven domains—including media production, interactive world building, and physical control—analyzing what generated code controls, how execution differs from task completion, and whether requirements persist across revisions.",
+      "summary_zh": "跨媒体制作、交互世界构建与物理控制等七大领域综述“代码作为生成与控制接口（Coding2Anything）”范式，分析生成代码控制对象、执行成功与任务完成的差异以及跨修订的需求保持性。",
+      "evidence_notes": "Concurrent cross-domain survey on code-as-interface generation; our survey specializes in interactive programmable world models and their execution-rendering-writeback loop.",
+      "comparison_en": "Reviews code as a general generative/control interface across seven creative and physical domains. Our survey concentrates on interactive world models, formalizing the two-timescale operational contract (state, dynamics, neural rendering, and guarded writeback) and layer-level fault attribution.",
+      "comparison_zh": "该综述跨七大领域讨论“代码作为生成与控制接口”的通用范式；本综述聚焦交互式世界模型，形式化双时间尺度操作契约（状态、动力学、神经渲染与门控回写）及层间故障归因评测。",
+      "related_ids": [],
+      "repo_secs": [],
+      "repo_subsecs": [],
+      "repo_roles": {},
+      "in_repo_parts": false,
+      "primary_part": "02",
+      "stage": "Survey",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2612_11844,\n  title = {{Coding2Anything: Code as an Interface for Generation}},\n  author = {Ke Wang and Jingtong Tan and Chengyu Shen and Zhen Hao Wong and Runming He and Haoyuan Liang and Xi Chen and Dave Christian Thio and Yunpu Xu and Guowen Li and Qiuyan Sun and Zhen Huang and Yizhi Gao and Yukang Huo and Fanyu Lin and Xinyu Liu and Bohan Zeng and Zhou Liu and Hongcheng Gao and Shipeng Luo and Guanting Dong and Gangtao Xin and Chong Chen and Zhenyu Liu and Wentao Zhang},\n  year = {2026},\n  eprint = {2612.11844},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.11844},\n}"
     },
     {
       "id": "2612.07890",
@@ -2660,6 +3834,63 @@ window.CWM_DATA = {
       "bibtex": "@misc{cwm_2612_01144,\n  title = {{FastCWM: Streaming Code World Models That Learn from Their Own Renders}},\n  author = {Hao Wu and Fan Zhang and Yuqi Li and Yizhou Zhao and Yingli Tian and Linsey Pang and Prakhar Mehrotra and Qingsong Wen and Ming-Hsuan Yang},\n  year = {2026},\n  eprint = {2612.01144},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.01144},\n}"
     },
     {
+      "id": "2611.41314",
+      "citation_key": "cwm_2611_41314",
+      "title": "RIFT: How Faithfully Can Agents Reconstruct Interactive Worlds?",
+      "alias": "RIFT",
+      "authors": [
+        "Junhao Wu",
+        "Haoyun Yang",
+        "Yixiao Huo",
+        "Alex Zhou",
+        "Yongchao Chen"
+      ],
+      "year": 2026,
+      "date_sort": "2026-11-30",
+      "date_display": "2026-11-30",
+      "source_url": "https://arxiv.org/abs/2611.41314",
+      "arxiv_id": "2611.41314",
+      "doi": null,
+      "source_type": "paper",
+      "section": null,
+      "unassigned_group": "benchmark",
+      "benchmark_target": "vibeworlding",
+      "eval_tier": "B4",
+      "scope": "benchmark",
+      "code_roles": [],
+      "tags": [
+        "benchmark",
+        "interactive-reconstruction",
+        "coding-agent",
+        "robot-manipulation",
+        "real-to-sim"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Benchmarks how faithfully coding agents reconstruct physically interactive 3D worlds from a single photograph across 100 tasks from 88 laser-scanned rooms in MuJoCo, Isaac Sim, and SAPIEN, measuring appearance, structure, interaction, reproducibility, and simulated/real Franka contact manipulation.",
+      "summary_zh": "评测编码智能体从单张照片重建物理交互 3D 世界的保真度（RIFT）：基于 88 个真实激光扫描房间的 100 项任务，在 MuJoCo/Isaac Sim/SAPIEN 上评测外观、结构、交互与 Franka 机器人接触操作可用性。",
+      "evidence_notes": "Top coding agents score 50.72–56.62/100 (~5x single-pass baselines), yet statically stable scenes still fail under robot contact; calibrated scenes lift zero-shot bimanual Franka success from 0.0% to 30.0%.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "07"
+      ],
+      "repo_subsecs": [
+        "7.1"
+      ],
+      "repo_roles": {
+        "07": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "07",
+      "stage": "Evaluation",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2611_41314,\n  title = {{RIFT: How Faithfully Can Agents Reconstruct Interactive Worlds?}},\n  author = {Junhao Wu and Haoyun Yang and Yixiao Huo and Alex Zhou and Yongchao Chen},\n  year = {2026},\n  eprint = {2611.41314},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.41314},\n}"
+    },
+    {
       "id": "2611.40848",
       "citation_key": "cwm_2611_40848",
       "title": "ClayBench: Evaluating Text-to-Clay-to-Video Generation",
@@ -2854,6 +4085,77 @@ window.CWM_DATA = {
       "feedback_note_en": null,
       "feedback_note_zh": null,
       "bibtex": "@misc{cwm_mundo,\n  title = {{Mundo: Towards Customizable World Models}},\n  author = {Yihang Luo and Zunnan Xu and Shangchen Zhou and Yushi Lan and Kang Liao and Zerui Gong and Xiao-Ming Wu and Qingyi Tao and Zhonghua Wu and Bixuan Jin and Fei Wang and Zhi Hou and Xiaogang Wang and Xingang Pan and Chen Change Loy},\n  year = {2026},\n  eprint = {2611.37932},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.37932},\n}"
+    },
+    {
+      "id": "2611.38151",
+      "citation_key": "cwm_2611_38151",
+      "title": "VideoRSI: Verifiable Self-Improvement for Code-to-Video Generation",
+      "alias": "VideoRSI",
+      "authors": [
+        "Cheng Chen",
+        "Yi Tan",
+        "Tianrun Chen",
+        "Qi Guo",
+        "Xinyao Liao",
+        "Deyi Ji",
+        "Qi Zhu",
+        "Lanyun Zhu",
+        "Keyu Wen",
+        "Zhenshan Tan",
+        "Guosheng Lin",
+        "Fayao Liu"
+      ],
+      "year": 2026,
+      "date_sort": "2026-11-27",
+      "date_display": "2026-11-27",
+      "source_url": "https://arxiv.org/abs/2611.38151",
+      "arxiv_id": "2611.38151",
+      "doi": null,
+      "source_type": "paper",
+      "section": "code_as_world",
+      "unassigned_group": null,
+      "benchmark_target": null,
+      "eval_tier": null,
+      "scope": "core",
+      "code_roles": [
+        "transition",
+        "observation"
+      ],
+      "tags": [
+        "code-to-video",
+        "4d-verification",
+        "self-improvement",
+        "rejection-sampling",
+        "harness-evolution"
+      ],
+      "review_depth": "abstract",
+      "review_badge": "A",
+      "summary_en": "Program-level 4D state verifier for code-to-video generation that executes each 3D scene program to check object and camera spatiotemporal constraints invisible to 2D VLM judges, driving rejection-sampling fine-tuning and verifier-gated harness evolution.",
+      "summary_zh": "面向 code-to-video 的程序级 4D 状态验证与自改进框架（VideoRSI）：执行 3D 场景程序核查 2D VLM 判官难以发现的时空错误，并驱动拒绝采样微调与验证门控的 harness 自进化。",
+      "evidence_notes": "Verifies hard 4D proxy constraints before rendering; elevates a Qwen3.8-27B director toward frontier closed-source performance.",
+      "comparison_en": null,
+      "comparison_zh": null,
+      "related_ids": [],
+      "repo_secs": [
+        "04",
+        "06"
+      ],
+      "repo_subsecs": [
+        "4.1",
+        "6.1",
+        "6.3"
+      ],
+      "repo_roles": {
+        "04": "primary",
+        "06": "primary"
+      },
+      "in_repo_parts": true,
+      "primary_part": "04",
+      "stage": "Stage 2",
+      "feedback_regime": null,
+      "feedback_note_en": null,
+      "feedback_note_zh": null,
+      "bibtex": "@misc{cwm_2611_38151,\n  title = {{VideoRSI: Verifiable Self-Improvement for Code-to-Video Generation}},\n  author = {Cheng Chen and Yi Tan and Tianrun Chen and Qi Guo and Xinyao Liao and Deyi Ji and Qi Zhu and Lanyun Zhu and Keyu Wen and Zhenshan Tan and Guosheng Lin and Fayao Liu},\n  year = {2026},\n  eprint = {2611.38151},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.38151},\n}"
     },
     {
       "id": "2611.37359",

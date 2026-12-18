@@ -1,17 +1,17 @@
 # Awesome Code World Models — Toward Programmable World Models: State, Dynamics, and Rendering Beyond Video Generation
 
-> Open research survey, 476-source interactive literature atlas (260 mapped across Sec 2–7, cutoff 2026-12-16), benchmarks, and research program on Code World Models and Programmable World Models.
+> Open research survey, 495-source interactive literature atlas (277 mapped across Sec 2–7, cutoff 2026-12-18), benchmarks, and research program on Code World Models and Programmable World Models.
 
 ## Canonical URLs & Machine-Readable Endpoints
 
 - Project Page: https://freedomintelligence.github.io/Awesome-Code-World-Model/
-- Interactive Survey & Atlas (476 Sources): https://freedomintelligence.github.io/Awesome-Code-World-Model/survey/
-- Complete LLM-Ready Dossier (Matrix + All 476 Papers): https://freedomintelligence.github.io/Awesome-Code-World-Model/llms-full.txt
+- Interactive Survey & Atlas (495 Sources): https://freedomintelligence.github.io/Awesome-Code-World-Model/survey/
+- Complete LLM-Ready Dossier (Matrix + All 495 Papers): https://freedomintelligence.github.io/Awesome-Code-World-Model/llms-full.txt
 - GitHub Repository (Awesome List & Shared Bibliography): https://github.com/FreedomIntelligence/Awesome-Code-World-Model
-- Raw Papers JSON (476 records): https://raw.githubusercontent.com/FreedomIntelligence/Awesome-Code-World-Model/main/data/papers.json
+- Raw Papers JSON (495 records): https://raw.githubusercontent.com/FreedomIntelligence/Awesome-Code-World-Model/main/data/papers.json
 - Complete BibTeX Library: https://raw.githubusercontent.com/FreedomIntelligence/Awesome-Code-World-Model/main/papers.bib
 - Code WM Mechanism Matrix (Markdown): https://raw.githubusercontent.com/FreedomIntelligence/Awesome-Code-World-Model/main/docs/literature/code-wm-matrix.md
-- Last Updated: 2026-12-16 (Literature Cutoff: 2026-12-16)
+- Last Updated: 2026-12-18 (Literature Cutoff: 2026-12-18)
 - Participating Institutions: The Chinese University of Hong Kong, Shenzhen (CUHK-Shenzhen); Shenzhen Loop Area Institute (SLAI); Nanjing University; Mohamed bin Zayed University of Artificial Intelligence (MBZUAI); McGill University; The Hong Kong University of Science and Technology (HKUST); University College London (UCL).
 
 ## Definition
@@ -22,7 +22,7 @@ Within this space, **Code World Models (CWMs)** (such as CWM, PWM, BoxWorld, Sta
 
 ## Core Empirical Anchors
 
-- **476 curated sources** (260 organized across Sec 2–7 repository parts, updated through 2026-12-16) covering Foundations (Sec 2), State Substrates (Sec 3), Dynamics & Control (Sec 4), Generative Neural Rendering (Sec 5), Closing the Loop (Sec 6), Evaluation & Benchmarks (Sec 7), Downstream Applications (Sec 8), and Open Challenges (Sec 9).
+- **495 curated sources** (277 organized across Sec 2–7 repository parts, updated through 2026-12-18) covering Foundations (Sec 2), State Substrates (Sec 3), Dynamics & Control (Sec 4), Generative Neural Rendering (Sec 5), Closing the Loop (Sec 6), Evaluation & Benchmarks (Sec 7), Downstream Applications (Sec 8), and Open Challenges (Sec 9).
 - **32% to 92% counterfactual pair compliance** on WorldState-Bench when pairing deterministic execution with explicit backend state versus prompted video backbones.
 - **82.52% to 19.39% long-horizon consistency drop** between 2-minute and 10-minute exploration on WBench-Long.
 - **−50.3 percentage-point drop** from perceptual restoration to functional rule recovery across save-and-load on WorldRuler.
@@ -43,12 +43,12 @@ Within this space, **Code World Models (CWMs)** (such as CWM, PWM, BoxWorld, Sta
 
 ## Repository Parts (Sec 2–7 Coverage)
 
-- **Sec 2 · Foundations and Paradigm Evolution (49 sources)**: How do end-to-end video models, Code WMs, and emerging decoupled components relate?
-- **Sec 3 · World State Substrates (55 sources)**: What persists beyond the current frame, and at what granularity?
-- **Sec 4 · World Dynamics and Control (69 sources)**: Who computes action consequences, and which state is authoritative?
-- **Sec 5 · Generative Neural Rendering (82 sources)**: How does world state constrain appearance over time?
-- **Sec 6 · Closing the Loop (49 sources)**: What can observations and live edits change in a running world?
-- **Sec 7 · Evaluation and Benchmarks (90 sources)**: Which layer does a benchmark test, under what conditions?
+- **Sec 2 · Foundations and Paradigm Evolution (50 sources)**: How do end-to-end video models, Code WMs, and emerging decoupled components relate?
+- **Sec 3 · World State Substrates (63 sources)**: What persists beyond the current frame, and at what granularity?
+- **Sec 4 · World Dynamics and Control (77 sources)**: Who computes action consequences, and which state is authoritative?
+- **Sec 5 · Generative Neural Rendering (89 sources)**: How does world state constrain appearance over time?
+- **Sec 6 · Closing the Loop (59 sources)**: What can observations and live edits change in a running world?
+- **Sec 7 · Evaluation and Benchmarks (98 sources)**: Which layer does a benchmark test, under what conditions?
 
 ## Full Survey Structure (Sec 1–10)
 
