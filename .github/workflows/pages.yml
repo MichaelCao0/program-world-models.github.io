@@ -3,12 +3,14 @@ name: Deploy homepage to GitHub Pages
 on:
   push:
     branches: [main]
+  repository_dispatch:
+    types: [awesome-corpus-updated]
   schedule:
-    - cron: '0 6 * * *'
+    - cron: '0 */2 * * *'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -19,26 +21,59 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      should_deploy: ${{ steps.sync.outputs.should_deploy }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: Sync survey data & GEO pre-render
-        run: python3 scripts/sync_survey_data.py --remote
+        id: sync
+        run: |
+          python3 scripts/sync_survey_data.py --remote
+          if git diff --quiet -- survey/data.js index.html survey/index.html llms.txt llms-full.txt sitemap.xml; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            if [ "${{ github.event_name }}" = "schedule" ]; then
+              echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+              echo "No upstream corpus changes detected; skipping scheduled redeploy."
+            else
+              echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Commit synced corpus & GEO files back to main
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git add survey/data.js index.html survey/index.html llms.txt llms-full.txt sitemap.xml
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(sync): auto-align corpus & GEO assets with Awesome-Code-World-Model"
+          git pull --rebase origin main || true
+          git push origin main
       - name: Configure Pages
+        if: steps.sync.outputs.should_deploy == 'true'
         uses: actions/configure-pages@v5
         with:
           enablement: true
       - name: Upload static site
+        if: steps.sync.outputs.should_deploy == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
 
   deploy:
     needs: build
+    if: needs.build.outputs.should_deploy == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

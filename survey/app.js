@@ -25,6 +25,13 @@
   const ORGANIZED_PAPERS = ALL_PAPERS.filter((p) => p.in_repo_parts);
   const TOTAL_SOURCES = ALL_PAPERS.length;
   const ORGANIZED_COUNT = DATA.repo_organized_count || ORGANIZED_PAPERS.length;
+  const PART_COUNTS = DATA.part_counts || {};
+  const EVAL_TIER_COUNTS = DATA.eval_tier_counts || {};
+  const SEC7_COUNT = PART_COUNTS['07'] || 98;
+  const B1_COUNT = EVAL_TIER_COUNTS.B1 || 28;
+  const B2_COUNT = EVAL_TIER_COUNTS.B2 || 14;
+  const B3_COUNT = EVAL_TIER_COUNTS.B3 || 36;
+  const B4_COUNT = EVAL_TIER_COUNTS.B4 || 17;
   const PAPERS_BY_ID = Object.fromEntries(ALL_PAPERS.map((p) => [p.id, p]));
   const SURVEY_PARTS_BY_ID = Object.fromEntries((DATA.survey_parts || []).map((sp) => [sp.id, sp]));
   const SHELL = window.PWM_SHELL || null;
@@ -369,8 +376,8 @@
       name_zh: '评测体系与基准（B1–B4）',
       mini_en: 'Which layer does a benchmark test, under what protocol?',
       mini_zh: '基准测试哪一层能力，使用什么实验条件与指标？',
-      summary_en: 'Organizes 52 evaluation sources across the four-level functional hierarchy—B1 executable 3D/code construction (16), B2 structure-to-video fidelity (9), B3 persistence, revisit consistency & causal dynamics (21), and B4 downstream embodied utility (3)—while auditing VLM judge bias, matched budgets, and changed-field metrics.',
-      summary_zh: '将 52 篇评测与诊断工作纳入 B1–B4 四级功能评测体系：B1 可执行 3D/代码构建与编辑（16）、B2 结构到视频保真度（9）、B3 持久性、重访一致性与因果动力学（21）、B4 下游具身决策收益（3），并审视裁判偏差与等预算公平比较。',
+      summary_en: `Organizes ${SEC7_COUNT} evaluation sources across the four-level functional hierarchy—B1 executable 3D/code construction (${B1_COUNT}), B2 structure-to-video fidelity (${B2_COUNT}), B3 persistence, revisit consistency & causal dynamics (${B3_COUNT}), and B4 downstream embodied utility (${B4_COUNT})—while auditing VLM judge bias, matched budgets, and changed-field metrics.`,
+      summary_zh: `将 ${SEC7_COUNT} 篇评测与诊断工作纳入 B1–B4 四级功能评测体系：B1 可执行 3D/代码构建与编辑（${B1_COUNT}）、B2 结构到视频保真度（${B2_COUNT}）、B3 持久性、重访一致性与因果动力学（${B3_COUNT}）、B4 下游具身决策收益（${B4_COUNT}），并审视裁判偏差与等预算公平比较。`,
       pipe: ['B1 Code/3D Exec', 'B2 Proxy→Video', 'B3 Persistence/Causal', 'B4 Embodied Utility', 'Protocol Audit'],
       highlightIdx: 2,
       metrics: [96, 82, 92, 76, 88],
@@ -523,7 +530,7 @@
     {
       tier: 'B1',
       badgeClass: 'blue',
-      count: (DATA.eval_tier_counts && DATA.eval_tier_counts.B1) || 16,
+      count: B1_COUNT,
       title_en: 'Executable 3D/Code Construction & Editing',
       title_zh: '可执行 3D/代码构建与编辑',
       desc_en: 'Tests whether generated scene programs, assets, and edits compile, execute cleanly, and satisfy geometric/runtime contracts (ExeWorldBench, VibePrevisBench, OCTAVE, UnityBench-Mini3D).',
@@ -532,7 +539,7 @@
     {
       tier: 'B2',
       badgeClass: 'teal',
-      count: (DATA.eval_tier_counts && DATA.eval_tier_counts.B2) || 9,
+      count: B2_COUNT,
       title_en: 'Structure-to-Video Fidelity',
       title_zh: '结构条件到视频保真度',
       desc_en: 'Measures whether neural renderers obey upstream trajectories, camera paths, and events without proxy appearance leakage (WorldDraft, PROWBench).',
@@ -541,7 +548,7 @@
     {
       tier: 'B3',
       badgeClass: 'sand',
-      count: (DATA.eval_tier_counts && DATA.eval_tier_counts.B3) || 21,
+      count: B3_COUNT,
       title_en: 'Persistence, Revisit Consistency & Causal Dynamics',
       title_zh: '持久性、重访一致性与因果动力学',
       desc_en: 'Audits changed-field tick assertions, off-screen object retention, state aliasing, and counterfactual boundary flips (GameLogicBench, WRBench, FlipTest, StateAliasBench, CodeMemBench).',
@@ -550,7 +557,7 @@
     {
       tier: 'B4',
       badgeClass: 'purple',
-      count: (DATA.eval_tier_counts && DATA.eval_tier_counts.B4) || 3,
+      count: B4_COUNT,
       title_en: 'Downstream Embodied & Planning Utility',
       title_zh: '下游具身控制与规划决策收益',
       desc_en: 'Evaluates whether using the induced or executable world model improves agent planning, adaptation, or policy learning under matched interaction budgets (WorldTest / AutumnBench).',
@@ -1268,7 +1275,7 @@
       {
         key: 'benchmark',
         badge: 'Group · Benchmarks',
-        count: DATA.group_counts.benchmark || 49,
+        count: DATA.group_counts.benchmark || 91,
         title_en: 'Benchmarks & Behavioral Probes',
         title_zh: '评测基准与行为探针（Sec 7）',
         desc_en: 'Dedicated evaluation suites across B1–B4: executable 3D worlds (ExeWorldBench), proxy-to-video (WorldDraft), and causal persistence (GameLogicBench, WRBench).',
@@ -1277,7 +1284,7 @@
       {
         key: 'comparator',
         badge: 'Group · Comparators',
-        count: DATA.group_counts.comparator || 46,
+        count: DATA.group_counts.comparator || 120,
         title_en: 'Stage 1 & Stage 3 Comparators',
         title_zh: 'Stage 1 / Stage 3 跨阶段对照',
         desc_en: 'End-to-end video world models (Sora, Genie, GameNGen, WorldMem) and native 3D/4D + learned-dynamics systems (Marble, PlayGen2, MASS, UniState).',
@@ -1286,11 +1293,11 @@
       {
         key: 'survey',
         badge: 'Related Surveys',
-        count: DATA.group_counts.survey || 15,
+        count: DATA.group_counts.survey || 24,
         title_en: 'Adjacent Surveys & Scope Contrasts',
         title_zh: '相邻综述与边界说明',
-        desc_en: `${DATA.group_counts.survey || 15} adjacent surveys on video world models, 3D scene generation, game AI, and LLM planning—each paired with an explicit scope contrast.`,
-        desc_zh: `收录 ${DATA.group_counts.survey || 15} 篇围绕视频世界模型、三维场景生成、游戏 AI 与规划形式化的相邻综述，逐篇附有边界差异说明。`,
+        desc_en: `${DATA.group_counts.survey || 24} adjacent surveys on video world models, 3D scene generation, game AI, and LLM planning—each paired with an explicit scope contrast.`,
+        desc_zh: `收录 ${DATA.group_counts.survey || 24} 篇围绕视频世界模型、三维场景生成、游戏 AI 与规划形式化的相邻综述，逐篇附有边界差异说明。`,
       },
     ];
 
@@ -1323,6 +1330,16 @@
     if (surgeEl && Array.isArray(DATA.monthly_series) && DATA.monthly_series.length) {
       const series = DATA.monthly_series;
       const maxTot = Math.max(1, ...series.map((m) => m.total || 0));
+      const startYear = series[0].ym.slice(0, 4);
+      const endYear = series[series.length - 1].ym.slice(0, 4);
+      const monthNamesEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const recentActive = series.filter((m) => (m.total || 0) > 0).slice(-3);
+      const recentEn = recentActive
+        .map((m) => `${monthNamesEn[Number(m.ym.slice(5, 7)) - 1] || m.ym.slice(5, 7)} ${m.ym.slice(0, 4)}: ${m.total}`)
+        .join(' · ');
+      const recentZh = recentActive
+        .map((m) => `${m.ym.slice(0, 4)} 年 ${Number(m.ym.slice(5, 7))} 月 ${m.total} 篇`)
+        .join(' · ');
       const bars = series.map((m) => {
         const shortYm = `'${m.ym.slice(2, 4)}.${m.ym.slice(5)}`;
         const stackPx = m.total > 0 ? Math.max(5, Math.round((m.total / maxTot) * 84)) : 2;
@@ -1344,9 +1361,9 @@
       surgeEl.innerHTML = `
         <div class="survey-surge-head">
           <div>
-            <strong style="font-size:14px;">${zh ? '2025–2026 月度文献激增趋势（点击柱条按月份筛选）' : '2025–2026 Monthly Publication Surge (Click any month to filter)'}</strong>
+            <strong style="font-size:14px;">${zh ? `${startYear}–${endYear} 月度文献激增趋势（点击柱条按月份筛选）` : `${startYear}–${endYear} Monthly Publication Surge (Click any month to filter)`}</strong>
             <div style="font-size:12px;color:var(--aui-muted);margin-top:2px;">
-              ${zh ? '2026 年 Q3–Q4 进入密集爆发期（10 月 75 篇 · 11 月 71 篇），色块对应 Sec 2–7 主归属模块。' : 'Rapid acceleration in Q3–Q4 2026 (75 sources in Oct · 71 in Nov), stacked by primary Sec 2–7 part.'}
+              ${zh ? `近期爆发趋势（${recentZh}），截止 ${escapeHtml(DATA.literature_cutoff || '')}；色块对应 Sec 2–7 主归属模块。` : `Recent surge (${recentEn}; cutoff ${escapeHtml(DATA.literature_cutoff || '')}), stacked by primary Sec 2–7 part.`}
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:10.5px;color:var(--aui-muted);" class="mono">
@@ -1357,7 +1374,7 @@
             <span><i class="ss-seg-07" style="display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;"></i>Sec 7</span>
           </div>
         </div>
-        <div class="survey-surge-bars">${bars}</div>
+        <div class="survey-surge-bars" style="--surge-cols:${series.length};">${bars}</div>
       `;
 
       surgeEl.querySelectorAll('[data-surge-ym]').forEach((btn) => {
@@ -1806,12 +1823,12 @@
       const quickDefs = [
         { id: 'scope:all', label: zh ? '全量文献库' : 'Full Library', cnt: TOTAL_SOURCES, active: STATE.corpusScope === 'all' && isCleanFilters },
         { id: 'scope:organized', label: zh ? 'Sec 2–7 归档' : 'Sec 2–7 Core', cnt: ORGANIZED_COUNT, active: STATE.corpusScope === 'organized' && isCleanFilters },
-        { id: 'part:02', label: zh ? 'Sec 2 · 基础演化' : 'Sec 2 · Foundations', cnt: DATA.part_counts['02'] || 39, active: STATE.partFilter === '02' },
-        { id: 'part:03', label: zh ? 'Sec 3 · 状态载体' : 'Sec 3 · World State', cnt: DATA.part_counts['03'] || 44, active: STATE.partFilter === '03' },
-        { id: 'part:04', label: zh ? 'Sec 4 · 动力学控制' : 'Sec 4 · Dynamics', cnt: DATA.part_counts['04'] || 51, active: STATE.partFilter === '04' },
-        { id: 'part:05', label: zh ? 'Sec 5 · 神经渲染' : 'Sec 5 · Rendering', cnt: DATA.part_counts['05'] || 53, active: STATE.partFilter === '05' },
-        { id: 'part:06', label: zh ? 'Sec 6 · 闭环回写' : 'Sec 6 · Loop', cnt: DATA.part_counts['06'] || 35, active: STATE.partFilter === '06' },
-        { id: 'part:07', label: zh ? 'Sec 7 · 评测 B1–B4' : 'Sec 7 · Eval B1–B4', cnt: DATA.part_counts['07'] || 52, active: STATE.partFilter === '07' },
+        { id: 'part:02', label: zh ? 'Sec 2 · 基础演化' : 'Sec 2 · Foundations', cnt: PART_COUNTS['02'] || 50, active: STATE.partFilter === '02' },
+        { id: 'part:03', label: zh ? 'Sec 3 · 状态载体' : 'Sec 3 · World State', cnt: PART_COUNTS['03'] || 63, active: STATE.partFilter === '03' },
+        { id: 'part:04', label: zh ? 'Sec 4 · 动力学控制' : 'Sec 4 · Dynamics', cnt: PART_COUNTS['04'] || 77, active: STATE.partFilter === '04' },
+        { id: 'part:05', label: zh ? 'Sec 5 · 神经渲染' : 'Sec 5 · Rendering', cnt: PART_COUNTS['05'] || 89, active: STATE.partFilter === '05' },
+        { id: 'part:06', label: zh ? 'Sec 6 · 闭环回写' : 'Sec 6 · Loop', cnt: PART_COUNTS['06'] || 59, active: STATE.partFilter === '06' },
+        { id: 'part:07', label: zh ? 'Sec 7 · 评测 B1–B4' : 'Sec 7 · Eval B1–B4', cnt: SEC7_COUNT, active: STATE.partFilter === '07' },
         { id: 'stage:Stage 2', label: 'Stage 2', cnt: stageCounts['Stage 2'] || 0, active: STATE.stageFilter === 'Stage 2' },
         { id: 'stage:Stage 3', label: 'Stage 3', cnt: stageCounts['Stage 3'] || 0, active: STATE.stageFilter === 'Stage 3' },
         { id: 'stage:Stage 1', label: 'Stage 1', cnt: stageCounts['Stage 1'] || 0, active: STATE.stageFilter === 'Stage 1' },
@@ -1848,23 +1865,22 @@
     // Sidebar Group 1: Sec 2–7 Repository Parts + B1–B4 + Stage 1–3
     const partOptions = [
       { id: 'all', label: zh ? '全部模块范围' : 'All library parts', count: STATE.corpusScope === 'organized' ? ORGANIZED_COUNT : TOTAL_SOURCES },
-      { id: '02', label: zh ? 'Sec 2 · 基础与范式演化' : 'Sec 2 · Foundations & Evolution', count: DATA.part_counts['02'] || 39 },
-      { id: '03', label: zh ? 'Sec 3 · 世界状态载体' : 'Sec 3 · World State Substrates', count: DATA.part_counts['03'] || 44 },
-      { id: '04', label: zh ? 'Sec 4 · 世界动力学与控制' : 'Sec 4 · Dynamics & Control', count: DATA.part_counts['04'] || 51 },
-      { id: '05', label: zh ? 'Sec 5 · 生成式神经渲染' : 'Sec 5 · Generative Rendering', count: DATA.part_counts['05'] || 53 },
-      { id: '06', label: zh ? 'Sec 6 · 闭环反馈与编辑' : 'Sec 6 · Closing the Loop', count: DATA.part_counts['06'] || 35 },
-      { id: '07', label: zh ? 'Sec 7 · 评测体系 B1–B4' : 'Sec 7 · Evaluation (B1–B4)', count: DATA.part_counts['07'] || 52 },
+      { id: '02', label: zh ? 'Sec 2 · 基础与范式演化' : 'Sec 2 · Foundations & Evolution', count: PART_COUNTS['02'] || 50 },
+      { id: '03', label: zh ? 'Sec 3 · 世界状态载体' : 'Sec 3 · World State Substrates', count: PART_COUNTS['03'] || 63 },
+      { id: '04', label: zh ? 'Sec 4 · 世界动力学与控制' : 'Sec 4 · Dynamics & Control', count: PART_COUNTS['04'] || 77 },
+      { id: '05', label: zh ? 'Sec 5 · 生成式神经渲染' : 'Sec 5 · Generative Rendering', count: PART_COUNTS['05'] || 89 },
+      { id: '06', label: zh ? 'Sec 6 · 闭环反馈与编辑' : 'Sec 6 · Closing the Loop', count: PART_COUNTS['06'] || 59 },
+      { id: '07', label: zh ? 'Sec 7 · 评测体系 B1–B4' : 'Sec 7 · Evaluation (B1–B4)', count: SEC7_COUNT },
     ];
 
     let tierSubHtml = '';
     if (STATE.partFilter === '07' || STATE.evalTierFilter !== 'all') {
-      const et = DATA.eval_tier_counts || {};
       const tSubs = [
         ['all', zh ? '全部 B1–B4 层级' : 'All B1–B4 tiers'],
-        ['B1', `→ B1 · 3D/Code Exec (${et.B1 || 16})`],
-        ['B2', `→ B2 · Proxy→Video (${et.B2 || 9})`],
-        ['B3', `→ B3 · Persistence & Causal (${et.B3 || 21})`],
-        ['B4', `→ B4 · Embodied Utility (${et.B4 || 3})`],
+        ['B1', `→ B1 · 3D/Code Exec (${B1_COUNT})`],
+        ['B2', `→ B2 · Proxy→Video (${B2_COUNT})`],
+        ['B3', `→ B3 · Persistence & Causal (${B3_COUNT})`],
+        ['B4', `→ B4 · Embodied Utility (${B4_COUNT})`],
       ];
       tierSubHtml = `<div style="padding-left:10px;display:flex;flex-direction:column;gap:2px;margin-top:2px;">` +
         tSubs.map(([val, lbl]) => `
@@ -1978,10 +1994,12 @@
       `).join('')}
     `;
 
+    const recentYears = Array.from(
+      new Set(ALL_PAPERS.map((p) => Number(p.year)).filter((y) => Number.isFinite(y) && y >= 2025))
+    ).sort((a, b) => b - a);
     const yearOptions = [
       ['all', zh ? '全部年份' : 'All years'],
-      ['2026', '2026'],
-      ['2025', '2025'],
+      ...recentYears.map((y) => [String(y), String(y)]),
       ['le2024', '≤ 2024'],
     ];
     document.getElementById('yearFilterGroup').innerHTML = `
@@ -2702,12 +2720,18 @@
       return y + ((mo - 1) + (da - 1) / 30) / 12;
     }
 
+    const maxCorpusDecYr = Math.max(
+      2026.99,
+      ...ALL_PAPERS.map((p) => parseDecimalYear(p.date_sort, p.year))
+    );
+    const post2026Span = Math.max(1.0, maxCorpusDecYr - 2026.0);
+
     function yearToU(yr) {
       if (yr <= 2022.0) return 0.02 + Math.max(0, (yr - 2013) / 9) * 0.08;
       if (yr <= 2023.999) return 0.10 + (yr - 2022.0) * 0.05;
       if (yr <= 2024.999) return 0.20 + (yr - 2024.0) * 0.12;
       if (yr <= 2025.999) return 0.32 + (yr - 2025.0) * 0.18;
-      return Math.min(0.985, 0.50 + ((yr - 2026.0) / 0.95) * 0.485);
+      return Math.min(0.985, 0.50 + ((yr - 2026.0) / post2026Span) * 0.485);
     }
 
     function uToDisplayYear(u) {
@@ -2715,7 +2739,8 @@
       if (u < 0.20) return 2023;
       if (u < 0.32) return 2024;
       if (u < 0.50) return 2025;
-      return 2026;
+      const mapped = 2026 + ((u - 0.50) / 0.485) * post2026Span;
+      return Math.min(Math.floor(maxCorpusDecYr), Math.floor(mapped));
     }
 
     function rnd(i, k) {

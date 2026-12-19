@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Sync 297+ library sources and Sec 2–7 organization from FreedomIntelligence/Awesome-Code-World-Model into survey/data.js."""
+"""Sync library sources and Sec 2–7 organization from FreedomIntelligence/Awesome-Code-World-Model into survey/data.js."""
+import argparse
 import json
 import re
+import subprocess
 import sys
 import urllib.request
 from pathlib import Path
@@ -143,8 +145,9 @@ def clean_legacy_summary(text):
     s = re.sub(r'\b(Canonical|Foundational)\s+L4\s+', r'\1 ', s)
     s = re.sub(r'\bas an L1 world model\b', 'as a prompted text world model', s)
     s = re.sub(r'L1\s*范式锚点[：:]\s*', '提示词世界模型对照：', s)
-    s = re.sub(r'L3\s*共享动力学系统[：:]\s*', '共享动力学系统：', s)
-    s = re.sub(r'\bL[0-4]\s*(?=(显式状态|持久三维|帧空间|潜空间|世界模型|神经))', '', s)
+    s = re.sub(r'L1\s*范式(?:核心代表|关键诊断)[：:]\s*', '提示词世界模型对照：', s)
+    s = re.sub(r'L3\s*共享动力学(?:系统|代表)[：:]\s*', '共享动力学系统：', s)
+    s = re.sub(r'\s*\bL[0-4]\s*(?=(显式|持久三维|纯?帧空间|隐式?潜|隐空间|世界模型|神经))', '', s)
     return s
 
 
@@ -179,17 +182,43 @@ def infer_fallback_part(p, ugroup):
     return '02'
 
 
+def build_month_axis(items, cutoff_date):
+    """Build a continuous YYYY-MM axis from 2025-01 through the latest month in the corpus."""
+    max_ym = (cutoff_date or '2026-12')[:7]
+    for it in items:
+        ym = (it.get('date_sort') or '')[:7]
+        if len(ym) == 7 and ym[4] == '-' and ym > max_ym:
+            max_ym = ym
+    if max_ym < '2025-01':
+        max_ym = '2026-12'
+    end_y, end_m = int(max_ym[:4]), int(max_ym[5:7])
+    months = []
+    y, m = 2025, 1
+    while (y, m) <= (end_y, end_m):
+        months.append(f'{y:04d}-{m:02d}')
+        m += 1
+        if m > 12:
+            m = 1
+            y += 1
+    return months
+
+
 def main():
-    prefer_remote = '--remote' in sys.argv
+    parser = argparse.ArgumentParser(description='Sync Awesome-Code-World-Model data into survey/data.js')
+    parser.add_argument('--remote', action='store_true', help='Prefer GitHub raw upstream JSON over local checkout')
+    parser.add_argument('--out', default=str(ROOT / 'survey' / 'data.js'), help='Output path for data.js')
+    parser.add_argument('--skip-geo', action='store_true', help='Skip running scripts/build_geo.py after syncing data.js')
+    args = parser.parse_args()
+    prefer_remote = args.remote
+    out_path = Path(args.out)
     try:
         papers_data = fetch_json('papers.json', prefer_remote=prefer_remote)
         class_data = fetch_json('classification.json', prefer_remote=prefer_remote)
         zh_data = fetch_json('readme.zh-CN.json', prefer_remote=prefer_remote)
         reading_view = fetch_json('reading-view.json', prefer_remote=prefer_remote)
     except Exception as exc:
-        existing = ROOT / 'survey/data.js'
-        if existing.exists():
-            print(f'Warning: data fetch skipped ({exc}); keeping existing survey/data.js')
+        if out_path.exists():
+            print(f'Warning: data fetch skipped ({exc}); keeping existing {out_path}')
             return
         raise
 
@@ -318,8 +347,8 @@ def main():
 
     eval_tier_counts = {k: len(v) for k, v in reading_view.get('repo_evaluation_tiers', {}).items()}
 
-    # Compute 2025-01 .. 2026-11 monthly surge series across primary_part
-    months = [f'2025-{m:02d}' for m in range(1, 13)] + [f'2026-{m:02d}' for m in range(1, 12)]
+    # Compute 2025-01 .. latest corpus month surge series across primary_part
+    months = build_month_axis(items, papers_data.get('literature_cutoff') or papers_data.get('updated_on'))
     monthly_series = []
     for ym in months:
         bucket = {'ym': ym, 'total': 0, 'by_part': {f'{i:02d}': 0 for i in range(2, 8)}}
@@ -357,21 +386,19 @@ def main():
         'papers': items,
     }
 
-    out_dir = ROOT / 'survey'
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / 'data.js').write_text(
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(
         '// Auto-generated from FreedomIntelligence/Awesome-Code-World-Model by scripts/sync_survey_data.py\n'
         'window.CWM_DATA = ' + json.dumps(payload, ensure_ascii=False, indent=2) + ';\n',
         encoding='utf-8',
     )
     print(
         f'Synced {len(items)} library sources ({len(organized_ids)} organized across Sec 2-7) '
-        f'into survey/data.js (cutoff {papers_data["literature_cutoff"]}).'
+        f'into {out_path} (cutoff {papers_data["literature_cutoff"]}).'
     )
 
     geo_script = ROOT / 'scripts/build_geo.py'
-    if geo_script.exists():
-        import subprocess
+    if not args.skip_geo and geo_script.exists():
         subprocess.run([sys.executable, str(geo_script), '--root', str(ROOT)], check=True)
 
 

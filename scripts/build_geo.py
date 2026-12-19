@@ -4,11 +4,12 @@
 Produces and updates:
   1. llms.txt        — concise, structured LLM overview & navigation entry point
   2. llms-full.txt   — complete single-file Markdown dossier (definitions, FAQ,
-                       30-system mechanism matrix, and all 476+ curated sources)
-  3. survey/index.html — static pre-rendered HTML inside interactive containers
+                       mechanism matrix, and all curated sources)
+  3. index.html      — refreshed source counts, matrix count, and dateModified
+  4. survey/index.html — static pre-rendered HTML inside interactive containers
                        (progressive enhancement so non-JS AI crawlers read full
                        stage cards, mechanism matrix, and Sec 2-7 literature)
-  4. sitemap.xml     — refreshed lastmod and llms-full.txt inclusion
+  5. sitemap.xml     — refreshed lastmod and llms-full.txt inclusion
 """
 from __future__ import annotations
 
@@ -409,11 +410,21 @@ def build_sitemap_xml(lastmod: str) -> str:
     )
 
 
-def update_survey_counts(html_text: str, total: int, organized: int) -> str:
+def update_index_counts(html_text: str, total: int, matrix_count: int, updated_on: str) -> str:
+    html_text = re.sub(r'\b\d{3,4}(?=\+\s+(?:source|Source|Papers|paper|research papers|Sources)\b)', str(total), html_text)
+    html_text = re.sub(r'\b\d{3,4}(?=\s+curated sources\b)', str(total), html_text)
+    html_text = re.sub(r'(?<=and )\d{1,3}(?=-system mechanism matrix)', str(matrix_count), html_text)
+    html_text = re.sub(r'(?<="dateModified": ")\d{4}-\d{2}-\d{2}(?=")', updated_on, html_text)
+    return html_text
+
+
+def update_survey_counts(html_text: str, total: int, organized: int, matrix_count: int) -> str:
+    html_text = re.sub(r'\b\d{3,4}(?=\+\s+(?:source|curated|paper)\b)', str(total), html_text)
     html_text = re.sub(r'\b\d{3,4}(?=\s+curated sources\b)', str(total), html_text)
     html_text = re.sub(r'(?<=Browse )\d{3,4}(?=\s+sources)', str(total), html_text)
     html_text = re.sub(r'(?<=Across )\d{3,4}(?=\s+Sources)', str(total), html_text)
     html_text = re.sub(r'(?<=our )\d{3,4}(?=-source bibliography)', str(total), html_text)
+    html_text = re.sub(r'(?<=Unified )\d{3,4}(?=-Source Literature Explorer)', str(total), html_text)
     html_text = re.sub(r'(?<=Full )\d{3,4}(?=-Source Library)', str(total), html_text)
     html_text = re.sub(r'(?<=Explore all )\d{3,4}(?=\s+verified sources)', str(total), html_text)
     html_text = re.sub(r'(?<=across )\d{3,4}(?=\s+verified sources)', str(total), html_text)
@@ -422,6 +433,7 @@ def update_survey_counts(html_text: str, total: int, organized: int) -> str:
     html_text = re.sub(r'(?<=repository parts \()\d{3,4}(?=\s+organized sources\))', str(organized), html_text)
     html_text = re.sub(r'(?<=Showing )\d{3,4} of \d{3,4}(?=\s+sources)', f'{total} of {total}', html_text)
     html_text = re.sub(r'(?<=search )\d{3,4}(?=\s+sources)', str(total), html_text)
+    html_text = re.sub(r'(?<=id="matrixCounter">)\d{1,3} / \d{1,3}(?=<)', f'{matrix_count} / {matrix_count}', html_text)
     return html_text
 
 
@@ -434,21 +446,28 @@ def main() -> int:
     site_root = args.root.resolve()
     data = load_js_assignment(site_root / 'survey/data.js', 'CWM_DATA')
     extra = load_js_assignment(site_root / 'survey/extra_refs.js', 'CWM_EXTRA')
+    matrix_count = len(extra.get('system_matrix', []))
+    lastmod = max(data.get('updated_on', '2026-12-17'), data.get('literature_cutoff', '2026-12-17'), '2026-12-17')
 
     expected: dict[Path, str] = {}
     expected[site_root / 'llms.txt'] = build_llms_txt(data)
     expected[site_root / 'llms-full.txt'] = build_llms_full_txt(data, extra)
 
+    index_html_path = site_root / 'index.html'
+    if index_html_path.exists():
+        index_html = index_html_path.read_text(encoding='utf-8')
+        index_html = update_index_counts(index_html, data['total_sources'], matrix_count, lastmod)
+        expected[index_html_path] = index_html
+
     survey_html_path = site_root / 'survey/index.html'
     survey_html = survey_html_path.read_text(encoding='utf-8')
-    survey_html = update_survey_counts(survey_html, data['total_sources'], data['repo_organized_count'])
+    survey_html = update_survey_counts(survey_html, data['total_sources'], data['repo_organized_count'], matrix_count)
     survey_html = replace_region(survey_html, 'PRERENDER:STAGE_TRIO', render_stage_trio_html())
     survey_html = replace_region(survey_html, 'PRERENDER:MATRIX_HEAD', render_matrix_head_html())
     survey_html = replace_region(survey_html, 'PRERENDER:MATRIX_BODY', render_matrix_body_html(data, extra))
     survey_html = replace_region(survey_html, 'PRERENDER:LIBRARY', render_static_library_html(data))
     expected[survey_html_path] = survey_html
 
-    lastmod = max(data.get('updated_on', '2026-12-17'), '2026-12-17')
     expected[site_root / 'sitemap.xml'] = build_sitemap_xml(lastmod)
 
     stale = []
@@ -466,7 +485,7 @@ def main() -> int:
     action = 'Verified' if args.check else 'Generated'
     print(
         f'{action} GEO assets: llms.txt, llms-full.txt ({data["total_sources"]} sources, '
-        f'{len(extra.get("system_matrix", []))} matrix systems), pre-rendered survey/index.html, sitemap.xml.'
+        f'{matrix_count} matrix systems), index.html, pre-rendered survey/index.html, sitemap.xml.'
     )
     return 0
 

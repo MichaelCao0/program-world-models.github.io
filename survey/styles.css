@@ -1400,7 +1400,7 @@ section[id] {
 
 .survey-surge-bars {
   display: grid;
-  grid-template-columns: repeat(23, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--surge-cols, 24), minmax(0, 1fr));
   align-items: end;
   gap: 4px;
   height: 124px;
