@@ -28,44 +28,43 @@ RAW_BASE = 'https://raw.githubusercontent.com/FreedomIntelligence/Awesome-Code-W
 FAQ_ITEMS = [
     (
         'What is a Programmable World Model or Code World Model (CWM)?',
-        'A Programmable World Model is an interactive visual simulator that externalizes selected world state variables, '
-        'spatial structures, and transition rules into inspectable, editable substrates while delegating photorealistic '
-        'appearance and fine motion to generative neural renderers. Code World Models (Stage 2)—such as CWM, PWM, '
-        'BoxWorld, State World Models, Oneira, WorldRuler, and Matrix-Game 4.0—realize this by executing agent-authored '
-        'programs or lightweight 3D proxy engines ahead of neural video rendering.',
+        'A Programmable World Model is an interactive visual simulator that keeps key world state or executable rules '
+        'explicit, inspectable, and editable at runtime while relying on generative models to render each view. '
+        'This family spans program-backed world models (such as Code World Models, PWM, BoxWorld, State World Models, '
+        'Oneira, WorldRuler, and Matrix-Game 4.0) and explicit-state learned simulators (such as PlayGen2, MASS, '
+        'Agora-2, PointWorld, and UniState).',
     ),
     (
-        'How do Code World Models differ from Video World Models (Stage 1)?',
-        'Stage 1 implicit video world models store world state inside pixel histories or latent KV caches, causing '
-        'off-screen drift (e.g., 82.52% to 19.39% long-horizon consistency drop on WBench-Long) and ignoring edited '
-        'rules (32% counterfactual compliance on WorldState-Bench). Stage 2 Code World Models execute explicit rules '
-        'authoritatively before rendering, raising counterfactual pair compliance from 32% to 92% while supporting '
-        'scoped runtime edits and deterministic save/load.',
+        'How do Programmable World Models differ from Implicit Video World Models?',
+        'Implicit video world models store world state inside pixel histories or latent caches, causing revisit drift '
+        'over long rollouts (82.52% to 19.39% revisit pass rate drop from 0.5–2 min to >10 min on WBench-Long) and '
+        'weak counterfactual rule compliance (32% PairFollow with rule-only prompts on WorldState-Bench). Pairing '
+        'explicit runtime state with execution raises PairFollow from 32% to 92% (and PairStrict from 4% to 90%) '
+        'while supporting scoped edits and auditable checkpoints.',
     ),
     (
-        'What is the two-timescale operational contract in the survey?',
-        'The survey formalizes each fast simulation tick as four non-circular steps: (1) fast transition dynamics '
-        's̃_{t+1} ~ F_{k(t)}(s_t, a_t), (2) viewpoint projection c_{t+1} = Π(s̃_{t+1}, v_{t+1}), (3) generative neural '
-        'rendering o_{t+1} = R_θ(c_{t+1}, h_t, r_t) with 3D appearance memory r_t, and (4) guarded observation writeback '
-        's_{t+1} = Γ(s̃_{t+1}, Φ(o_{t+1}); F_{k(t)}). An outer slow loop M(F_k, H_{<=t}, ψ) revises programs and rules '
-        'when invariants break or users issue live semantic edits.',
+        'What are the fast and slow update loops in the survey?',
+        'Each fast interaction step follows a fixed, non-circular order: (1) dynamics s̃_{t+1} ~ F_{k(t)}(· | s_t, a_t), '
+        '(2) condition compilation c_{t+1} = Π(s̃_{t+1}, v_{t+1}), (3) generative neural rendering '
+        'o_{t+1} ~ R_θ(· | c_{t+1}, h_t, r_t) with visual history h_t and appearance memory r_t, and (4) guarded '
+        'observation writeback s_{t+1} = Γ(s̃_{t+1}, Φ(o_{t+1}); F_{k(t)}). On a slower schedule, an optional '
+        'meta-controller M(F_k, H_{<=t}, ψ) revises shared rules, schemas, or physical constants.',
     ),
     (
-        'What are the three architectural stages of interactive world models?',
-        'Stage 1 (Implicit Neural / Video World Models: e.g., Genie 4, DreamDojo, LingBot-World 2.0, GameNGen) couples '
-        'appearance and dynamics in a video backbone; Stage 2 (Code World Models, primary survey focus: e.g., CWM, PWM, '
-        'State World Models, Oneira, WorldRuler, Matrix-Game 4.0) separates executable programs/proxies from conditional '
-        'neural rendering; Stage 3 (Learnable Programmable Worlds, forward-looking horizon: e.g., PlayGen2, MASS, '
-        'UniState, PointWorld, PRIO, RealSimLoop) combines shared explicit 3D/4D or entity state with learned dynamics '
-        'and online reality calibration.',
+        'What are the four families of interactive world models compared in the survey?',
+        'Section 2.2 compares four coexisting families: (1) Implicit Video world models (GameNGen, Genie 4, '
+        'LingBot-World 2.0, DreamDojo, WorldMem), (2) Latent world models (DreamerV3, V-JEPA 2-AC), '
+        '(3) Explicit-State Learned Simulators (PlayGen2, MASS, Agora-2, PointWorld, PRIO, UniState), and '
+        '(4) Program-Backed world models (CWM, CWM 2.0, PWM, BoxWorld, State World Models, Oneira, WorldRuler, '
+        'Matrix-Game 4.0). Programmable world models comprise Families 3 and 4.',
     ),
     (
         'How should Programmable and Code World Models be evaluated?',
-        'Sec 7 audits benchmarks across three evidence channels—Channel 1 Observation Frames (o_t), Channel 2 Direct '
-        'Runtime, Edit, and Writeback Checks (s_t, F_k, Γ, M), and Channel 3 Closed-Loop Policy and External Trials '
-        '(π)—organized into facets B1–B4, paired with a layer-level fault-attribution rule and a 6-item minimal '
-        'cross-stage reporting protocol (revealing gaps such as the −50.3 pp perceptual-to-functional recovery drop on '
-        'WorldRuler).',
+        'Sec 7 audits benchmarks across three evidence channels—Observation Frames (o_t), Direct Runtime, Edit, '
+        'and Writeback Checks (s_t, F_k, Γ, M, plus proposed Case A/B probes), and Closed-Loop Policy and External '
+        'Trials (π)—paired with a layer-level fault-attribution rule and a 6-item minimal cross-architecture '
+        'reporting checklist (revealing gaps such as 98.17% post-load visual consistency vs. 47.89% Full Completion '
+        'Rate on WorldRuler).',
     ),
     (
         'Where can I download the full paper dataset, BibTeX, and LLM-ready summary?',
@@ -132,34 +131,35 @@ def build_llms_txt(data: dict) -> str:
 - Complete BibTeX Library: {RAW_BASE}/papers.bib
 - Code WM Mechanism Matrix (Markdown): {RAW_BASE}/docs/literature/code-wm-matrix.md
 - Last Updated: {updated} (Literature Cutoff: {cutoff})
-- Participating Institutions: The Chinese University of Hong Kong, Shenzhen (CUHK-Shenzhen); Shenzhen Loop Area Institute (SLAI); Nanjing University; Mohamed bin Zayed University of Artificial Intelligence (MBZUAI); McGill University; The Hong Kong University of Science and Technology (HKUST); University College London (UCL).
+- Participating Institutions: The Chinese University of Hong Kong, Shenzhen (CUHK-Shenzhen); Shenzhen Loop Area Institute (SLAI); University of Science and Technology of China (USTC); University College London (UCL); Nanjing University (NJU); The Hong Kong University of Science and Technology (HKUST); Mohamed bin Zayed University of Artificial Intelligence (MBZUAI); McGill University.
 
 ## Definition
 
-Programmable world models are interactive visual simulators that make selected world state variables, spatial structures, and transition mechanisms explicit so that running worlds can be inspected, queried, and modified—while delegating photorealistic visual appearance and fine-scale motion to generative neural renderers.
+Programmable world models are interactive visual simulators that keep key world state or executable rules explicit, inspectable, and editable at runtime while relying on generative models to render each view.
 
-Within this space, **Code World Models (CWMs)** (such as CWM, PWM, BoxWorld, State World Models, Oneira, WorldRuler, and Matrix-Game 4.0) execute agent-authored programs or lightweight 3D proxy engines ahead of conditional neural rendering.
+This family spans **Program-Backed World Models** (such as Code World Models, PWM, BoxWorld, State World Models, Oneira, WorldRuler, and Matrix-Game 4.0) and **Explicit-State Learned Simulators** (such as PlayGen2, MASS, Agora-2, PointWorld, PRIO, and UniState).
 
 ## Core Empirical Anchors
 
-- **{total} curated sources** ({organized} organized across Sec 2–7 repository parts, updated through {cutoff}) covering Foundations (Sec 2), State Substrates (Sec 3), Dynamics & Control (Sec 4), Generative Neural Rendering (Sec 5), Closing the Loop (Sec 6), Evaluation & Benchmarks (Sec 7), Downstream Applications (Sec 8), and Open Challenges (Sec 9).
-- **32% to 92% counterfactual pair compliance** on WorldState-Bench when pairing deterministic execution with explicit backend state versus prompted video backbones.
-- **82.52% to 19.39% long-horizon consistency drop** between 2-minute and 10-minute exploration on WBench-Long.
-- **−50.3 percentage-point drop** from perceptual restoration to functional rule recovery across save-and-load on WorldRuler.
+- **{total} curated sources** ({organized} organized across Sec 2–7 repository parts, updated through {cutoff}) covering Foundations & Model Families (Sec 2), State Substrates (Sec 3), Dynamics & Control (Sec 4), Generative Neural Rendering (Sec 5), Closing the Loop (Sec 6), Evaluation & Benchmarks (Sec 7), Downstream Applications (Sec 8), and Open Challenges (Sec 9).
+- **32% to 92% PairFollow compliance** on WorldState-Bench (rule-only prompts vs. Stateful Harness; 4% to 90% under PairStrict).
+- **82.52% to 19.39% revisit pass rate drop** between 0.5–2 minute and >10 minute intervals on WBench-Long (WorldCrafter).
+- **98.17% visual consistency vs. 47.89% Full Completion Rate** (54.36% Rule Success Rate) under joint checkpoint restoration on WorldRuler.
 
-## Two-Timescale Operational Contract (Sec 2.3)
+## Fast and Slow Update Loops (Sec 2.3)
 
-1. Fast transition dynamics: `\\tilde{{s}}_{{t+1}} ~ F_{{k(t)}}(s_t, a_t)`
-2. Viewpoint projection (from provisional state): `c_{{t+1}} = \\Pi(\\tilde{{s}}_{{t+1}}, v_{{t+1}})`
-3. Generative neural rendering: `o_{{t+1}} = R_\\theta(c_{{t+1}}, h_t, r_t)`
+1. Fast transition dynamics: `\\tilde{{s}}_{{t+1}} ~ F_{{k(t)}}(\\cdot | s_t, a_t)`
+2. Condition compilation (from provisional state): `c_{{t+1}} = \\Pi(\\tilde{{s}}_{{t+1}}, v_{{t+1}})`
+3. Generative neural rendering: `o_{{t+1}} ~ R_\\theta(\\cdot | c_{{t+1}}, h_t, r_t)`
 4. Guarded observation writeback: `s_{{t+1}} = \\Gamma(\\tilde{{s}}_{{t+1}}, \\Phi(o_{{t+1}}); F_{{k(t)}})`
-5. Slow semantic revision: `\\mathcal{{M}}(F_k, \\mathcal{{H}}_{{\\le t}}, \\psi)` revises programs and rules when invariants break.
+5. Slow-loop mechanism revision: `F_{{k+1}} = \\mathcal{{M}}(F_k, \\mathcal{{H}}_{{\\le t}}, \\psi)` revises shared rules, schemas, or physical constants.
 
-## Three-Stage Responsibility Allocation (Table 1)
+## Four Coexisting Model Families (Table 1, Sec 2.2)
 
-- **Stage 1 · Implicit Neural / Video World Models**: Frame history and latents with implicit backbone transitions (e.g., Genie 4, DreamDojo, LingBot-World 2.0, GameNGen). Primary bottleneck: off-screen evolution and non-editable entity state.
-- **Stage 2 · Code World Models (Primary Focus)**: Explicit executable state substrates and deterministic rules paired with conditional neural rendering (e.g., CWM, PWM, BoxWorld, State World Models, Matrix-Game 4.0, Oneira, Mallea, WorldRuler, FastCWM). Primary bottleneck: automated authoring brittleness and proxy appearance leakage.
-- **Stage 3 · Learnable Programmable Worlds (Forward-Looking Outlook)**: Shared explicit 3D/4D or entity state with learned dynamics, online calibration, and self-revision (e.g., PlayGen2, MASS, UniState, PointWorld, PRIO, RealSimLoop). Primary bottleneck: unified closed-loop authority across open worlds.
+- **1 · Implicit Video World Models**: Frame history, KV caches, and view banks with implicit transitions inside a video backbone (e.g., GameNGen, Genie 4, LingBot-World 2.0, DreamDojo, WorldMem). Primary bottleneck: off-screen evolution and drift.
+- **2 · Latent World Models**: Compact learned latents with learned latent predictors (e.g., DreamerV3, V-JEPA 2-AC). Primary bottleneck: opaque state and shortcut risk.
+- **3 · Explicit-State Learned Simulators**: Shared 3D/4D or typed entity state with learned transitions over explicit state (e.g., PlayGen2, MASS, Agora-2, PointWorld, PRIO, UniState). Primary bottleneck: transition error and schema coverage.
+- **4 · Program-Backed World Models**: Entity records, rule graphs, and proxies updated by executable code or physics engines ahead of conditional neural rendering (e.g., CWM, CWM 2.0, PWM, BoxWorld, State World Models, Oneira, WorldRuler, Matrix-Game 4.0, FastCWM). Primary bottleneck: authoring brittleness and proxy leakage.
 
 ## Repository Parts (Sec 2–7 Coverage)
 
@@ -167,14 +167,14 @@ Within this space, **Code World Models (CWMs)** (such as CWM, PWM, BoxWorld, Sta
 
 ## Full Survey Structure (Sec 1–10)
 
-- **Sec 1 · Introduction**: State responsibility beyond visual plausibility (Fig. 1 Paradigm Evolution).
-- **Sec 2 · Foundations and Paradigm Evolution**: World-model principles, Stage 1–3 spectrum (Table 1), two-timescale operational contract (Fig. 2, Table 2), scope and 61-institution taxonomy (Table 3, Fig. 3).
-- **Sec 3 · World State Substrates**: Explicit state representations, spatial representations for dynamics and rendering (Table 4, Fig. 4), state granularity and off-screen persistence.
-- **Sec 4 · World Dynamics and Control**: Program and engine execution, learned and hybrid 3D/4D dynamics (Fig. 5, Table 5), multimodal and hierarchical control, authoritative state ownership.
-- **Sec 5 · Generative Neural Rendering**: Conditioning interfaces and 3D geometric memory (Table 6, Fig. 6), renderer training and causal streaming inference routes (Fig. 7, Table 7), proxy leakage and cross-proxy invariance (Fig. 8).
-- **Sec 6 · Closing the Loop**: Observation feedback and writeback gating (Fig. 9), world editing and save-load consistency, live steering, error-driven mechanism revision, and two-timescale execution (Table 8).
-- **Sec 7 · Evaluation and Benchmarks**: Observation-side bias and fault-attribution rule (Fig. 10), three evidence channels (Observation Frames, Runtime/Edit/Writeback Checks, Closed-Loop Policy & External Trials; Table 9), and a 6-item minimal cross-stage reporting checklist (Table 10).
-- **Sec 8 · Downstream Applications and Cross-Field Demands**: Choosing actions under physical uncertainty, generating executable experience, acting under a shared clock and editing live worlds, reality calibration and scientific hypothesis testing (Table 11).
+- **Sec 1 · Introduction**: Action consequences beyond visual plausibility (Fig. 1).
+- **Sec 2 · Foundations and Model Families**: World-model principles & behavioral requirements (2.1), four model families & self-revision (2.2, Table 1), fast and slow update loops & Case A/B diagnostics (2.3, Fig. 2, Table 2), scope and interface taxonomy (2.4, Table 3, Fig. 3).
+- **Sec 3 · World State Substrates**: Action-sufficiency, state aliasing & the s_t–r_t boundary (3.1), five substrate tiers across discrete–continuous binding, schema extensibility & shared state (3.2, Table 4, Fig. 4), viewport-decoupled off-screen evolution & compute budgets (3.3).
+- **Sec 4 · World Dynamics and Control**: Executable rules vs. learned dynamics at contact discontinuities (4.1), hybrid physics–neural solvers by coupling depth & cadence (4.2, Fig. 5, Table 5), typed control grounding across timescales (4.3), authoritative state ownership & arbitration (4.4).
+- **Sec 5 · Generative Neural Rendering**: Conditioning interfaces and 3D geometric memory (5.1, Table 6, Fig. 6), renderer supervision and causal streaming inference routes including JiT-World (5.2, Fig. 7, Table 7), proxy leakage and cross-proxy invariance (5.3, Fig. 8).
+- **Sec 6 · Closing the Loop**: Observation feedback and writeback gating (6.1, Fig. 9), world editing, dirty-cache invalidation & checkpoint restoration (6.2), live steering & two-timescale execution (6.3), slow-loop mechanism revision & reality calibration (6.4, Table 8).
+- **Sec 7 · Evaluation and Benchmarks**: Observation-side bias and fault-attribution rule (7.1, Fig. 10), interface coverage across three evidence channels plus Case A/B probes (7.2, Table 9), and a 6-item minimal reporting checklist across all four model families (7.3, Table 10).
+- **Sec 8 · Downstream Applications and Cross-Field Demands**: Choosing actions under physical uncertainty (8.1), generating executable experience (8.2), acting under a shared clock and editing live worlds (8.3), reality calibration and scientific hypothesis testing (8.4, Table 11).
 - **Sec 9 · Open Challenges and Future Directions**: Core architectural trade-offs (9.1), four scientific frontiers—explicit–neural division, inverse world programs, shared editable living worlds with real-time serving bottlenecks (Table 12), and bidirectional agent–world model co-evolution with epistemic grounding (9.2)—and a falsifiable empirical agenda (9.3).
 - **Sec 10 · Conclusion**.
 

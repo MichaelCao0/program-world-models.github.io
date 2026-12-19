@@ -96,11 +96,12 @@
             "sourceOrganization": [
               { "@type": "Organization", "name": "The Chinese University of Hong Kong, Shenzhen" },
               { "@type": "Organization", "name": "Shenzhen Loop Area Institute" },
+              { "@type": "Organization", "name": "University of Science and Technology of China" },
+              { "@type": "Organization", "name": "University College London" },
               { "@type": "Organization", "name": "Nanjing University" },
-              { "@type": "Organization", "name": "Mohamed bin Zayed University of Artificial Intelligence" },
-              { "@type": "Organization", "name": "McGill University" },
               { "@type": "Organization", "name": "The Hong Kong University of Science and Technology" },
-              { "@type": "Organization", "name": "University College London" }
+              { "@type": "Organization", "name": "Mohamed bin Zayed University of Artificial Intelligence" },
+              { "@type": "Organization", "name": "McGill University" }
             ]
           },
           {
@@ -150,31 +151,31 @@
                 "name": "What is a Programmable World Model or Code World Model (CWM)?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "A Programmable World Model is an interactive visual simulator that externalizes selected world state variables, spatial structures, and transition rules into inspectable, editable substrates while delegating photorealistic appearance and fine motion to generative neural renderers. Code World Models (Stage 2)—such as CWM, PWM, BoxWorld, State World Models, Oneira, WorldRuler, and Matrix-Game 4.0—realize this by executing agent-authored programs or lightweight 3D proxy engines ahead of neural video rendering."
+                  "text": "A Programmable World Model is an interactive visual simulator that keeps key world state or executable rules explicit, inspectable, and editable at runtime while relying on generative models to render each view. This family spans program-backed world models (such as Code World Models, PWM, BoxWorld, State World Models, Oneira, WorldRuler, and Matrix-Game 4.0) and explicit-state learned simulators (such as PlayGen2, MASS, Agora-2, PointWorld, and UniState)."
                 }
               },
               {
                 "@type": "Question",
-                "name": "How do Code World Models differ from Video World Models (Stage 1)?",
+                "name": "How do Programmable World Models differ from Implicit Video World Models?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Stage 1 implicit video world models store world state inside pixel histories or latent KV caches, causing off-screen drift (82.52% to 19.39% long-horizon consistency drop on WBench-Long) and ignoring edited rules (32% counterfactual compliance on WorldState-Bench). Stage 2 Code World Models execute explicit rules authoritatively before rendering, raising counterfactual pair compliance from 32% to 92% while supporting scoped runtime edits and deterministic save/load."
+                  "text": "Implicit video world models store world state inside pixel histories or latent caches, causing revisit drift over long rollouts (82.52% to 19.39% revisit pass rate drop from 0.5–2 min to >10 min on WBench-Long) and weak counterfactual rule compliance (32% PairFollow with rule-only prompts on WorldState-Bench). Pairing explicit runtime state with execution raises PairFollow from 32% to 92% (and PairStrict from 4% to 90%) while supporting scoped edits and auditable checkpoints."
                 }
               },
               {
                 "@type": "Question",
-                "name": "What is the two-timescale operational contract in the survey?",
+                "name": "What are the fast and slow update loops in the survey?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Each fast tick follows four non-circular steps: fast transition dynamics F_{k(t)}(s_t, a_t) proposing provisional state, viewpoint projection Π compiling camera-aligned conditioning cues, generative neural rendering R_θ synthesizing frames with 3D appearance memory r_t, and guarded observation writeback Γ validating perceptual proposals before commit. An outer slow loop M revises programs and rules when invariants break or users issue live semantic edits."
+                  "text": "Each fast interaction step follows a fixed, non-circular order: dynamics F_{k(t)}(\\cdot | s_t, a_t) propose a provisional state s̃_{t+1}, condition compiler Π(s̃_{t+1}, v_{t+1}) and neural renderer R_θ(\\cdot | c_{t+1}, h_t, r_t) synthesize the frame using visual history h_t and appearance memory r_t, and writeback gate Γ validates proposals from Φ(o_{t+1}) before committing s_{t+1}. On a slower schedule, an optional meta-controller M(F_k, H_{<=t}, ψ) revises shared rules, schemas, or physical constants."
                 }
               },
               {
                 "@type": "Question",
-                "name": "What are the three architectural stages of interactive world models?",
+                "name": "What are the four families of interactive world models compared in the survey?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Stage 1 (Implicit Neural / Video World Models: Genie 4, DreamDojo, LingBot-World 2.0, GameNGen) couples appearance and dynamics inside a video backbone; Stage 2 (Code World Models, survey focus: CWM, PWM, State World Models, Oneira, WorldRuler, Matrix-Game 4.0) pairs executable programs or 3D proxies with conditional neural rendering; Stage 3 (Learnable Programmable Worlds, forward-looking horizon: PlayGen2, MASS, UniState, PointWorld, PRIO, RealSimLoop) combines shared explicit 3D/4D or entity state with learned dynamics and online calibration."
+                  "text": "Section 2.2 compares four coexisting families: (1) Implicit Video world models (e.g., GameNGen, Genie 4, LingBot-World 2.0, DreamDojo, WorldMem), (2) Latent world models (e.g., DreamerV3, V-JEPA 2-AC), (3) Explicit-State Learned Simulators (e.g., PlayGen2, MASS, Agora-2, PointWorld, PRIO, UniState), and (4) Program-Backed world models (e.g., CWM, CWM 2.0, PWM, BoxWorld, State World Models, Oneira, WorldRuler, Matrix-Game 4.0). Programmable world models comprise Families 3 and 4."
                 }
               },
               {
@@ -306,6 +307,24 @@
                 alt="SLAI"
               />
             </button>
+            <button type="button" class="affil-btn" aria-label="University of Science and Technology of China">
+              <img
+                class="affil-logo affil-logo--ustc"
+                src="assets/logos/ustc.png"
+                data-src-dark="assets/logos/ustc.png"
+                data-src-light="assets/logos/ustc-light.png"
+                alt="USTC"
+              />
+            </button>
+            <button type="button" class="affil-btn" aria-label="University College London">
+              <img
+                class="affil-logo affil-logo--ucl"
+                src="assets/logos/ucl.png"
+                data-src-dark="assets/logos/ucl.png"
+                data-src-light="assets/logos/ucl-light.png"
+                alt="UCL"
+              />
+            </button>
             <button type="button" class="affil-btn" aria-label="Nanjing University">
               <img
                 class="affil-logo affil-logo--nju"
@@ -313,6 +332,15 @@
                 data-src-dark="assets/logos/nju.png"
                 data-src-light="assets/logos/nju-light.png"
                 alt="Nanjing University"
+              />
+            </button>
+            <button type="button" class="affil-btn" aria-label="The Hong Kong University of Science and Technology">
+              <img
+                class="affil-logo affil-logo--hkust"
+                src="assets/logos/hkust.png"
+                data-src-dark="assets/logos/hkust.png"
+                data-src-light="assets/logos/hkust-light.png"
+                alt="HKUST"
               />
             </button>
             <button type="button" class="affil-btn" aria-label="Mohamed bin Zayed University of Artificial Intelligence">
@@ -333,24 +361,6 @@
                 alt="McGill University"
               />
             </button>
-            <button type="button" class="affil-btn" aria-label="The Hong Kong University of Science and Technology">
-              <img
-                class="affil-logo affil-logo--hkust"
-                src="assets/logos/hkust.png"
-                data-src-dark="assets/logos/hkust.png"
-                data-src-light="assets/logos/hkust-light.png"
-                alt="HKUST"
-              />
-            </button>
-            <button type="button" class="affil-btn" aria-label="University College London">
-              <img
-                class="affil-logo affil-logo--ucl"
-                src="assets/logos/ucl.png"
-                data-src-dark="assets/logos/ucl.png"
-                data-src-light="assets/logos/ucl-light.png"
-                alt="UCL"
-              />
-            </button>
           </div>
         </div>
       </section>
@@ -367,7 +377,7 @@
           <div class="loop-strip">
             <div class="loop-node">
               <div class="loop-node__step">01 · Dynamics</div>
-              <div class="loop-node__eq" data-tex="\tilde{s}_{t+1} \sim F_{k(t)}(s_t, a_t)">s&#x0303;<sub>t+1</sub> ~ F<sub>k(t)</sub>(s<sub>t</sub>, a<sub>t</sub>)</div>
+              <div class="loop-node__eq" data-tex="\tilde{s}_{t+1} \sim F_{k(t)}(\cdot \mid s_t, a_t)">s&#x0303;<sub>t+1</sub> ~ F<sub>k(t)</sub>(&middot; | s<sub>t</sub>, a<sub>t</sub>)</div>
               <div class="loop-node__caption">Propose provisional state</div>
             </div>
             <div class="loop-node">
@@ -377,28 +387,28 @@
             </div>
             <div class="loop-node">
               <div class="loop-node__step">03 · Rendering</div>
-              <div class="loop-node__eq" data-tex="o_{t+1} = R_\theta(c_{t+1}, h_t, r_t)">o<sub>t+1</sub> = R<sub>&theta;</sub>(c<sub>t+1</sub>, h<sub>t</sub>, r<sub>t</sub>)</div>
-              <div class="loop-node__caption">Synthesize video with 3D memory</div>
+              <div class="loop-node__eq" data-tex="o_{t+1} \sim R_\theta(\cdot \mid c_{t+1}, h_t, r_t)">o<sub>t+1</sub> ~ R<sub>&theta;</sub>(&middot; | c<sub>t+1</sub>, h<sub>t</sub>, r<sub>t</sub>)</div>
+              <div class="loop-node__caption">Synthesize frame with history &amp; memory</div>
             </div>
             <div class="loop-node">
               <div class="loop-node__step">04 · Writeback</div>
               <div class="loop-node__eq" data-tex="s_{t+1} = \Gamma(\tilde{s}_{t+1}, \Phi(o_{t+1}); F_{k(t)})">s<sub>t+1</sub> = &Gamma;(s&#x0303;<sub>t+1</sub>, &Phi;(o<sub>t+1</sub>); F<sub>k(t)</sub>)</div>
-              <div class="loop-node__caption">Gate perceptual feedback</div>
+              <div class="loop-node__caption">Validate &amp; commit proposals</div>
             </div>
           </div>
 
           <div class="anchor-strip">
             <div class="anchor-item">
               <span class="anchor-item__val">32% → 92%</span>
-              <span class="anchor-item__label">Paired rule compliance with explicit execution (WorldState-Bench)</span>
+              <span class="anchor-item__label">PairFollow on WorldState-Bench (rule-only prompts vs. Stateful Harness; PairStrict 4% → 90%)</span>
             </div>
             <div class="anchor-item">
               <span class="anchor-item__val">82.5% → 19.4%</span>
-              <span class="anchor-item__label">Long-horizon consistency drop from 2 min to 10 min roam (WBench-Long)</span>
+              <span class="anchor-item__label">Revisit pass rate drop from 0.5–2 min to &gt;10 min on WBench-Long (WorldCrafter)</span>
             </div>
             <div class="anchor-item">
-              <span class="anchor-item__val">−50.3 pp</span>
-              <span class="anchor-item__label">Visual restoration vs. functional rule recovery gap (WorldRuler)</span>
+              <span class="anchor-item__val">98.2% vs. 47.9%</span>
+              <span class="anchor-item__label">Post-load visual consistency vs. Full Completion Rate under joint restoration (WorldRuler)</span>
             </div>
           </div>
         </div>
@@ -413,7 +423,7 @@
             <div>
               <h2 class="section-heading">Visual anatomy of the survey.</h2>
               <p class="section-subcopy">
-                Inspect all 10 figures from the manuscript—from paradigm evolution and the two-timescale contract to the 61-institution taxonomy and layer-level benchmark coverage.
+                Inspect all 10 figures from the manuscript—from where interactive world models store state and the fast/slow update loops to the interface taxonomy, redrawn state &amp; dynamics diagrams, and layer-level benchmark coverage.
               </p>
             </div>
             <div class="fig-nav-btns" aria-label="Figure navigation">
@@ -442,24 +452,24 @@
                 <span class="mono-label" id="figBadge">FIG. 1 · §1–§2</span>
                 <span class="mono-muted" id="figCounter">01 / 10</span>
               </div>
-              <h3 class="fig-meta__title" id="figTitle">Paradigm evolution across state authority and open-world visual breadth</h3>
+              <h3 class="fig-meta__title" id="figTitle">Where interactive world models store the state that governs the next action</h3>
               <p class="fig-meta__desc" id="figDesc">
-                Classical engines enforce exact persistence over fixed assets, Stage 1 video backbones scale visual breadth with entangled memory, Stage 2 Code WMs decouple state, dynamics, rendering, and writeback, and Stage 3 opens the architectural horizon toward learnable, reality-calibrated worlds.
+                Classical engines read an explicit lock flag after the door leaves view, while implicit video models must recover it from visual history or memory. Programmable world models decouple state, dynamics, rendering, and gated writeback—contrasting explicit runtime mechanisms with training-time distillation toward calibrated worlds.
               </p>
             </figcaption>
           </figure>
           <noscript>
             <ol class="noscript-index">
-              <li><strong>Fig. 1 (§1–§2) · Paradigm evolution across state authority and open-world visual breadth:</strong> Classical engines enforce exact persistence over fixed assets, Stage 1 video backbones scale visual breadth with entangled memory, Stage 2 Code WMs decouple state, dynamics, rendering, and writeback, and Stage 3 opens the architectural horizon toward learnable, reality-calibrated worlds.</li>
-              <li><strong>Fig. 2 (§2.3) · Two-timescale operational contract and locked-door writeback diagnostic:</strong> Each fast tick follows a non-circular sequence: dynamics F_{k(t)} proposes provisional state, compiler Π and renderer R_θ synthesize the next frame from pre-emission memory, and writeback gate Γ validates perceptual proposals before commit; outer loop M revises rules.</li>
-              <li><strong>Fig. 3 (§2.4) · Full system taxonomy across interfaces (§3–§6) and deployments (§8):</strong> Representative systems and components organized by primary interface (state substrates, dynamics &amp; authority, rendering &amp; 3D memory, writeback &amp; editing, and downstream applications) with 61 institutional emblems.</li>
-              <li><strong>Fig. 4 (§3) · Querying and editing persistent spatial state substrates:</strong> Separates appearance queries from geometric contact queries and joint edits, illustrating why identical bounding boxes can hide contact differences.</li>
-              <li><strong>Fig. 5 (§4) · State updates across successive actions in code, learned, and hybrid engines:</strong> Contrasts deterministic rule reapplication (CWM, BoxWorld), neural spatial updates over explicit 3D state (PlayGen2), physics solvers, and hierarchical MLLM controllers.</li>
-              <li><strong>Fig. 6 (§5.1) · Revisit consistency and coordinate-indexed 3D appearance memory:</strong> Shows how anchoring appearance memory r_t to persistent 3D geometry prevents revisit drift across non-consecutive viewpoints without polluting authoritative dynamics state.</li>
-              <li><strong>Fig. 7 (§5.2) · High-level training factors and train–inference forcing windows:</strong> Separates visual realism provenance from runtime symbolic coupling and contrasts offline clips, teacher forcing, rollout-distilled causal streaming, and simulator-free distillation.</li>
-              <li><strong>Fig. 8 (§5.3) · The scaffolding paradox, anti-leakage pipelines, and cross-proxy invariance:</strong> Illustrates the tension between dense whitebox conditioning for strict kinematic obedience and suppressing synthetic proxy color/shading leakage.</li>
-              <li><strong>Fig. 9 (§6) · Closed-loop writeback authority, two-timescale decoupling, and open gaps:</strong> Separates rendering-only feedback from authoritative state writeback, contrasts fast stepping F_k against slow editing M, and highlights the −50.3 pp perceptual-to-functional recovery gap.</li>
-              <li><strong>Fig. 10 (§7) · Evidence channels and layer-level fault attribution across benchmarks:</strong> Maps conceptual test capabilities across Observation Frames, Runtime/Edit/Writeback checks, and External Trials, exposing the open writeback-gate gap.</li>
+              <li><strong>Fig. 1 (§1–§2) · Where interactive world models store the state that governs the next action:</strong> Contrasts classical engines, implicit video models, and programmable world models (explicit state, dynamics, neural rendering, and writeback gate Γ), plus runtime mechanisms vs. training-time distillation.</li>
+              <li><strong>Fig. 2 (§2.3) · Fast and slow update loops and locked-door admission diagnostic:</strong> Dynamics F_{k(t)} predict provisional state s̃_{t+1}, compiler Π and renderer R_θ synthesize a frame, writeback gate Γ validates proposals from Φ before committing s_{t+1}, and optional slow loop M revises F_k; illustrates new-object admission on the locked door.</li>
+              <li><strong>Fig. 3 (§2.4) · Representative systems grouped by interface (§3–§6) and application (§8):</strong> Maps systems across persistent state substrates (s_t), dynamics &amp; control (F_{k(t)}), rendering &amp; appearance memory (Π, R_θ, r_t), writeback &amp; revision (Γ, M), and downstream deployments (π).</li>
+              <li><strong>Fig. 4 (§3) · State requirements and off-screen evolution:</strong> (a) Shows four state tiers and why two articulated poses can share one bounding box while only one blocks a probe; (b) isolates Case B off-screen evolution between a resting and rolling boulder tested by a fixed-reach piston.</li>
+              <li><strong>Fig. 5 (§4) · State updates across successive actions:</strong> (a) Contrasts what is reused vs. recomputed per action across CWM/BoxWorld (rule F_k), PlayGen2 (direct local updates), PRIO (inferred basis B), and PhysCoRe (substep grid corrections); (b) zooms into PhysCoRe's RfD velocity correction Δu_i inside a solver substep.</li>
+              <li><strong>Fig. 6 (§5.1) · Visual history and appearance memory on a return visit:</strong> Shows how persistent appearance memory r_t (Paintress, M2R, MemoRenderer, ContextRenderer) recovers surface textures after short visual history h_t evicts earlier views, and notes stale entries when objects or lighting change.</li>
+              <li><strong>Fig. 7 (§5.2) · Renderer supervision and inference routes:</strong> Separates supervision sources (engine logs, cross-domain adaptation, real RGB-D/box-track pairs including JiT-World) from decoding schedules (offline windows, teacher forcing, rollout forcing, and simulator-free distillation like PhysOPSD).</li>
+              <li><strong>Fig. 8 (§5.3) · How proxy detail can help motion control and hinder appearance control:</strong> Illustrates the scaffolding paradox across boxes, skeletons, and dense surfaces (with SimPWM frozen-cup prior override and WorldDraft color conflict) alongside anti-leakage remedies.</li>
+              <li><strong>Fig. 9 (§6) · Writeback, live steering, and checkpoint restoration:</strong> (a) Separates Channels 1–4 and isolates Case A faults A1–A4; (b) maps async coding-agent commit boundaries and WorldRuler checkpoint restoration metrics (Consistency, RSR, FCR).</li>
+              <li><strong>Fig. 10 (§7) · Evidence channels and layer-level fault attribution across benchmarks:</strong> Maps benchmarks across Frames o_t, Runtime/Edit checks (with proposed Case A writeback test), and External trials, paired with the dWorldEval vs. WorldGym missed-grasp fault-attribution diagnostic.</li>
             </ol>
           </noscript>
         </div>
@@ -478,7 +488,7 @@
             <div class="blueprint-rail" role="tablist" aria-label="Survey sections">
               <button type="button" class="bp-tab is-active" role="tab" aria-selected="true" data-sec="sec02">
                 <span class="bp-tab__num">§2</span>
-                <span class="bp-tab__name">Foundations &amp; Paradigms</span>
+                <span class="bp-tab__name">Foundations &amp; Model Families</span>
               </button>
               <button type="button" class="bp-tab" role="tab" aria-selected="false" data-sec="sec03">
                 <span class="bp-tab__num">§3</span>
@@ -486,7 +496,7 @@
               </button>
               <button type="button" class="bp-tab" role="tab" aria-selected="false" data-sec="sec04">
                 <span class="bp-tab__num">§4</span>
-                <span class="bp-tab__name">Dynamics &amp; State Authority</span>
+                <span class="bp-tab__name">World Dynamics &amp; Control</span>
               </button>
               <button type="button" class="bp-tab" role="tab" aria-selected="false" data-sec="sec05">
                 <span class="bp-tab__num">§5</span>
@@ -494,7 +504,7 @@
               </button>
               <button type="button" class="bp-tab" role="tab" aria-selected="false" data-sec="sec06">
                 <span class="bp-tab__num">§6</span>
-                <span class="bp-tab__name">Closing the Loop &amp; Editing</span>
+                <span class="bp-tab__name">Closing the Loop</span>
               </button>
               <button type="button" class="bp-tab" role="tab" aria-selected="false" data-sec="sec07">
                 <span class="bp-tab__num">§7</span>
@@ -507,23 +517,23 @@
             </div>
 
             <div class="blueprint-stage" id="bpStage" role="tabpanel" aria-live="polite">
-              <div class="blueprint-stage__meta" id="bpMeta">SECTION 2 · FOUNDATIONS &amp; TAXONOMY</div>
+              <div class="blueprint-stage__meta" id="bpMeta">SECTION 2 · FOUNDATIONS &amp; MODEL FAMILIES</div>
               <h3 class="blueprint-stage__title" id="bpTitle">
-                World-model principles, Stage 1–3 responsibility allocation, and the two-timescale operational contract.
+                World-model principles, four coexisting model families, fast and slow update loops, and scope.
               </h3>
               <div class="blueprint-stage__subsecs" id="bpSubsecs">
                 <span>2.1 World-Model Principles</span>
-                <span>2.2 Stage 1–3 Spectrum</span>
-                <span>2.3 Two-Timescale Contract</span>
+                <span>2.2 Four Model Families &amp; Self-Revision</span>
+                <span>2.3 Fast &amp; Slow Update Loops</span>
                 <span>2.4 Scope &amp; Taxonomy</span>
               </div>
               <div class="blueprint-stage__systems" id="bpSystems">
                 <span>Genie 4</span>
-                <span>DreamDojo</span>
+                <span>V-JEPA 2-AC</span>
                 <span>CWM</span>
                 <span>PWM</span>
                 <span>PlayGen2</span>
-                <span>FastCWM</span>
+                <span>Agora-2</span>
               </div>
               <a class="blueprint-stage__link" id="bpLink" href="./survey/?part=02#library">
                 Explore Sec 2 in Survey Atlas →
@@ -533,69 +543,75 @@
 
           <noscript>
             <dl class="noscript-index">
-              <dt>Section 2 · Foundations &amp; Taxonomy</dt>
-              <dd>World-model principles, Stage 1–3 responsibility allocation, and the two-timescale operational contract (Genie 4, DreamDojo, CWM, PWM, PlayGen2, FastCWM).</dd>
+              <dt>Section 2 · Foundations &amp; Model Families</dt>
+              <dd>World-model principles, four model families (implicit video, latent, explicit-state learned, program-backed), fast and slow update loops, and scope (Genie 4, V-JEPA 2-AC, CWM, PWM, PlayGen2, Agora-2).</dd>
               <dt>Section 3 · World State Substrates</dt>
-              <dd>Explicit schemas and proxies, native 3D/4D spatial substrates, state granularity, and off-screen persistence (State World Models, WorldRuler, PlayGen2, Spatia, AEON, UniState).</dd>
-              <dt>Section 4 · Dynamics &amp; State Authority</dt>
-              <dd>Program and engine execution, learned 3D/4D dynamics, MLLM controllers, and authoritative state ownership (GameWM, Matrix-Game 4.0, PointWorld, PRIO, PhysCoRe, PaletteSim).</dd>
+              <dd>Action-sufficiency, state aliasing and the s_t–r_t boundary, five substrate tiers across discrete–continuous binding and shared state, and viewport-decoupled off-screen evolution (State World Models, WorldRuler, Marionette, PRIO, PlayGen2, MASS, Oneira).</dd>
+              <dt>Section 4 · World Dynamics &amp; Control</dt>
+              <dd>Executable rules vs. learned dynamics and their shared contact-discontinuity breaking point, hybrid physics–neural solvers by cadence, multi-timescale control grounding, and state authority arbitration (CWM 2.0, Agora-2, PRIO, PaletteSim, PhysCoRe, FastCWM).</dd>
               <dt>Section 5 · Generative Neural Rendering</dt>
-              <dd>Conditioning interfaces Π, 3D appearance memory r_t, causal streaming routes, and proxy leakage invariance (M2R, MemoRenderer, ContextRenderer, WorldRender, WorldDraft, EdenLive).</dd>
-              <dt>Section 6 · Closing the Loop &amp; Editing</dt>
-              <dd>Gated observation writeback Γ, localized runtime editing, save/load consistency, and two-timescale steering &amp; mechanism revision M (Oneira, UniState, Mallea, WorldRuler, FastCWM, EditableWorlds).</dd>
+              <dd>Conditioning interfaces Π, 3D appearance memory r_t, renderer training and causal inference routes, and proxy leakage invariance (M2R, MemoRenderer, ContextRenderer, Proxy2World, JiT-World, EdenLive).</dd>
+              <dt>Section 6 · Closing the Loop</dt>
+              <dd>Writeback gating Γ, scoped editing, dirty-cache invalidation and save/load checkpoints, live steering, and slow-loop mechanism revision &amp; reality calibration M (Oneira, WorldRuler, Mallea, Matrix-Game 4.0, JiT-World, RealSimLoop, EMPIRIC).</dd>
               <dt>Section 7 · Evaluation &amp; Benchmarks</dt>
-              <dd>Observation-side bias, layer-level fault attribution, three evidence channels (B1–B4), and 6-item cross-stage reporting protocol (WorldState-Bench, GameLogicBench, WBench-Long, WorldDraft, IGMBench, SIMPLER).</dd>
-              <dt>Sections 8–9 · Applications &amp; Four Scientific Frontiers</dt>
-              <dd>Cross-field deployment pressure matrix, explicit–neural division, inverse world programs, shared editable living worlds, real-time serving bottlenecks, and a falsifiable empirical agenda (RealSimLoop, OmniDreams, WorldScape 3.0, TwinWM, SIMA 2).</dd>
+              <dd>Observation-side bias and fault-attribution rule, interface coverage across three evidence channels (plus Case A/B probes), and a 6-item cross-architecture reporting checklist (WorldState-Bench, WBench-Long, dWorldEval, GameLogicBench, WorldDraft, SIMPLER).</dd>
+              <dt>Sections 8–9 · Applications &amp; Open Challenges</dt>
+              <dd>Cross-field deployment pressures, architectural trade-offs, four scientific frontiers—explicit–neural division, inverse world programs, shared editable living worlds (Table 12), and agent–world co-evolution—plus a falsifiable empirical agenda (SimPWM, RealSimLoop, WorldScape 3.0, TwinWM, PhysOPSD, SIMA 2).</dd>
             </dl>
           </noscript>
 
-          <!-- Table 1: Three-Stage Responsibility Allocation (Paper Table 1) -->
+          <!-- Table 1: Four Model Families (Paper Table 1) -->
           <div class="stage-matrix-wrap">
             <div class="stage-matrix__head">
-              <span class="mono-label">TABLE 1 · RESPONSIBILITY ALLOCATION ACROSS ARCHITECTURAL STAGES (§2.2)</span>
-              <span class="mono-muted">Stage 1 &amp; 2 active · Stage 3 forward-looking horizon</span>
+              <span class="mono-label">TABLE 1 · TYPICAL DIVISION OF ROLES ACROSS FOUR MODEL FAMILIES (§2.2)</span>
+              <span class="mono-muted">Programmable world models span Families 3 &amp; 4</span>
             </div>
             <div class="stage-matrix-scroll">
               <table class="stage-matrix">
                 <thead>
                   <tr>
                     <th>Dimension</th>
-                    <th>Stage 1 · Implicit Neural</th>
-                    <th>Stage 2 · Code World Models</th>
-                    <th>Stage 3 · Learnable (Outlook)</th>
+                    <th>1 · Implicit Video</th>
+                    <th>2 · Latent</th>
+                    <th>3 · Explicit State + Learned</th>
+                    <th>4 · Program-Backed</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td class="stage-matrix__axis">State substrate</td>
-                    <td>Frame history, latents</td>
-                    <td>Executable code, proxies</td>
-                    <td>Shared 3D/4D or entity state</td>
+                    <td>Frame history, KV, view banks</td>
+                    <td>Compact learned latents</td>
+                    <td>Shared 3D/4D or typed entity state</td>
+                    <td>Entity records, rule graphs, proxies</td>
                   </tr>
                   <tr>
                     <td class="stage-matrix__axis">Transition mechanism</td>
-                    <td>Implicit in backbone</td>
-                    <td>Program or physics engine</td>
+                    <td>Implicit in video backbone</td>
+                    <td>Learned latent predictor</td>
                     <td>Learned over explicit state</td>
+                    <td>Executable code or physics engine</td>
                   </tr>
                   <tr>
                     <td class="stage-matrix__axis">Editing &amp; revision</td>
-                    <td>Prompting; no direct edits</td>
-                    <td>Scoped code or rule edits</td>
-                    <td>Online calibration &amp; revision</td>
+                    <td>Prompt/action control; no direct edits</td>
+                    <td>No direct entity edits</td>
+                    <td>State intervention; parameter calibration</td>
+                    <td>Scoped rule edits; code/skill revision</td>
                   </tr>
                   <tr>
-                    <td class="stage-matrix__axis">Cross-module check</td>
-                    <td>Pixel or latent rollouts</td>
-                    <td>Deterministic rule replay</td>
-                    <td>Multi-view &amp; decision checks</td>
+                    <td class="stage-matrix__axis">Representative diagnostic</td>
+                    <td>Pixel rollout &amp; revisit checks</td>
+                    <td>Latent planning &amp; physical grounding</td>
+                    <td>Multi-view &amp; state-trace checks</td>
+                    <td>Deterministic replay &amp; contact checks</td>
                   </tr>
                   <tr>
                     <td class="stage-matrix__axis">Primary bottleneck</td>
-                    <td>Off-screen evolution</td>
-                    <td>Authoring &amp; proxy leakage</td>
-                    <td>Unified closed-loop authority</td>
+                    <td>Off-screen evolution &amp; drift</td>
+                    <td>Opaque state; shortcut risk</td>
+                    <td>Transition error &amp; schema coverage</td>
+                    <td>Authoring brittleness &amp; proxy leakage</td>
                   </tr>
                 </tbody>
               </table>
@@ -720,35 +736,35 @@
             <article class="faq-item">
               <h3 class="faq-q">What is a Programmable World Model or Code World Model (CWM)?</h3>
               <p class="faq-a">
-                A Programmable World Model is an interactive visual simulator that externalizes selected world state variables, spatial structures, and transition rules into inspectable, editable substrates while delegating photorealistic appearance and fine motion to generative neural renderers. Code World Models (Stage 2)—such as CWM, PWM, BoxWorld, State World Models, Oneira, WorldRuler, and Matrix-Game 4.0—realize this by executing agent-authored programs or lightweight 3D proxy engines ahead of neural video rendering.
+                A Programmable World Model is an interactive visual simulator that keeps key world state or executable rules explicit, inspectable, and editable at runtime while relying on generative models to render each view. This family spans program-backed world models (such as Code World Models, PWM, BoxWorld, State World Models, Oneira, WorldRuler, and Matrix-Game 4.0) and explicit-state learned simulators (such as PlayGen2, MASS, Agora-2, PointWorld, and UniState).
               </p>
             </article>
 
             <article class="faq-item">
-              <h3 class="faq-q">How do Code World Models differ from Video World Models (Stage 1)?</h3>
+              <h3 class="faq-q">How do Programmable World Models differ from Implicit Video World Models?</h3>
               <p class="faq-a">
-                Stage 1 implicit video world models store world state inside pixel histories or latent KV caches, causing off-screen drift (82.52% to 19.39% long-horizon consistency drop on WBench-Long) and ignoring edited rules (32% counterfactual compliance on WorldState-Bench). Stage 2 Code World Models execute explicit rules authoritatively before rendering, raising counterfactual pair compliance from 32% to 92% while supporting scoped runtime edits and deterministic save/load.
+                Implicit video world models store world state inside pixel histories or latent caches, causing revisit drift over long rollouts (82.52% to 19.39% revisit pass rate drop from 0.5–2 min to &gt;10 min on WBench-Long) and weak counterfactual rule compliance (32% PairFollow with rule-only prompts on WorldState-Bench). Pairing explicit runtime state with execution raises PairFollow from 32% to 92% (and PairStrict from 4% to 90%) while supporting scoped edits and auditable checkpoints.
               </p>
             </article>
 
             <article class="faq-item">
-              <h3 class="faq-q">What is the two-timescale operational contract in the survey?</h3>
+              <h3 class="faq-q">What are the fast and slow update loops in the survey?</h3>
               <p class="faq-a">
-                Each fast tick follows four non-circular steps: fast transition dynamics F<sub>k(t)</sub>(s<sub>t</sub>, a<sub>t</sub>) proposing provisional state, viewpoint projection Π compiling camera-aligned conditioning cues, generative neural rendering R<sub>θ</sub> synthesizing frames with 3D appearance memory r<sub>t</sub>, and guarded observation writeback Γ validating perceptual proposals before commit. An outer slow loop M revises programs and rules when invariants break or users issue live semantic edits.
+                Each fast interaction step follows a fixed, non-circular order: dynamics F<sub>k(t)</sub>(&middot; | s<sub>t</sub>, a<sub>t</sub>) propose a provisional state s&#x0303;<sub>t+1</sub>, condition compiler &Pi;(s&#x0303;<sub>t+1</sub>, v<sub>t+1</sub>) and neural renderer R<sub>&theta;</sub>(&middot; | c<sub>t+1</sub>, h<sub>t</sub>, r<sub>t</sub>) synthesize the frame using visual history h<sub>t</sub> and appearance memory r<sub>t</sub>, and writeback gate &Gamma; validates proposals from &Phi;(o<sub>t+1</sub>) before committing s<sub>t+1</sub>. On a slower schedule, an optional meta-controller M(F<sub>k</sub>, H<sub>&le;t</sub>, &psi;) revises shared rules, schemas, or physical constants.
               </p>
             </article>
 
             <article class="faq-item">
-              <h3 class="faq-q">What are the three architectural stages of interactive world models?</h3>
+              <h3 class="faq-q">What are the four families of interactive world models compared in the survey?</h3>
               <p class="faq-a">
-                Stage 1 (Implicit Neural / Video World Models: Genie 4, DreamDojo, LingBot-World 2.0, GameNGen) couples appearance and dynamics inside a video backbone; Stage 2 (Code World Models, survey focus: CWM, PWM, State World Models, Oneira, WorldRuler, Matrix-Game 4.0) pairs executable programs or 3D proxies with conditional neural rendering; Stage 3 (Learnable Programmable Worlds, forward-looking horizon: PlayGen2, MASS, UniState, PointWorld, PRIO, RealSimLoop) combines shared explicit 3D/4D or entity state with learned dynamics and online calibration.
+                Section 2.2 compares four coexisting families: (1) Implicit Video world models (GameNGen, Genie 4, LingBot-World 2.0, DreamDojo, WorldMem), (2) Latent world models (DreamerV3, V-JEPA 2-AC), (3) Explicit-State Learned Simulators (PlayGen2, MASS, Agora-2, PointWorld, PRIO, UniState), and (4) Program-Backed world models (CWM, CWM 2.0, PWM, BoxWorld, State World Models, Oneira, WorldRuler, Matrix-Game 4.0). Programmable world models comprise Families 3 and 4.
               </p>
             </article>
 
             <article class="faq-item">
               <h3 class="faq-q">How should Programmable and Code World Models be evaluated?</h3>
               <p class="faq-a">
-                Sec 7 audits benchmarks across three evidence channels—Observation Frames (o<sub>t</sub>), Direct Runtime, Edit, and Writeback Checks (s<sub>t</sub>, F<sub>k</sub>, Γ, M), and Closed-Loop Policy and External Trials (π)—catalogued under facets B1–B4, paired with a layer-level fault-attribution rule and a 6-item minimal cross-stage reporting protocol.
+                Sec 7 audits benchmarks across three evidence channels—Observation Frames (o<sub>t</sub>), Direct Runtime, Edit, and Writeback Checks (s<sub>t</sub>, F<sub>k</sub>, &Gamma;, M, plus proposed Case A/B probes), and Closed-Loop Policy and External Trials (&pi;)—paired with a layer-level fault-attribution rule and a 6-item minimal cross-architecture reporting checklist.
               </p>
             </article>
 
@@ -785,7 +801,7 @@
       <div class="container footer__inner">
         <div class="footer__left">
           <span class="footer__title">Toward Programmable World Models</span>
-          <span class="footer__affils">CUHK-Shenzhen · SLAI · Nanjing University · MBZUAI · McGill · HKUST · UCL</span>
+          <span class="footer__affils">CUHK-Shenzhen · SLAI · USTC · UCL · Nanjing University · HKUST · MBZUAI · McGill</span>
         </div>
         <div class="footer__links">
           <a href="./survey/">Survey &amp; Atlas</a>

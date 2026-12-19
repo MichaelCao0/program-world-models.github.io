@@ -280,6 +280,10 @@ button {
   height: 26px;
 }
 
+.affil-logo--ustc {
+  height: 27px;
+}
+
 .affil-logo--nju {
   height: 32px;
 }
@@ -510,7 +514,7 @@ button {
 }
 
 /* ==========================================================================
-   TABLE 1 · THREE-STAGE RESPONSIBILITY ALLOCATION
+   TABLE 1 · FOUR MODEL FAMILIES RESPONSIBILITY ALLOCATION
    ========================================================================== */
 .stage-matrix-wrap {
   margin-top: 34px;
@@ -1228,6 +1232,7 @@ button {
   }
   .affil-logo--cuhk,
   .affil-logo--slai,
+  .affil-logo--ustc,
   .affil-logo--mcgill,
   .affil-logo--hkust {
     height: 18px;
